@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Сейф для ночных мыслей · Денис Дерябкин</title>
+    
+    <!-- Официальный Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            bg: '#0b1021',
+                            card: '#131b33',
+                            cardHover: '#192342',
+                            border: '#232f54',
+                            amber: '#e8b86d',
+                            amberSoft: 'rgba(232, 184, 109, 0.14)',
+                            lavender: '#7c93c3',
+                            lavenderSoft: 'rgba(124, 147, 195, 0.14)',
+                            text: '#e2e8f5',
+                            muted: '#8290b0',
+                            sage: '#7bb09d',
+                            terracotta: '#d9847c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые настройки ночной темы и safe-area для Telegram Mini App */
+        html, body {
+            background-color: #070b17;
+            color: #e2e8f5;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        .safe-top {
+            padding-top: max(1.1rem, env(safe-area-inset-top));
+        }
+
+        .safe-bottom {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        /* Мягкое лунное свечение сверху */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(232, 184, 109, 0.08) 0%, rgba(124, 147, 195, 0.05) 38%, rgba(11, 16, 33, 0) 72%);
+        }
+
+        /* Ползунок тревоги */
+        input[type="range"].anxiety-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7bb09d 0%, #7c93c3 35%, #e8b86d 70%, #d9847c 100%);
+            outline: none;
+            opacity: 0.92;
+        }
+
+        input[type="range"].anxiety-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f5;
+            border: 3px solid #131b33;
+            box-shadow: 0 0 12px rgba(232, 184, 109, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].anxiety-slider::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+        }
+
+        input[type="range"].anxiety-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f5;
+            border: 3px solid #131b33;
+            box-shadow: 0 0 12px rgba(232, 184, 109, 0.45);
+            cursor: pointer;
+        }
+
+        /* Анимация сворачивания мысли в сейф */
+        @keyframes foldToVault {
+            0% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            60% {
+                opacity: 0.65;
+                transform: scale(0.84) translateY(16px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.32) translateY(42px);
+            }
+        }
+
+        .animate-fold-vault {
+            animation: foldToVault 0.52s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(232, 184, 109, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(232, 184, 109, 0); }
+        }
+
+        .mic-recording {
+            animation: micPulse 1.5s infinite;
+        }
+
+        .sealed-blur {
+            filter: blur(6px);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-4">
+
+    <!-- Мобильный контейнер (max-width: 460px) -->
+    <div id="app-shell" class="relative w-full max-w-[460px] min-h-screen sm:min-h-[820px] sm:max-h-[92vh] bg-night-bg sm:rounded-[30px] sm:border sm:border-night-border/70 sm:shadow-2xl flex flex-col overflow-hidden ambient-glow">
+        
+        <!-- Верхняя шапка с брендингом -->
+        <header class="safe-top px-5 pb-3 flex items-center justify-between border-b border-night-border/60 bg-night-bg/85 backdrop-blur-md z-10">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-night-amberSoft border border-night-amber/30 flex items-center justify-center text-night-amber">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-sm font-semibold tracking-wide text-night-text leading-tight">Сейф мыслей</h1>
+                    <button 
+                        id="header-author-link" 
+                        type="button" 
+                        class="text-[11px] text-night-lavender hover:text-night-amber transition-colors text-left"
+                    >
+                        Денис Дерябкин · @DenDeryabkin
+                    </button>
+                </div>
+            </div>
+            <div id="header-time" class="text-xs font-medium text-night-lavender bg-night-card px-2.5 py-1 rounded-lg border border-night-border/70">
+                --:--
+            </div>
+        </header>
+
+        <!-- Прокручиваемая основная область -->
+        <main class="flex-1 overflow-y-auto no-scrollbar px-5 py-5 pb-28">
+
+            <!-- ========================================== -->
+            <!-- ВКЛАДКА 1: НОЧЬ — ВЫГРУЗИТЬ                -->
+            <!-- ========================================== -->
+            <section id="view-unload" class="space-y-5 animate-fade-in">
+                
+                <div id="unload-form-container" class="space-y-4">
+                    <div class="space-y-1">
+                        <h2 class="text-xl font-medium text-night-text leading-snug">
+                            Не спится? Оставь мысль здесь до утра
+                        </h2>
+                        <p class="text-xs text-night-muted leading-relaxed">
+                            Выгрузи то, что крутится в голове. Все записи хранятся только на твоём устройстве.
+                        </p>
+                    </div>
+
+                    <!-- Поле ввода + Голосовой ввод -->
+                    <div class="relative bg-night-card rounded-2xl border border-night-border focus-within:border-night-amber/50 transition-colors p-3.5">
+                        <textarea 
+                            id="thought-input" 
+                            rows="4" 
+                            placeholder="Например: «Не успел закрыть задачу, завтра на созвоне всё пойдёт не так...»"
+                            class="w-full bg-transparent text-sm text-night-text placeholder-night-muted/60 focus:outline-none resize-none leading-relaxed"
+                        ></textarea>
+                        
+                        <div class="flex items-center justify-between pt-2 border-t border-night-border/50 mt-1">
+                            <span id="voice-status" class="text-[11px] text-night-muted">
+                                Напиши или надиктуй голосом
+                            </span>
+                            <button 
+                                id="voice-btn" 
+                                type="button"
+                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-night-lavenderSoft text-night-lavender hover:text-night-text transition-all text-xs font-medium"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" x2="12" y1="19" y2="22"/>
+                                </svg>
+                                <span id="voice-btn-label">Голосом</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Выбор категории (3 чипа) -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-medium text-night-lavender">
+                            Что это за мысль?
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            <button 
+                                type="button" 
+                                data-category="control"
+                                class="category-chip px-3.5 py-2 rounded-xl border text-xs font-medium transition-all bg-night-amberSoft border-night-amber/60 text-night-amber"
+                            >
+                                Могу повлиять завтра
+                            </button>
+                            <button 
+                                type="button" 
+                                data-category="no-control"
+                                class="category-chip px-3.5 py-2 rounded-xl border text-xs font-medium transition-all bg-night-card border-night-border text-night-muted hover:text-night-text"
+                            >
+                                Вне моего контроля
+                            </button>
+                            <button 
+                                type="button" 
+                                data-category="noise"
+                                class="category-chip px-3.5 py-2 rounded-xl border text-xs font-medium transition-all bg-night-card border-night-border text-night-muted hover:text-night-text"
+                            >
+                                Тревожный шум
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Шкала уровня тревоги сейчас -->
+                    <div class="bg-night-card rounded-2xl border border-night-border p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="anxiety-range" class="text-xs font-medium text-night-lavender">
+                                Уровень тревоги сейчас
+                            </label>
+                            <div class="flex items-baseline gap-1">
+                                <span id="anxiety-value" class="text-base font-semibold text-night-amber">7</span>
+                                <span class="text-[11px] text-night-muted">/ 10</span>
+                            </div>
+                        </div>
+                        <input id="anxiety-range" type="range" min="1" max="10" value="7" class="anxiety-slider">
+                        <div class="flex justify-between text-[10px] text-night-muted">
+                            <span>Спокойно</span>
+                            <span id="anxiety-desc" class="text-night-amber font-medium">Заметное напряжение</span>
+                            <span>Очень сильно</span>
+                        </div>
+                    </div>
+
+                    <!-- Переключатель замка до утра (08:00) -->
+                    <div class="bg-night-card rounded-2xl border border-night-border px-4 py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-medium text-night-text">Запереть до утра (08:00)</div>
+                            <div class="text-[11px] text-night-muted">Мысль скроется до рассвета, чтобы не перечитывать</div>
+                        </div>
+                        <button 
+                            id="timelock-toggle" 
+                            type="button" 
+                            role="switch" 
+                            aria-checked="true"
+                            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-night-amber transition-colors duration-200 focus:outline-none"
+                        >
+                            <span id="timelock-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-night-bg shadow transition duration-200 translate-x-5"></span>
+                        </button>
+                    </div>
+
+                    <!-- Интерактивный слайдер-замок -->
+                    <div class="pt-1">
+                        <div 
+                            id="lock-slider-track" 
+                            class="relative h-14 rounded-2xl bg-night-card border border-night-amber/45 overflow-hidden select-none cursor-pointer shadow-lg shadow-black/25"
+                        >
+                            <div id="lock-slider-fill" class="absolute inset-y-0 left-0 bg-night-amberSoft w-0"></div>
+                            <div id="lock-slider-text" class="absolute inset-0 flex items-center justify-center pl-11 text-xs font-medium text-night-amber tracking-wide pointer-events-none">
+                                Проведите, чтобы запереть в сейф
+                            </div>
+                            <div 
+                                id="lock-slider-thumb" 
+                                class="absolute top-1.5 left-1.5 w-11 h-11 rounded-xl bg-night-amber text-night-bg flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing z-10"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Экран спокойствия ПОСЛЕ запирания -->
+                <div id="locked-success-container" class="hidden py-6 text-center space-y-6 animate-fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-night-amberSoft border border-night-amber/40 flex items-center justify-center text-night-amber shadow-lg shadow-night-amber/10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            <circle cx="12" cy="16" r="1"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2 max-w-xs mx-auto">
+                        <h3 class="text-lg font-medium text-night-text">Мысль под замком</h3>
+                        <p class="text-sm text-night-lavender leading-relaxed">
+                            Ты уже сделал(а) достаточно на сегодня. Мозг может отдыхать — разберёмся при свете дня.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-2">
+                        <button 
+                            id="start-breathing-btn"
+                            type="button" 
+                            class="w-full py-3.5 px-4 rounded-2xl bg-night-amber text-night-bg font-medium text-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-2"
+                        >
+                            Сделать 3 спокойных выдоха
+                        </button>
+
+                        <button 
+                            id="ready-sleep-btn"
+                            type="button" 
+                            class="w-full py-3.5 px-4 rounded-2xl bg-night-card border border-night-border text-night-text font-medium text-sm hover:bg-night-cardHover transition-colors"
+                        >
+                            Я готов(а) спать
+                        </button>
+
+                        <button 
+                            id="unload-another-btn"
+                            type="button" 
+                            class="w-full py-2.5 text-xs text-night-muted hover:text-night-lavender transition-colors"
+                        >
+                            Выгрузить ещё одну мысль
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Дыхательное упражнение: Вдох 4с — Пауза 2с — Выдох 6с (3 цикла) -->
+                <div id="breathing-container" class="hidden py-6 text-center space-y-6 animate-fade-in">
+                    <div class="space-y-1">
+                        <h3 class="text-base font-medium text-night-text">3 спокойных выдоха</h3>
+                        <p id="breath-counter" class="text-xs text-night-amber font-medium">Цикл 1 / 3</p>
+                    </div>
+
+                    <div class="relative h-56 flex items-center justify-center">
+                        <div class="absolute w-48 h-48 rounded-full border border-night-lavender/15"></div>
+                        <div 
+                            id="breath-circle" 
+                            class="w-28 h-28 rounded-full bg-night-amberSoft border border-night-amber/40 flex flex-col items-center justify-center shadow-[0_0_30px_rgba(232,184,109,0.15)]"
+                        >
+                            <span id="breath-instruction" class="text-sm font-medium text-night-amber">Готовься...</span>
+                            <span id="breath-seconds" class="text-[11px] text-night-lavender mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <p id="breath-subtext" class="text-xs text-night-lavender min-h-[1.25rem]">
+                        Опусти плечи и расслабь челюсть
+                    </p>
+
+                    <button 
+                        id="close-breathing-btn"
+                        type="button" 
+                        class="px-6 py-2.5 rounded-xl bg-night-card border border-night-border text-xs text-night-text hover:bg-night-cardHover transition-colors"
+                    >
+                        Я готов(а) спать
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ========================================== -->
+            <!-- ВКЛАДКА 2: УТРО — СЕЙФ (КПТ-РАЗБОР)        -->
+            <!-- ========================================== -->
+            <section id="view-vault" class="hidden space-y-4 animate-fade-in">
+                
+                <!-- Компактная статистика -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-night-card rounded-2xl border border-night-border p-3.5">
+                        <div class="text-[11px] text-night-muted mb-1">Всего в сейфе</div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-total" class="text-2xl font-semibold text-night-text">0</span>
+                            <span class="text-xs text-night-lavender">мыслей</span>
+                        </div>
+                    </div>
+                    <div class="bg-night-card rounded-2xl border border-night-border p-3.5">
+                        <div class="text-[11px] text-night-muted mb-1">Сдулось к утру</div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="stat-deflated-count" class="text-2xl font-semibold text-night-sage">0</span>
+                            <span id="stat-deflated-pct" class="text-xs text-night-muted"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок отправки психологу (@Deryabkin) -->
+                <div id="session-export-card" class="hidden bg-night-card border border-night-amber/40 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-night-amber">Вынесено на сессию: <span id="session-count-badge">0</span></div>
+                            <div class="text-[11px] text-night-muted mt-0.5">Можно отправить Денису заранее, чтобы не забыть</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button 
+                            id="send-telegram-btn"
+                            type="button"
+                            class="flex-1 py-2.5 px-3 rounded-xl bg-night-amber text-night-bg text-xs font-semibold hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                            Отправить Денису (@DenDeryabkin)
+                        </button>
+                        <button 
+                            id="copy-session-btn"
+                            type="button"
+                            title="Скопировать текст"
+                            class="shrink-0 py-2.5 px-3 rounded-xl bg-night-bg border border-night-border text-night-lavender hover:text-night-text text-xs font-medium transition-colors"
+                        >
+                            Копировать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Список мыслей -->
+                <div id="thoughts-list" class="space-y-3.5"></div>
+
+                <!-- Пустое состояние -->
+                <div id="vault-empty" class="hidden py-12 text-center space-y-3">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-night-card border border-night-border flex items-center justify-center text-night-muted">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </div>
+                    <p class="text-sm text-night-lavender">В сейфе пока тихо и пусто</p>
+                    <p class="text-xs text-night-muted max-w-[240px] mx-auto">
+                        Если ночью появятся тревожные мысли, выгрузи их на первой вкладке.
+                    </p>
+                </div>
+
+                <!-- Подвал с подписью и сбросом -->
+                <div class="pt-4 border-t border-night-border/40 flex flex-col items-center gap-2 text-center">
+                    <button 
+                        id="reset-data-btn"
+                        type="button"
+                        class="text-[11px] text-night-muted hover:text-night-terracotta transition-colors py-1.5 px-3 rounded-lg"
+                    >
+                        Очистить сейф / вернуть демо-мысли
+                    </button>
+                    <button 
+                        id="footer-author-link"
+                        type="button"
+                        class="text-[11px] text-night-muted/75 hover:text-night-amber transition-colors"
+                    >
+                        Инструмент от психолога Дениса Дерябкина · @DenDeryabkin
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Нижняя панель навигации -->
+        <nav class="safe-bottom absolute bottom-0 inset-x-0 bg-night-bg/95 backdrop-blur-lg border-t border-night-border/70 px-4 pt-2.5 z-20">
+            <div class="grid grid-cols-2 gap-2">
+                <button 
+                    id="tab-unload" 
+                    type="button"
+                    class="nav-tab flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all bg-night-amberSoft text-night-amber border border-night-amber/30"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    Ночь: Выгрузить
+                </button>
+                <button 
+                    id="tab-vault" 
+                    type="button"
+                    class="nav-tab relative flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all text-night-muted hover:text-night-text border border-transparent"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    Утро: Сейф
+                    <span id="vault-badge" class="hidden px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-night-amber text-night-bg leading-none">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Модальное окно управления данными (вместо confirm) -->
+        <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm px-5">
+            <div class="w-full max-w-xs bg-night-card border border-night-border rounded-2xl p-5 space-y-4 shadow-2xl animate-fade-in">
+                <h3 class="text-base font-medium text-night-text">Управление сейфом</h3>
+                <p class="text-xs text-night-lavender leading-relaxed">
+                    Можно полностью очистить записи или вернуть 2 демонстрационные ночные мысли для проверки.
+                </p>
+                <div class="space-y-2 pt-1">
+                    <button id="confirm-restore-demo" type="button" class="w-full py-2.5 rounded-xl bg-night-amberSoft border border-night-amber/40 text-night-amber text-xs font-medium hover:bg-night-amber/20 transition-colors">
+                        Вернуть 2 демо-мысли
+                    </button>
+                    <button id="confirm-clear-all" type="button" class="w-full py-2.5 rounded-xl bg-night-terracotta/15 border border-night-terracotta/40 text-night-terracotta text-xs font-medium hover:bg-night-terracotta/25 transition-colors">
+                        Удалить все записи
+                    </button>
+                    <button id="cancel-reset-modal" type="button" class="w-full py-2.5 rounded-xl bg-night-bg border border-night-border text-night-muted text-xs font-medium hover:text-night-text transition-colors">
+                        Отмена
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Всплывающее уведомление (Toast) -->
+        <div id="toast" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 -translate-y-2 max-w-[90%]">
+            <div id="toast-message" class="px-4 py-2.5 rounded-xl bg-night-card border border-night-amber/45 text-xs font-medium text-night-text shadow-xl text-center">
+                Уведомление
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * «Сейф для ночных мыслей» — Telegram Mini App
+         * Инструмент от психолога-консультанта Дениса Дерябкина (@DenDeryabkin)
+         */
+
+        const STORAGE_KEY = 'night_thought_vault_deryabkin_v2';
+        const PSYCHOLOGIST_USERNAME = 'DenDeryabkin';
+
+        // --- TELEGRAM WEB APP SDK И ТАКТИЛЬНАЯ ОТДАЧА ---
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+
+        function initTelegramSDK() {
+            if (!tg) return;
+            try {
+                tg.ready();
+                tg.expand();
+                if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0b1021');
+                if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0b1021');
+            } catch (e) {
+                console.warn('Telegram WebApp init skipped:', e);
+            }
+        }
+
+        // Обёртка для HapticFeedback (безопасна в обычном браузере)
+        const haptic = {
+            light() {
+                try { tg?.HapticFeedback?.impactOccurred('light'); } catch (e) {}
+            },
+            medium() {
+                try { tg?.HapticFeedback?.impactOccurred('medium'); } catch (e) {}
+            },
+            heavy() {
+                try { tg?.HapticFeedback?.impactOccurred('heavy'); } catch (e) {}
+            },
+            success() {
+                try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
+            },
+            selection() {
+                try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {}
+            }
+        };
+
+        // Безопасное открытие ссылки в Telegram
+        function openTelegramUrl(url) {
+            try {
+                if (tg && typeof tg.openTelegramLink === 'function') {
+                    tg.openTelegramLink(url);
+                } else {
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                }
+            } catch (e) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // --- ДЕМО-ДАННЫЕ (2 мысли, уже готовые к утреннему разбору) ---
+        function getDemoThoughts() {
+            const now = new Date();
+            const night1 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 2, 14);
+            const night2 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 23, 50);
+
+            return [
+                {
+                    id: 'demo-work-1',
+                    text: 'Не успел доделать презентацию до конца рабочего дня. Кажется, завтра на встрече все решат, что я не справляюсь, и проект передадут другому.',
+                    category: 'control',
+                    nightAnxiety: 8,
+                    morningAnxiety: 4,
+                    factOrForecast: null, // 'fact' | 'forecast' | '50-50'
+                    weekImportance: null, // 'forget' | 'little' | 'important'
+                    actionStep: '',
+                    createdAt: night1.toISOString(),
+                    unlockAt: null, // уже готово к утреннему разбору
+                    isReviewOpen: false,
+                    status: 'pending' // 'pending' | 'deflated' | 'session'
+                },
+                {
+                    id: 'demo-sleep-2',
+                    text: 'Уже почти два часа ночи, а я всё ещё не сплю. Завтра буду совершенно разбитым, всё пойдёт наперекосяк и я ничего не смогу сделать нормально.',
+                    category: 'noise',
+                    nightAnxiety: 7,
+                    morningAnxiety: 3,
+                    factOrForecast: null,
+                    weekImportance: null,
+                    actionStep: '',
+                    createdAt: night2.toISOString(),
+                    unlockAt: null,
+                    isReviewOpen: false,
+                    status: 'pending'
+                }
+            ];
+        }
+
+        // --- СОСТОЯНИЕ ---
+        let state = {
+            activeTab: 'unload',
+            selectedCategory: 'control',
+            timeLockEnabled: true,
+            thoughts: [],
+            isRecording: false,
+            breathingTimers: []
+        };
+
+        // --- ХРАНИЛИЩЕ ---
+        function loadThoughts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const demos = getDemoThoughts();
+                    saveThoughts(demos);
+                    return demos;
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                return getDemoThoughts();
+            }
+        }
+
+        function saveThoughts(thoughts) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(thoughts));
+            } catch (e) {
+                console.error('Ошибка сохранения:', e);
+            }
+        }
+
+        // --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('header-time').textContent = `${hh}:${mm}`;
+        }
+
+        function formatDateTime(iso) {
+            const d = new Date(iso);
+            const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+            return `${d.getDate()} ${months[d.getMonth()]}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+
+        // Вычисляем ближайшие 08:00 утра
+        function getNextMorning8AM() {
+            const now = new Date();
+            const unlock = new Date(now);
+            unlock.setHours(8, 0, 0, 0);
+            if (now >= unlock) {
+                unlock.setDate(unlock.getDate() + 1);
+            }
+            return unlock.toISOString();
+        }
+
+        function isThoughtTimeLocked(t) {
+            if (!t.unlockAt) return false;
+            return new Date() < new Date(t.unlockAt);
+        }
+
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function getCategoryInfo(cat) {
+            if (cat === 'control') return { label: 'Могу повлиять завтра', cls: 'bg-night-amberSoft text-night-amber border-night-amber/30' };
+            if (cat === 'no-control') return { label: 'Вне моего контроля', cls: 'bg-night-lavenderSoft text-night-lavender border-night-lavender/30' };
+            return { label: 'Тревожный шум', cls: 'bg-indigo-400/15 text-indigo-300 border-indigo-400/30' };
+        }
+
+        // --- НАВИГАЦИЯ ---
+        function switchTab(tab) {
+            state.activeTab = tab;
+            haptic.selection();
+            stopBreathingExercise();
+
+            const vUnload = document.getElementById('view-unload');
+            const vVault = document.getElementById('view-vault');
+            const tUnload = document.getElementById('tab-unload');
+            const tVault = document.getElementById('tab-vault');
+
+            if (tab === 'unload') {
+                vUnload.classList.remove('hidden');
+                vVault.classList.add('hidden');
+                tUnload.className = 'nav-tab flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all bg-night-amberSoft text-night-amber border border-night-amber/30';
+                tVault.className = 'nav-tab relative flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all text-night-muted hover:text-night-text border border-transparent';
+            } else {
+                vUnload.classList.add('hidden');
+                vVault.classList.remove('hidden');
+                tVault.className = 'nav-tab relative flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all bg-night-amberSoft text-night-amber border border-night-amber/30';
+                tUnload.className = 'nav-tab flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all text-night-muted hover:text-night-text border border-transparent';
+                renderVault();
+            }
+        }
+
+        function updateVaultBadge() {
+            const pendingCount = state.thoughts.filter(t => t.status === 'pending').length;
+            const badge = document.getElementById('vault-badge');
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // --- ГОЛОСОВОЙ ВВОД ---
+        function initVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const voiceBtn = document.getElementById('voice-btn');
+            const voiceLabel = document.getElementById('voice-btn-label');
+            const voiceStatus = document.getElementById('voice-status');
+            const textarea = document.getElementById('thought-input');
+
+            if (!SpeechRecognition) {
+                voiceBtn.classList.add('hidden');
+                voiceStatus.textContent = 'Запиши мысль коротко, своими словами';
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ru-RU';
+            recognition.interimResults = false;
+            recognition.continuous = false;
+
+            recognition.onstart = () => {
+                state.isRecording = true;
+                haptic.light();
+                voiceBtn.classList.add('bg-night-amber', 'text-night-bg', 'mic-recording');
+                voiceBtn.classList.remove('bg-night-lavenderSoft', 'text-night-lavender');
+                voiceLabel.textContent = 'Слушаю...';
+                voiceStatus.textContent = 'Говори спокойно, я записываю';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const current = textarea.value.trim();
+                textarea.value = current ? `${current} ${transcript}` : transcript;
+                haptic.success();
+            };
+
+            recognition.onerror = () => {
+                showToast('Голосовой ввод недоступен. Попробуй написать текстом.');
+            };
+
+            recognition.onend = () => {
+                state.isRecording = false;
+                voiceBtn.classList.remove('bg-night-amber', 'text-night-bg', 'mic-recording');
+                voiceBtn.classList.add('bg-night-lavenderSoft', 'text-night-lavender');
+                voiceLabel.textContent = 'Голосом';
+                voiceStatus.textContent = 'Напиши или надиктуй голосом';
+            };
+
+            voiceBtn.addEventListener('click', () => {
+                try {
+                    if (state.isRecording) recognition.stop();
+                    else recognition.start();
+                } catch (e) {
+                    showToast('Не удалось запустить микрофон');
+                }
+            });
+        }
+
+        // --- КАТЕГОРИИ, ПОЛЗУНОК ТРЕВОГИ, ПЕРЕКЛЮЧАТЕЛЬ ЗАМКА ---
+        function initNightControls() {
+            // Чипы категорий
+            const chips = document.querySelectorAll('.category-chip');
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    haptic.light();
+                    state.selectedCategory = chip.dataset.category;
+                    chips.forEach(c => {
+                        const active = c.dataset.category === state.selectedCategory;
+                        c.className = active
+                            ? 'category-chip px-3.5 py-2 rounded-xl border text-xs font-medium transition-all bg-night-amberSoft border-night-amber/60 text-night-amber'
+                            : 'category-chip px-3.5 py-2 rounded-xl border text-xs font-medium transition-all bg-night-card border-night-border text-night-muted hover:text-night-text';
+                    });
+                });
+            });
+
+            // Ползунок тревоги
+            const slider = document.getElementById('anxiety-range');
+            const valEl = document.getElementById('anxiety-value');
+            const descEl = document.getElementById('anxiety-desc');
+
+            function updateAnxietyUI(val) {
+                valEl.textContent = val;
+                if (val <= 3) {
+                    valEl.className = 'text-base font-semibold text-night-sage';
+                    descEl.className = 'text-night-sage font-medium';
+                    descEl.textContent = 'Лёгкое беспокойство';
+                } else if (val <= 6) {
+                    valEl.className = 'text-base font-semibold text-night-lavender';
+                    descEl.className = 'text-night-lavender font-medium';
+                    descEl.textContent = 'Умеренная тревога';
+                } else if (val <= 8) {
+                    valEl.className = 'text-base font-semibold text-night-amber';
+                    descEl.className = 'text-night-amber font-medium';
+                    descEl.textContent = 'Заметное напряжение';
+                } else {
+                    valEl.className = 'text-base font-semibold text-night-terracotta';
+                    descEl.className = 'text-night-terracotta font-medium';
+                    descEl.textContent = 'Очень тревожно';
+                }
+            }
+
+            slider.addEventListener('input', (e) => updateAnxietyUI(Number(e.target.value)));
+            updateAnxietyUI(Number(slider.value));
+
+            // Переключатель «Запереть до утра (08:00)»
+            const toggle = document.getElementById('timelock-toggle');
+            const knob = document.getElementById('timelock-knob');
+            toggle.addEventListener('click', () => {
+                haptic.light();
+                state.timeLockEnabled = !state.timeLockEnabled;
+                toggle.setAttribute('aria-checked', String(state.timeLockEnabled));
+                if (state.timeLockEnabled) {
+                    toggle.classList.add('bg-night-amber');
+                    toggle.classList.remove('bg-night-border');
+                    knob.classList.add('translate-x-5');
+                    knob.classList.remove('translate-x-0');
+                } else {
+                    toggle.classList.remove('bg-night-amber');
+                    toggle.classList.add('bg-night-border');
+                    knob.classList.remove('translate-x-5');
+                    knob.classList.add('translate-x-0');
+                }
+            });
+        }
+
+        // --- СЛАЙДЕР-ЗАМОК ---
+        function initLockSlider() {
+            const track = document.getElementById('lock-slider-track');
+            const thumb = document.getElementById('lock-slider-thumb');
+            const fill = document.getElementById('lock-slider-fill');
+            const text = document.getElementById('lock-slider-text');
+
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            let maxSlide = 0;
+            let hasMoved = false;
+
+            function resetSlider() {
+                thumb.style.transition = 'transform 0.25s ease';
+                fill.style.transition = 'width 0.25s ease';
+                thumb.style.transform = 'translateX(0px)';
+                fill.style.width = '0px';
+                text.style.opacity = '1';
+                setTimeout(() => {
+                    thumb.style.transition = 'none';
+                    fill.style.transition = 'none';
+                }, 260);
+            }
+
+            function lockThought() {
+                const textarea = document.getElementById('thought-input');
+                const thoughtText = textarea.value.trim();
+
+                if (!thoughtText) {
+                    showToast('Сначала напиши мысль, которую хочешь запереть');
+                    textarea.focus();
+                    resetSlider();
+                    return;
+                }
+
+                // Уверенный физический щелчок замка
+                haptic.heavy();
+                setTimeout(() => haptic.success(), 120);
+
+                const nightAnxiety = Number(document.getElementById('anxiety-range').value);
+                const newThought = {
+                    id: 'th-' + Date.now(),
+                    text: thoughtText,
+                    category: state.selectedCategory,
+                    nightAnxiety: nightAnxiety,
+                    morningAnxiety: Math.max(1, nightAnxiety - 2),
+                    factOrForecast: null,
+                    weekImportance: null,
+                    actionStep: '',
+                    createdAt: new Date().toISOString(),
+                    unlockAt: state.timeLockEnabled ? getNextMorning8AM() : null,
+                    isReviewOpen: false,
+                    status: 'pending'
+                };
+
+                state.thoughts.unshift(newThought);
+                saveThoughts(state.thoughts);
+                updateVaultBadge();
+
+                const formContainer = document.getElementById('unload-form-container');
+                const successContainer = document.getElementById('locked-success-container');
+
+                formContainer.classList.add('animate-fold-vault');
+                setTimeout(() => {
+                    formContainer.classList.add('hidden');
+                    formContainer.classList.remove('animate-fold-vault');
+                    textarea.value = '';
+                    resetSlider();
+                    successContainer.classList.remove('hidden');
+                }, 500);
+            }
+
+            function onStart(clientX) {
+                isDragging = true;
+                hasMoved = false;
+                startX = clientX;
+                maxSlide = track.clientWidth - thumb.clientWidth - 12;
+                thumb.style.transition = 'none';
+                fill.style.transition = 'none';
+            }
+
+            function onMove(clientX) {
+                if (!isDragging) return;
+                const delta = clientX - startX;
+                if (Math.abs(delta) > 5) hasMoved = true;
+                currentX = Math.max(0, Math.min(delta, maxSlide));
+                thumb.style.transform = `translateX(${currentX}px)`;
+                fill.style.width = `${currentX + thumb.clientWidth + 6}px`;
+                text.style.opacity = String(Math.max(0, 1 - currentX / (maxSlide * 0.7)));
+            }
+
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+
+                if (!hasMoved) {
+                    maxSlide = track.clientWidth - thumb.clientWidth - 12;
+                    thumb.style.transition = 'transform 0.28s ease';
+                    fill.style.transition = 'width 0.28s ease';
+                    thumb.style.transform = `translateX(${maxSlide}px)`;
+                    fill.style.width = '100%';
+                    text.style.opacity = '0';
+                    setTimeout(lockThought, 250);
+                    return;
+                }
+
+                if (currentX >= maxSlide * 0.7) {
+                    thumb.style.transition = 'transform 0.15s ease';
+                    fill.style.transition = 'width 0.15s ease';
+                    thumb.style.transform = `translateX(${maxSlide}px)`;
+                    fill.style.width = '100%';
+                    setTimeout(lockThought, 140);
+                } else {
+                    resetSlider();
+                }
+            }
+
+            track.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+
+            track.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+            window.addEventListener('touchmove', (e) => { if (isDragging) onMove(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', onEnd);
+        }
+
+        // --- ДЫХАНИЕ: ВДОХ 4с, ПАУЗА 2с, ВЫДОХ 6с (3 ЦИКЛА) ---
+        function clearBreathingTimers() {
+            state.breathingTimers.forEach(t => clearTimeout(t));
+            state.breathingTimers = [];
+        }
+
+        function startBreathingExercise() {
+            clearBreathingTimers();
+            haptic.light();
+
+            document.getElementById('locked-success-container').classList.add('hidden');
+            document.getElementById('breathing-container').classList.remove('hidden');
+
+            const circle = document.getElementById('breath-circle');
+            const instruction = document.getElementById('breath-instruction');
+            const secondsEl = document.getElementById('breath-seconds');
+            const counter = document.getElementById('breath-counter');
+            const subtext = document.getElementById('breath-subtext');
+
+            let cycle = 1;
+            const totalCycles = 3;
+
+            function runCycle() {
+                if (cycle > totalCycles) {
+                    haptic.success();
+                    counter.textContent = '3 / 3 · Готово';
+                    instruction.textContent = 'Спокойной ночи';
+                    secondsEl.textContent = '';
+                    subtext.textContent = 'Можно отложить телефон и закрыть глаза';
+                    circle.style.transition = 'transform 1.2s ease, box-shadow 1.2s ease';
+                    circle.style.transform = 'scale(1)';
+                    return;
+                }
+
+                counter.textContent = `Цикл ${cycle} / ${totalCycles}`;
+
+                // 1. Вдох (4 сек)
+                haptic.light();
+                instruction.textContent = 'Вдох';
+                secondsEl.textContent = '4 сек';
+                subtext.textContent = 'Мягкий, плавный вдох через нос';
+                circle.style.transition = 'transform 4s ease-in-out, box-shadow 4s ease-in-out';
+                circle.style.transform = 'scale(1.45)';
+                circle.style.boxShadow = '0 0 45px rgba(232, 184, 109, 0.35)';
+
+                // 2. Пауза (2 сек)
+                const t1 = setTimeout(() => {
+                    haptic.selection();
+                    instruction.textContent = 'Пауза';
+                    secondsEl.textContent = '2 сек';
+                    subtext.textContent = 'Спокойно задержи дыхание';
+
+                    // 3. Выдох (6 сек)
+                    const t2 = setTimeout(() => {
+                        haptic.light();
+                        instruction.textContent = 'Выдох';
+                        secondsEl.textContent = '6 сек';
+                        subtext.textContent = 'Длинный выдох, отпускай напряжение в плечах';
+                        circle.style.transition = 'transform 6s ease-in-out, box-shadow 6s ease-in-out';
+                        circle.style.transform = 'scale(0.86)';
+                        circle.style.boxShadow = '0 0 15px rgba(232, 184, 109, 0.1)';
+
+                        const t3 = setTimeout(() => {
+                            cycle++;
+                            runCycle();
+                        }, 6100);
+                        state.breathingTimers.push(t3);
+                    }, 2000);
+                    state.breathingTimers.push(t2);
+                }, 4000);
+                state.breathingTimers.push(t1);
+            }
+
+            circle.style.transform = 'scale(0.9)';
+            instruction.textContent = 'Начинаем...';
+            secondsEl.textContent = '';
+            const t0 = setTimeout(runCycle, 700);
+            state.breathingTimers.push(t0);
+        }
+
+        function stopBreathingExercise() {
+            clearBreathingTimers();
+            document.getElementById('breathing-container').classList.add('hidden');
+            document.getElementById('locked-success-container').classList.add('hidden');
+            document.getElementById('unload-form-container').classList.remove('hidden');
+        }
+
+        // --- РЕНДЕР ВКЛАДКИ «УТРО: СЕЙФ» ---
+        function renderVault() {
+            const listEl = document.getElementById('thoughts-list');
+            const emptyEl = document.getElementById('vault-empty');
+            const totalEl = document.getElementById('stat-total');
+            const deflatedCountEl = document.getElementById('stat-deflated-count');
+            const deflatedPctEl = document.getElementById('stat-deflated-pct');
+            const exportCard = document.getElementById('session-export-card');
+            const sessionBadge = document.getElementById('session-count-badge');
+
+            const thoughts = state.thoughts;
+            totalEl.textContent = thoughts.length;
+
+            const deflated = thoughts.filter(t => t.status === 'deflated');
+            const reviewed = thoughts.filter(t => t.status !== 'pending');
+            deflatedCountEl.textContent = deflated.length;
+            if (reviewed.length > 0) {
+                const pct = Math.round((deflated.length / reviewed.length) * 100);
+                deflatedPctEl.textContent = `(${pct}% разобр.)`;
+            } else {
+                deflatedPctEl.textContent = 'мыслей';
+            }
+
+            const sessionThoughts = thoughts.filter(t => t.status === 'session');
+            if (sessionThoughts.length > 0) {
+                exportCard.classList.remove('hidden');
+                sessionBadge.textContent = sessionThoughts.length;
+            } else {
+                exportCard.classList.add('hidden');
+            }
+
+            updateVaultBadge();
+
+            if (thoughts.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+
+            // Сортировка: сначала ожидающие разбора, затем на сессию, затем архив (сдувшиеся)
+            const weight = { pending: 0, session: 1, deflated: 2 };
+            const sorted = [...thoughts].sort((a, b) => {
+                if (weight[a.status] !== weight[b.status]) return weight[a.status] - weight[b.status];
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+
+            listEl.innerHTML = sorted.map(t => createThoughtCardHTML(t)).join('');
+            attachVaultListeners();
+        }
+
+        function getComparisonText(nightVal, morningVal) {
+            if (morningVal < nightVal) {
+                const drop = Math.round(((nightVal - morningVal) / nightVal) * 100);
+                return `<span class="text-night-sage font-medium">тревога снизилась на ${drop}%</span>`;
+            } else if (morningVal === nightVal) {
+                return `<span class="text-night-lavender">уровень тревоги прежний</span>`;
+            } else {
+                return `<span class="text-night-amber">тревога усилилась — стоит обсудить</span>`;
+            }
+        }
+
+        function createThoughtCardHTML(t) {
+            const cat = getCategoryInfo(t.category);
+            const isLocked = isThoughtTimeLocked(t);
+
+            let statusPill = '';
+            if (t.status === 'deflated') {
+                statusPill = `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-night-sage/15 text-night-sage border border-night-sage/30">Сдулась к утру</span>`;
+            } else if (t.status === 'session') {
+                statusPill = `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-night-amberSoft text-night-amber border border-night-amber/35">На сессию с Денисом</span>`;
+            }
+
+            const cardOpacity = t.status === 'deflated' && !t.isReviewOpen ? 'opacity-75' : 'opacity-100';
+
+            return `
+                <article class="bg-night-card rounded-2xl border border-night-border p-4 space-y-3 transition-all ${cardOpacity}" data-id="${t.id}">
+                    <!-- Верхняя строка -->
+                    <div class="flex items-center justify-between gap-2 text-[11px] text-night-muted">
+                        <span>${formatDateTime(t.createdAt)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md border ${cat.cls}">${cat.label}</span>
+                            <button type="button" class="delete-thought-btn p-1 text-night-muted/60 hover:text-night-terracotta transition-colors" data-id="${t.id}" title="Удалить">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${statusPill ? `<div class="flex items-center justify-between">${statusPill}<span class="text-[11px] text-night-muted">Ночь: ${t.nightAnxiety}/10 → Утро: ${t.morningAnxiety}/10</span></div>` : ''}
+
+                    <!-- Запечатанная мысль (до 08:00) -->
+                    ${isLocked ? `
+                        <div class="relative py-2">
+                            <p class="text-sm text-night-text leading-relaxed sealed-blur">${escapeHTML(t.text)}</p>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
+                                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-night-bg/90 border border-night-border text-xs text-night-lavender">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-night-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    Под замком до 08:00
+                                </div>
+                                <button type="button" class="unlock-early-btn text-[11px] text-night-muted hover:text-night-amber underline underline-offset-2 transition-colors" data-id="${t.id}">
+                                    Открыть досрочно
+                                </button>
+                            </div>
+                        </div>
+                    ` : `
+                        <!-- Открытый текст мысли -->
+                        <p class="text-sm text-night-text leading-relaxed">${escapeHTML(t.text)}</p>
+
+                        ${!t.isReviewOpen ? `
+                            <div class="pt-1 flex items-center justify-between gap-2">
+                                <span class="text-[11px] text-night-muted">Ночью тревога: <strong class="text-night-text">${t.nightAnxiety}/10</strong></span>
+                                <button 
+                                    type="button" 
+                                    class="toggle-review-btn px-3.5 py-2 rounded-xl bg-night-amberSoft border border-night-amber/40 text-night-amber text-xs font-medium hover:bg-night-amber hover:text-night-bg transition-all"
+                                    data-id="${t.id}"
+                                >
+                                    ${t.status === 'pending' ? 'Разобрать при свете дня' : 'Открыть разбор'}
+                                </button>
+                            </div>
+                        ` : `
+                            <!-- УСИЛЕННЫЙ 4-ШАГОВЫЙ КПТ-РАЗБОР -->
+                            <div class="pt-3 mt-2 border-t border-night-border/70 space-y-4 animate-fade-in">
+                                
+                                <!-- Шаг 1: Переоценка тревоги утром -->
+                                <div class="space-y-2 bg-night-bg/60 rounded-xl p-3 border border-night-border/60">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="text-night-lavender font-medium">1. Тревога при свете дня</span>
+                                        <span class="font-semibold text-night-amber" id="morning-val-${t.id}">${t.morningAnxiety} / 10</span>
+                                    </div>
+                                    <input 
+                                        type="range" min="1" max="10" value="${t.morningAnxiety}" 
+                                        class="anxiety-slider morning-anxiety-slider" 
+                                        data-id="${t.id}"
+                                    >
+                                    <div class="text-[11px] text-night-muted" id="compare-text-${t.id}">
+                                        Ночью: ${t.nightAnxiety}/10 → Утром: ${t.morningAnxiety}/10 (${getComparisonText(t.nightAnxiety, t.morningAnxiety)})
+                                    </div>
+                                </div>
+
+                                <!-- Шаг 2: Факт или прогноз? -->
+                                <div class="space-y-1.5">
+                                    <div class="text-xs text-night-lavender font-medium">2. Это факт или мой прогноз?</div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        ${[
+                                            { key: 'fact', label: 'Точный факт' },
+                                            { key: 'forecast', label: 'Прогноз / домысел' },
+                                            { key: '50-50', label: '50 на 50' }
+                                        ].map(opt => `
+                                            <button type="button" class="cbt-opt-btn py-2 px-1.5 rounded-xl text-[11px] font-medium border transition-all ${t.factOrForecast === opt.key ? 'bg-night-amberSoft border-night-amber/60 text-night-amber' : 'bg-night-bg/60 border-night-border text-night-muted hover:text-night-text'}"
+                                                data-id="${t.id}" data-field="factOrForecast" data-val="${opt.key}">
+                                                ${opt.label}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Шаг 3: Важность через неделю? -->
+                                <div class="space-y-1.5">
+                                    <div class="text-xs text-night-lavender font-medium">3. Будет ли это важно через неделю?</div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        ${[
+                                            { key: 'forget', label: 'Вряд ли вспомню' },
+                                            { key: 'little', label: 'Немного важно' },
+                                            { key: 'important', label: 'Действительно важно' }
+                                        ].map(opt => `
+                                            <button type="button" class="cbt-opt-btn py-2 px-1.5 rounded-xl text-[11px] font-medium border transition-all ${t.weekImportance === opt.key ? 'bg-night-amberSoft border-night-amber/60 text-night-amber' : 'bg-night-bg/60 border-night-border text-night-muted hover:text-night-text'}"
+                                                data-id="${t.id}" data-field="weekImportance" data-val="${opt.key}">
+                                                ${opt.label}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Шаг 4: Один маленький шаг -->
+                                <div class="space-y-1.5">
+                                    <label class="block text-xs text-night-lavender font-medium">4. Один маленький шаг сегодня (если нужен)</label>
+                                    <input 
+                                        type="text" 
+                                        class="action-step-input w-full bg-night-bg/80 border border-night-border rounded-xl px-3 py-2 text-xs text-night-text placeholder-night-muted/60 focus:outline-none focus:border-night-amber/50"
+                                        placeholder="Необязательно. Например: уточнить срок у коллеги..."
+                                        value="${escapeHTML(t.actionStep)}"
+                                        data-id="${t.id}"
+                                    >
+                                </div>
+
+                                <!-- Итоговые кнопки -->
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <button 
+                                        type="button" 
+                                        class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-sage/20 border border-night-sage/50 text-night-sage text-xs font-medium hover:bg-night-sage/30 transition-colors"
+                                        data-id="${t.id}" data-status="deflated"
+                                    >
+                                        Сдулась к утру (в архив)
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-amberSoft border border-night-amber/50 text-night-amber text-xs font-medium hover:bg-night-amber hover:text-night-bg transition-colors"
+                                        data-id="${t.id}" data-status="session"
+                                    >
+                                        Вынести на сессию
+                                    </button>
+                                </div>
+                            </div>
+                        `}
+                    `}
+                </article>
+            `;
+        }
+
+        function attachVaultListeners() {
+            // Досрочное открытие
+            document.querySelectorAll('.unlock-early-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.light();
+                    const t = state.thoughts.find(x => x.id === btn.dataset.id);
+                    if (t) {
+                        t.unlockAt = null;
+                        saveThoughts(state.thoughts);
+                        renderVault();
+                    }
+                });
+            });
+
+            // Открыть КПТ-разбор
+            document.querySelectorAll('.toggle-review-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.light();
+                    const t = state.thoughts.find(x => x.id === btn.dataset.id);
+                    if (t) {
+                        t.isReviewOpen = true;
+                        saveThoughts(state.thoughts);
+                        renderVault();
+                    }
+                });
+            });
+
+            // Удаление мысли
+            document.querySelectorAll('.delete-thought-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.light();
+                    state.thoughts = state.thoughts.filter(x => x.id !== btn.dataset.id);
+                    saveThoughts(state.thoughts);
+                    renderVault();
+                    showToast('Запись удалена');
+                });
+            });
+
+            // Слайдер утренней тревоги
+            document.querySelectorAll('.morning-anxiety-slider').forEach(slider => {
+                slider.addEventListener('input', (e) => {
+                    const id = slider.dataset.id;
+                    const val = Number(e.target.value);
+                    const t = state.thoughts.find(x => x.id === id);
+                    if (t) {
+                        t.morningAnxiety = val;
+                        saveThoughts(state.thoughts);
+                        const valEl = document.getElementById(`morning-val-${id}`);
+                        const cmpEl = document.getElementById(`compare-text-${id}`);
+                        if (valEl) valEl.textContent = `${val} / 10`;
+                        if (cmpEl) cmpEl.innerHTML = `Ночью: ${t.nightAnxiety}/10 → Утром: ${val}/10 (${getComparisonText(t.nightAnxiety, val)})`;
+                    }
+                });
+            });
+
+            // Кнопки КПТ-вопросов
+            document.querySelectorAll('.cbt-opt-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.selection();
+                    const { id, field, val } = btn.dataset;
+                    const t = state.thoughts.find(x => x.id === id);
+                    if (t) {
+                        t[field] = val;
+                        saveThoughts(state.thoughts);
+                        renderVault();
+                    }
+                });
+            });
+
+            // Поле маленького шага
+            document.querySelectorAll('.action-step-input').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const t = state.thoughts.find(x => x.id === input.dataset.id);
+                    if (t) {
+                        t.actionStep = e.target.value;
+                        saveThoughts(state.thoughts);
+                    }
+                });
+            });
+
+            // Завершение разбора
+            document.querySelectorAll('.finish-review-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.success();
+                    const { id, status } = btn.dataset;
+                    const t = state.thoughts.find(x => x.id === id);
+                    if (t) {
+                        t.status = status;
+                        t.isReviewOpen = false;
+                        saveThoughts(state.thoughts);
+                        renderVault();
+                        if (status === 'deflated') {
+                            showToast('Ночная тревога отступила. Отличная работа!');
+                        } else {
+                            showToast('Добавлено в список для сессии с Денисом');
+                        }
+                    }
+                });
+            });
+        }
+
+        // --- ФОРМИРОВАНИЕ ТЕКСТА И ОТПРАВКА ДЕНИСУ (@Deryabkin) ---
+        function buildSessionSummaryText() {
+            const sessionThoughts = state.thoughts.filter(t => t.status === 'session');
+            if (sessionThoughts.length === 0) return '';
+
+            const factMap = { fact: 'Точный факт', forecast: 'Прогноз / домысел', '50-50': '50 на 50' };
+            const weekMap = { forget: 'Вряд ли вспомню', little: 'Немного важно', important: 'Действительно важно' };
+
+            const lines = ['Денис, привет! Вот ночные мысли из Сейфа на нашу сессию:', ''];
+            sessionThoughts.forEach((t, i) => {
+                lines.push(`${i + 1}. «${t.text}»`);
+                lines.push(`• Тревога: ночью ${t.nightAnxiety}/10 → утром ${t.morningAnxiety}/10`);
+                if (t.factOrForecast) lines.push(`• Факт или прогноз: ${factMap[t.factOrForecast]}`);
+                if (t.weekImportance) lines.push(`• Важность через неделю: ${weekMap[t.weekImportance]}`);
+                if (t.actionStep && t.actionStep.trim()) lines.push(`• Маленький шаг: ${t.actionStep.trim()}`);
+                lines.push('');
+            });
+
+            return lines.join('\n').trim();
+        }
+
+        function sendToPsychologist() {
+            const text = buildSessionSummaryText();
+            if (!text) {
+                showToast('Нет мыслей, отмеченных на сессию');
+                return;
+            }
+            haptic.medium();
+            const url = `https://t.me/${PSYCHOLOGIST_USERNAME}?text=${encodeURIComponent(text)}`;
+            openTelegramUrl(url);
+        }
+
+        function copySessionText() {
+            const text = buildSessionSummaryText();
+            if (!text) {
+                showToast('Нет мыслей для копирования');
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                haptic.success();
+                showToast('Скопировано');
+            } catch (e) {
+                showToast('Не удалось скопировать');
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        // --- СТАРТ ПРИЛОЖЕНИЯ ---
+        window.onload = function () {
+            initTelegramSDK();
+            state.thoughts = loadThoughts();
+            updateClock();
+            setInterval(updateClock, 30000);
+            updateVaultBadge();
+
+            initVoiceInput();
+            initNightControls();
+            initLockSlider();
+
+            // Вкладки
+            document.getElementById('tab-unload').addEventListener('click', () => switchTab('unload'));
+            document.getElementById('tab-vault').addEventListener('click', () => switchTab('vault'));
+
+            // Ссылки на психолога в шапке и подвале
+            const openAuthor = () => {
+                haptic.light();
+                openTelegramUrl(`https://t.me/${PSYCHOLOGIST_USERNAME}`);
+            };
+            document.getElementById('header-author-link').addEventListener('click', openAuthor);
+            document.getElementById('footer-author-link').addEventListener('click', openAuthor);
+
+            // Экран после запирания
+            document.getElementById('start-breathing-btn').addEventListener('click', startBreathingExercise);
+            document.getElementById('unload-another-btn').addEventListener('click', () => {
+                haptic.light();
+                document.getElementById('locked-success-container').classList.add('hidden');
+                document.getElementById('unload-form-container').classList.remove('hidden');
+            });
+
+            const finishSleep = () => {
+                haptic.light();
+                stopBreathingExercise();
+                showToast('Спокойной ночи. Увидимся утром');
+                if (tg && typeof tg.close === 'function') {
+                    setTimeout(() => tg.close(), 900);
+                }
+            };
+            document.getElementById('ready-sleep-btn').addEventListener('click', finishSleep);
+            document.getElementById('close-breathing-btn').addEventListener('click', finishSleep);
+
+            // Отправка и копирование
+            document.getElementById('send-telegram-btn').addEventListener('click', sendToPsychologist);
+            document.getElementById('copy-session-btn').addEventListener('click', copySessionText);
+
+            // Модальное окно сброса
+            const modal = document.getElementById('reset-modal');
+            document.getElementById('reset-data-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+            document.getElementById('cancel-reset-modal').addEventListener('click', () => modal.classList.add('hidden'));
+            document.getElementById('confirm-clear-all').addEventListener('click', () => {
+                state.thoughts = [];
+                saveThoughts([]);
+                modal.classList.add('hidden');
+                renderVault();
+                showToast('Сейф очищен');
+            });
+            document.getElementById('confirm-restore-demo').addEventListener('click', () => {
+                state.thoughts = getDemoThoughts();
+                saveThoughts(state.thoughts);
+                modal.classList.add('hidden');
+                renderVault();
+                showToast('Демо-мысли восстановлены');
+            });
+        };
+    </script>
+</body>
+</html>
