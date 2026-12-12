@@ -2578,7 +2578,8 @@
             function mountCustomAudioPlayer(container, srcUrl, savedDurationSec) {
                 if (!container) return;
                 container.innerHTML = '';
-                const safeSaved = Math.max(1, Math.round(Number(savedDurationSec) || 1));
+                const knownDuration = Math.round(Number(savedDurationSec) || 0);
+                const initialTotal = knownDuration > 0 ? knownDuration : 1;
 
                 const wrap = document.createElement('div');
                 wrap.className = 'custom-audio-player';
@@ -2604,7 +2605,7 @@
                 const curEl = document.createElement('span');
                 const totEl = document.createElement('span');
                 curEl.textContent = '00:00';
-                totEl.textContent = formatSec(safeSaved);
+                totEl.textContent = formatSec(initialTotal);
                 timeRow.appendChild(curEl);
                 timeRow.appendChild(totEl);
 
@@ -2618,15 +2619,21 @@
                 audio.preload = 'metadata';
                 audio.src = srcUrl;
 
-                const getTotal = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : safeSaved);
+                const getTotal = () => {
+                    if (knownDuration > 0) return knownDuration;
+                    if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.duration < 600) {
+                        return audio.duration;
+                    }
+                    return 1;
+                };
 
                 const syncUI = () => {
-                    const total = getTotal();
-                    const cur = Math.min(audio.currentTime || 0, total);
-                    const pct = total > 0 ? Math.min(100, (cur / total) * 100) : 0;
+                    const totalDur = getTotal();
+                    const cur = Math.min(audio.currentTime || 0, totalDur);
+                    const pct = totalDur > 0 ? Math.min(100, (cur / totalDur) * 100) : 0;
                     fill.style.width = `${pct}%`;
                     curEl.textContent = formatSec(Math.floor(cur));
-                    totEl.textContent = formatSec(Math.round(total));
+                    totEl.textContent = formatSec(Math.round(totalDur));
                 };
 
                 audio.addEventListener('loadedmetadata', syncUI);
@@ -2942,6 +2949,19 @@
                 setVoiceStatus('Голосовая заметка до 3 минут (хранится локально)');
             }
 
+            let cachedMicStream = null;
+
+            function releaseMicStream() {
+                try {
+                    if (cachedMicStream) {
+                        cachedMicStream.getTracks().forEach(t => t.stop());
+                        cachedMicStream = null;
+                    }
+                } catch (e) {}
+            }
+            window.addEventListener('pagehide', releaseMicStream);
+            window.addEventListener('beforeunload', releaseMicStream);
+
             function stopVoiceRecording() {
                 clearInterval(state.recordTimer);
                 state.isRecording = false;
@@ -2955,9 +2975,8 @@
                     if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
                 } catch (e) {}
                 try {
-                    if (state.mediaStream) {
-                        state.mediaStream.getTracks().forEach(t => t.stop());
-                        state.mediaStream = null;
+                    if (cachedMicStream) {
+                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
                     }
                 } catch (e) {}
             }
@@ -2977,10 +2996,17 @@
                 }
 
                 clearVoiceDraft();
-                setVoiceStatus('Запрашиваю доступ к микрофону...');
 
                 try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    let stream = null;
+                    if (cachedMicStream && cachedMicStream.getAudioTracks().some(t => t.readyState === 'live')) {
+                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = true; });
+                        stream = cachedMicStream;
+                    } else {
+                        setVoiceStatus('Запрашиваю доступ к микрофону...');
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        cachedMicStream = stream;
+                    }
                     state.mediaStream = stream;
                     state.audioChunks = [];
                     state.recStartTime = Date.now();
@@ -4145,7 +4171,6 @@
                 stopActiveCustomAudio();
                 $('review-modal').classList.add('hidden');
             });
-            $('review-close-btn').addEventListener('click', () => $('review-modal').classList.add('hidden'));
 
             /* =========================================================
                11. ВКЛАДКА 3: ПСИХОЛОГ, НАСТРОЙКИ, ШЕРИНГ, ФИДБЭК
