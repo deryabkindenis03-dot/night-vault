@@ -130,6 +130,7 @@
             align-items: center;
             gap: 10px;
             min-width: 0;
+            text-align: left;
         }
 
         .logo-box {
@@ -160,7 +161,7 @@
 
         .header-sub {
             font-size: 11.5px;
-            color: var(--slate);
+            color: var(--gold);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -170,23 +171,20 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
-        .header-book-btn {
-            padding: 7px 11px;
+        .live-clock {
+            padding: 6px 10px;
             border-radius: 10px;
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
-            color: var(--gold);
-            font-size: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
             font-weight: 600;
-            transition: all 0.2s;
-        }
-
-        .header-book-btn:active {
-            transform: scale(0.96);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.03em;
         }
 
         .icon-btn {
@@ -223,6 +221,7 @@
             gap: 8px;
             color: var(--gold);
             font-weight: 500;
+            font-variant-numeric: tabular-nums;
         }
 
         .sound-dot {
@@ -249,7 +248,7 @@
         .app-main {
             flex: 1;
             overflow-y: auto;
-            padding: 18px 16px 104px;
+            padding: 18px 16px 106px;
             scrollbar-width: none;
         }
 
@@ -261,7 +260,7 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
-            animation: fadeInUp 0.25s ease;
+            animation: fadeInUp 0.22s ease;
         }
 
         .hero-title {
@@ -330,12 +329,12 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: var(--radius-md);
             background: var(--slate-soft);
             border: 1px solid rgba(154, 168, 199, 0.3);
             color: var(--text);
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 500;
             transition: all 0.2s;
         }
@@ -409,12 +408,12 @@
         }
 
         .pill-btn {
-            padding: 9px 13px;
+            padding: 10px 13px;
             border-radius: var(--radius-md);
             background: var(--bg-card);
             border: 1px solid var(--border);
             color: var(--muted);
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 500;
             transition: all 0.2s;
         }
@@ -432,12 +431,12 @@
         }
 
         .time-pill {
-            padding: 10px 6px;
+            padding: 11px 6px;
             border-radius: var(--radius-md);
             background: var(--bg-input);
             border: 1px solid var(--border);
             color: var(--muted);
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
             text-align: center;
             font-variant-numeric: tabular-nums;
@@ -513,18 +512,18 @@
         /* Кнопки */
         .btn-primary {
             width: 100%;
-            padding: 14px 16px;
+            padding: 15px 16px;
             border-radius: var(--radius-md);
             background: var(--gold);
             color: #0b1020;
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             box-shadow: 0 8px 22px rgba(245, 201, 123, 0.22);
-            transition: transform 0.15s, opacity 0.15s;
+            transition: transform 0.15s;
         }
 
         .btn-primary:active {
@@ -540,7 +539,7 @@
             color: var(--text);
             font-size: 13.5px;
             font-weight: 500;
-            transition: border-color 0.2s;
+            transition: transform 0.15s;
         }
 
         .btn-secondary:active {
@@ -565,7 +564,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .rhythm-grid {
@@ -576,7 +575,7 @@
         }
 
         .rhythm-pill {
-            padding: 8px 4px;
+            padding: 9px 4px;
             border-radius: var(--radius-sm);
             background: var(--bg-input);
             border: 1px solid var(--border);
@@ -598,11 +597,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border-radius: var(--radius-md);
             background: var(--bg-input);
             border: 1px solid var(--border-soft);
-            font-size: 12px;
+            font-size: 12.5px;
             color: var(--slate);
             text-align: left;
         }
@@ -645,7 +644,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 6px 0;
+            margin: 4px 0;
         }
 
         .breath-ring {
@@ -689,12 +688,12 @@
         }
 
         .ambient-btn {
-            padding: 11px 8px;
+            padding: 12px 8px;
             border-radius: var(--radius-md);
             background: var(--bg-input);
             border: 1px solid var(--border);
             color: var(--slate);
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 500;
             text-align: center;
         }
@@ -821,6 +820,16 @@
             transition: width 0.35s ease;
         }
 
+        .session-export-bar {
+            background: linear-gradient(135deg, rgba(245, 201, 123, 0.14), rgba(20, 28, 51, 0.96));
+            border: 1px solid var(--gold-border);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         /* Карточка мысли */
         .thought-card {
             background: var(--bg-card);
@@ -872,6 +881,17 @@
             border-color: rgba(123, 196, 164, 0.35);
         }
 
+        .locked-box {
+            background: var(--bg-input);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+
         .thought-text {
             font-size: 14.5px;
             line-height: 1.5;
@@ -889,13 +909,23 @@
         }
 
         .review-btn {
-            padding: 8px 13px;
+            padding: 9px 13px;
             border-radius: 10px;
             background: var(--gold-soft);
             border: 1px solid var(--gold-border);
             color: var(--gold);
             font-size: 12.5px;
             font-weight: 600;
+        }
+
+        .early-btn {
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--slate);
+            font-size: 12px;
+            margin: 2px auto 0;
         }
 
         /* =========================================================
@@ -974,9 +1004,9 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            padding: 10px 6px;
+            padding: 11px 6px;
             border-radius: 12px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 500;
             color: var(--muted);
             border: 1px solid transparent;
@@ -1005,7 +1035,7 @@
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: rgba(5, 8, 18, 0.84);
+            background: rgba(5, 8, 18, 0.85);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             display: flex;
@@ -1032,7 +1062,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
             animation: slideUp 0.22s ease;
         }
 
@@ -1053,18 +1083,18 @@
 
         .verdict-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
 
         .verdict-btn {
-            padding: 10px 6px;
+            padding: 11px 8px;
             border-radius: var(--radius-md);
             background: var(--bg-input);
             border: 1px solid var(--border);
             color: var(--slate);
-            font-size: 12px;
-            font-weight: 500;
+            font-size: 12.5px;
+            font-weight: 600;
             text-align: center;
         }
 
@@ -1072,12 +1102,6 @@
             background: var(--sage-soft);
             border-color: rgba(123, 196, 164, 0.55);
             color: var(--sage);
-        }
-
-        .verdict-btn.active-slate {
-            background: var(--slate-soft);
-            border-color: rgba(154, 168, 199, 0.55);
-            color: var(--text);
         }
 
         .verdict-btn.active-gold {
@@ -1162,7 +1186,7 @@
 
             <!-- ШАПКА -->
             <header class="app-header">
-                <div class="header-left">
+                <button id="header-psy-link" class="header-left" type="button">
                     <div class="logo-box" aria-hidden="true">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -1172,9 +1196,9 @@
                         <div class="header-title">Сейф ночных мыслей</div>
                         <div class="header-sub">Денис Дерябкин · @DenDeryabkin</div>
                     </div>
-                </div>
+                </button>
                 <div class="header-actions">
-                    <button id="header-book-btn" class="header-book-btn" type="button">Записаться</button>
+                    <div id="live-clock" class="live-clock">--:--</div>
                     <button id="open-onboarding-btn" class="icon-btn" type="button" aria-label="Как это работает">?</button>
                 </div>
             </header>
@@ -1203,8 +1227,8 @@
 
                     <!-- Подтверждение после запирания -->
                     <div id="lock-confirm-banner" class="calm-banner hidden">
-                        <div style="font-size:17px;font-weight:600;color:var(--gold);" id="lock-confirm-title">Мысль заперта до 08:00</div>
-                        <p style="font-size:13px;color:var(--slate);">Сейчас её не нужно решать. Сделай пару спокойных выдохов или включи тихий дождь ниже.</p>
+                        <div id="lock-confirm-title" style="font-size:16.5px;font-weight:600;color:var(--gold);">Мысль заперта до утра</div>
+                        <p id="lock-confirm-sub" style="font-size:13px;color:var(--slate);">Сейчас её не нужно решать. Сделай пару спокойных выдохов или включи тихий дождь ниже.</p>
                     </div>
 
                     <!-- Поле ввода + диктофон -->
@@ -1229,7 +1253,7 @@
                             <div id="voice-preview" class="voice-preview hidden">
                                 <div class="voice-preview-head">
                                     <span style="color:var(--gold);font-weight:500;">Голосовая заметка готова</span>
-                                    <button id="voice-delete-btn" type="button" style="color:var(--rose);font-size:11.5px;font-weight:500;">Удалить</button>
+                                    <button id="voice-delete-btn" type="button" style="color:var(--rose);font-size:12px;font-weight:500;">Удалить</button>
                                 </div>
                                 <audio id="voice-preview-audio" controls playsinline></audio>
                             </div>
@@ -1271,18 +1295,18 @@
                         </div>
                     </div>
 
-                    <!-- Кнопка запирания -->
+                    <!-- Главная кнопка запирания -->
                     <button id="lock-thought-btn" class="btn-primary" type="button">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                         </svg>
-                        <span id="lock-btn-label">Запереть в сейф до 08:00</span>
+                        <span id="lock-btn-label">Запереть до утра (08:00)</span>
                     </button>
 
                     <!-- Переключатель инструментов успокоения -->
                     <button id="toggle-calm-tools-btn" class="btn-secondary" type="button">
-                        Инструменты для сна (дыхание и дождь) ▾
+                        Успокоиться перед сном (дыхание и дождь) ▾
                     </button>
 
                     <!-- Инструменты успокоения -->
@@ -1348,7 +1372,7 @@
                             <span id="stats-total-pill" class="stats-pill">Всего: 0</span>
                         </div>
                         <div id="stats-insight" style="font-size:14px;line-height:1.45;">
-                            Пока нет разобранных мыслей. Утром посмотри на записи при свете дня.
+                            Пока нет разобранных мыслей. Утром открой любую запись при свете дня.
                         </div>
                         <div class="progress-track">
                             <div id="stats-progress-bar" class="progress-bar" style="width:0%;"></div>
@@ -1359,6 +1383,15 @@
                             <span class="stats-heading" style="color:var(--slate);">Карта ночных паттернов</span>
                             <div id="patterns-insight" style="font-size:13px;"></div>
                             <div id="patterns-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Панель экспорта мыслей на сессию -->
+                    <div id="session-export-bar" class="session-export-bar hidden">
+                        <div style="font-size:13.5px;font-weight:600;color:var(--gold);" id="session-export-title">Выбрано для сессии: 0</div>
+                        <div style="display:flex;gap:8px;">
+                            <button id="export-send-all-btn" class="btn-primary" type="button" style="padding:11px 12px;font-size:13px;">Отправить Денису</button>
+                            <button id="export-copy-all-btn" class="btn-secondary" type="button" style="width:auto;padding:11px 13px;font-size:13px;">Скопировать</button>
                         </div>
                     </div>
 
@@ -1391,9 +1424,9 @@
                         <button id="psy-book-btn" class="btn-primary" type="button">Записаться на консультацию</button>
                     </div>
 
-                    <!-- Обратная связь: Идея или ошибка -->
+                    <!-- Обратная связь: Идея или баг -->
                     <div class="card" style="display:flex;flex-direction:column;gap:11px;">
-                        <div style="font-size:15px;font-weight:600;">Идея или ошибка</div>
+                        <div style="font-size:15px;font-weight:600;">Идея или баг</div>
                         <p style="font-size:12.5px;color:var(--muted);">Отдельно от записи на терапию — напишите, если что-то работает не так или есть идея, как улучшить сейф.</p>
 
                         <div class="pills-wrap">
@@ -1412,9 +1445,9 @@
 
                     <!-- Поделиться с другом -->
                     <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-                        <div style="font-size:15px;font-weight:600;">Поделиться с другом</div>
+                        <div style="font-size:15px;font-weight:600;">Поделиться сейфом с другом</div>
                         <p style="font-size:12.5px;color:var(--muted);">Если кто-то из близких не спит из-за мыслей о работе, отправьте ему ссылку на этот бот.</p>
-                        <button id="share-bot-btn" class="btn-secondary" type="button">Поделиться сейфом</button>
+                        <button id="share-bot-btn" class="btn-secondary" type="button">Поделиться сейфом с другом</button>
                     </div>
                 </section>
 
@@ -1452,11 +1485,11 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА: УТРЕННИЙ КПТ-РАЗБОР -->
+    <!-- МОДАЛКА: 4-ШАГОВЫЙ УТРЕННИЙ КПТ-РАЗБОР -->
     <div id="review-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
-                <span style="font-size:16px;font-weight:600;">Открыть при свете дня</span>
+                <span style="font-size:16px;font-weight:600;">Утренний разбор</span>
                 <button id="review-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
             </div>
 
@@ -1465,43 +1498,42 @@
                 <audio id="review-audio" controls playsinline></audio>
             </div>
 
-            <!-- Утренняя тревога -->
+            <!-- Шаг 1: Факт или прогноз -->
+            <div>
+                <span class="card-label">1. Это факт или мой прогноз?</span>
+                <div class="pills-wrap">
+                    <button type="button" class="pill-btn fact-chip" data-fact="Скорее тревожный прогноз">Скорее тревожный прогноз</button>
+                    <button type="button" class="pill-btn fact-chip" data-fact="Есть реальный факт">Есть реальный факт</button>
+                    <button type="button" class="pill-btn fact-chip" data-fact="Смесь факта и домыслов">Смесь факта и домыслов</button>
+                </div>
+            </div>
+
+            <!-- Шаг 2: На что могу повлиять сегодня -->
+            <div>
+                <span class="card-label">2. На что я реально могу повлиять сегодня?</span>
+                <input id="review-action-input" type="text" class="text-input" placeholder="Например: уточню детали на встрече в 11:00">
+            </div>
+
+            <!-- Шаг 3: Уровень тревоги сейчас -->
             <div>
                 <div class="slider-head" style="margin-bottom:4px;">
-                    <span class="card-label" style="margin:0;">Уровень тревоги сейчас утром</span>
+                    <span class="card-label" style="margin:0;">3. Уровень тревоги сейчас</span>
                     <span class="anxiety-val" style="font-size:15px;"><span id="review-morning-val">3</span> <small>/ 10</small></span>
                 </div>
                 <div id="review-compare-hint" style="font-size:11.5px;color:var(--sage);margin-bottom:6px;"></div>
                 <input id="review-morning-slider" type="range" min="1" max="10" value="3" class="range-slider">
             </div>
 
-            <!-- Быстрые КПТ-чипсы -->
+            <!-- Шаг 4: Итог -->
             <div>
-                <span class="card-label">Как это выглядит днём?</span>
-                <div class="pills-wrap">
-                    <button type="button" class="pill-btn cbt-chip" data-cbt="Это скорее прогноз, а не факт">Это скорее прогноз, а не факт</button>
-                    <button type="button" class="pill-btn cbt-chip" data-cbt="Решаемо спокойно днём">Решаемо спокойно днём</button>
-                    <button type="button" class="pill-btn cbt-chip" data-cbt="Не в моей зоне контроля">Не в моей зоне контроля</button>
-                    <button type="button" class="pill-btn cbt-chip" data-cbt="Важно обсудить на сессии">Важно обсудить на сессии</button>
-                </div>
-            </div>
-
-            <!-- Вердикт -->
-            <div>
-                <span class="card-label">Итог</span>
+                <span class="card-label">4. Итог при свете дня</span>
                 <div class="verdict-grid">
-                    <button type="button" class="verdict-btn" data-verdict="deflated">Сдулась к утру</button>
-                    <button type="button" class="verdict-btn" data-verdict="plan">Есть план</button>
-                    <button type="button" class="verdict-btn" data-verdict="session">На сессию</button>
+                    <button type="button" class="verdict-btn" data-verdict="deflated">Сдулась, отпускаю</button>
+                    <button type="button" class="verdict-btn" data-verdict="session">Вынести на сессию</button>
                 </div>
             </div>
 
             <button id="review-save-btn" class="btn-primary" type="button">Сохранить разбор</button>
-
-            <div style="display:flex;gap:8px;padding-top:4px;border-top:1px solid var(--border-soft);">
-                <button id="review-send-btn" class="btn-secondary" type="button" style="flex:1;font-size:12.5px;color:var(--gold);border-color:var(--gold-border);">Отправить Денису на сессию</button>
-                <button id="review-copy-btn" class="btn-secondary" type="button" style="width:auto;padding:10px 12px;font-size:12.5px;">Скопировать</button>
-            </div>
         </div>
     </div>
 
@@ -1516,14 +1548,14 @@
 
             const PSY_USERNAME = 'DenDeryabkin';
             const BOT_URL = 'https://t.me/DeryabkinVaultBot';
-            const LS_THOUGHTS = 'night_vault_thoughts_v5';
-            const LS_UNLOCK_HOUR = 'night_vault_unlock_hour_v5';
-            const LS_ONBOARDING = 'night_vault_onboarding_v5';
+            const LS_THOUGHTS = 'night_vault_thoughts_v6';
+            const LS_UNLOCK_HOUR = 'night_vault_unlock_hour_v6';
+            const LS_ONBOARDING = 'night_vault_onboarding_v6';
 
             const $ = (id) => document.getElementById(id);
 
             /* =========================================================
-               1. TELEGRAM SDK + HAPTICS + УТИЛИТЫ
+               1. TELEGRAM SDK + HAPTICS + УТИЛИТЫ ВРЕМЕНИ (СТРОГО 24Ч)
                ========================================================= */
             let tg = null;
             try {
@@ -1563,6 +1595,74 @@
                     try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
                 }
             };
+
+            const pad2 = (n) => String(n).padStart(2, '0');
+            const formatSec = (s) => `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+            const escapeHTML = (str) => String(str || '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+
+            /** Строго локальное 24-часовое время ЧЧ:ММ */
+            function formatHHMM(date) {
+                return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+            }
+
+            /** Умный расчёт timestamp открытия сейфа по локальному времени */
+            function getUnlockTimestamp(unlockHour) {
+                const now = new Date();
+                const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), unlockHour, 0, 0, 0);
+                if (target <= now) {
+                    target.setDate(target.getDate() + 1);
+                }
+                return target.getTime();
+            }
+
+            /** Читаемое время создания: «Сегодня, 23:40», «Вчера, 02:15» или «12 дек, 21:10» */
+            function formatCreatedLabel(ts) {
+                const d = new Date(ts);
+                const now = new Date();
+                const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+                const yesterdayStart = todayStart - 24 * 3600 * 1000;
+                const hhmm = formatHHMM(d);
+
+                if (d.getTime() >= todayStart) return `Сегодня, ${hhmm}`;
+                if (d.getTime() >= yesterdayStart) return `Вчера, ${hhmm}`;
+                const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+                return `${d.getDate()} ${months[d.getMonth()]}, ${hhmm}`;
+            }
+
+            /** Текст обратного отсчёта: «Откроется сегодня в 08:00 (через 4 ч 12 мин)» */
+            function formatUnlockCountdown(unlockAt) {
+                const now = new Date();
+                const target = new Date(unlockAt);
+                const diffMs = unlockAt - now.getTime();
+                if (diffMs <= 0) return 'Уже можно открыть';
+
+                const totalMin = Math.ceil(diffMs / 60000);
+                const hours = Math.floor(totalMin / 60);
+                const mins = totalMin % 60;
+
+                const isSameDay =
+                    target.getFullYear() === now.getFullYear() &&
+                    target.getMonth() === now.getMonth() &&
+                    target.getDate() === now.getDate();
+
+                const dayWord = isSameDay ? 'сегодня' : 'завтра';
+                const timeStr = formatHHMM(target);
+
+                let remStr = '';
+                if (hours > 0 && mins > 0) remStr = `${hours} ч ${mins} мин`;
+                else if (hours > 0) remStr = `${hours} ч`;
+                else remStr = `${mins} мин`;
+
+                return `Откроется ${dayWord} в ${timeStr} (через ${remStr})`;
+            }
+
+            // Живые часы в шапке (обновляются каждую секунду)
+            function updateLiveClock() {
+                const el = $('live-clock');
+                if (el) el.textContent = formatHHMM(new Date());
+            }
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
 
             let toastTimer = null;
             function showToast(msg) {
@@ -1613,34 +1713,27 @@
                 return `Браузер · ${os}`;
             }
 
-            const pad2 = (n) => String(n).padStart(2, '0');
-            const formatSec = (s) => `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
-            const escapeHTML = (str) => String(str || '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
-
-            function formatDateTime(iso) {
-                const d = new Date(iso);
-                const m = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-                return `${d.getDate()} ${m[d.getMonth()]}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-            }
-
             /* =========================================================
-               2. ХРАНИЛИЩЕ И ДЕМО-ДАННЫЕ
+               2. ХРАНИЛИЩЕ И ДЕМО-ДАННЫЕ (ОТНОСИТЕЛЬНО DATE.NOW())
                ========================================================= */
             function getDemoThoughts() {
                 const now = Date.now();
                 return [
                     {
                         id: 'demo-1',
-                        text: 'Кажется, я сегодня резко ответил коллеге на созвоне. Завтра все будут это обсуждать и решат, что со мной тяжело работать.',
+                        text: 'Кажется, я резко ответил коллеге на созвоне. Завтра все будут это обсуждать и решат, что со мной тяжело работать.',
                         audioData: null,
                         audioDuration: 0,
                         category: 'no-control',
                         nightAnxiety: 8,
                         morningAnxiety: null,
-                        cbtNote: '',
+                        cbtFact: '',
+                        cbtAction: '',
                         verdict: null,
-                        createdAt: new Date(now - 9 * 3600 * 1000).toISOString(),
+                        createdAt: now - 14 * 3600 * 1000,
                         unlockHour: 8,
+                        unlockAt: now - 6 * 3600 * 1000,
+                        unlockedEarly: false,
                         isDemo: true
                     },
                     {
@@ -1651,10 +1744,13 @@
                         category: 'control',
                         nightAnxiety: 7,
                         morningAnxiety: 2,
-                        cbtNote: 'Это скорее прогноз, а не факт',
+                        cbtFact: 'Скорее тревожный прогноз',
+                        cbtAction: 'Спокойно доделаю отчёт за 20 минут утром и предупрежу о сроке',
                         verdict: 'deflated',
-                        createdAt: new Date(now - 30 * 3600 * 1000).toISOString(),
+                        createdAt: now - 36 * 3600 * 1000,
                         unlockHour: 8,
+                        unlockAt: now - 26 * 3600 * 1000,
+                        unlockedEarly: false,
                         isDemo: true
                     }
                 ];
@@ -1678,7 +1774,7 @@
                     localStorage.setItem(LS_THOUGHTS, JSON.stringify(list));
                     return true;
                 } catch (e) {
-                    showToast('Память браузера заполнена — попробуй удалить старую аудиозапись');
+                    showToast('Память браузера заполнена — удали старую аудиозапись');
                     return false;
                 }
             }
@@ -1696,6 +1792,7 @@
                ========================================================= */
             const state = {
                 thoughts: loadThoughts(),
+                activeTab: 'unload',
                 category: 'control',
                 unlockHour: loadUnlockHour(),
                 isRecording: false,
@@ -1711,13 +1808,13 @@
                 breathActive: false,
                 breathTimers: [],
                 reviewId: null,
-                reviewDraft: { morningAnxiety: 3, cbtNote: '', verdict: null },
+                reviewDraft: { cbtFact: '', cbtAction: '', morningAnxiety: 3, verdict: null },
                 feedbackType: 'bug',
                 onbIndex: 0
             };
 
             function updateVaultBadge() {
-                const count = state.thoughts.filter(t => !t.verdict).length;
+                const count = state.thoughts.length;
                 const badge = $('vault-badge');
                 if (!badge) return;
                 if (count > 0) {
@@ -1734,6 +1831,7 @@
             function switchTab(tab) {
                 haptic.select();
                 stopBreathing();
+                state.activeTab = tab;
                 const views = { unload: $('view-unload'), vault: $('view-vault'), psy: $('view-psy') };
                 const tabs = { unload: $('tab-unload'), vault: $('tab-vault'), psy: $('tab-psy') };
 
@@ -1748,7 +1846,7 @@
             if ($('tab-unload')) $('tab-unload').addEventListener('click', () => switchTab('unload'));
             if ($('tab-vault')) $('tab-vault').addEventListener('click', () => switchTab('vault'));
             if ($('tab-psy')) $('tab-psy').addEventListener('click', () => switchTab('psy'));
-            if ($('header-book-btn')) $('header-book-btn').addEventListener('click', () => switchTab('psy'));
+            if ($('header-psy-link')) $('header-psy-link').addEventListener('click', () => switchTab('psy'));
 
             /* =========================================================
                5. ОНБОРДИНГ (3 ШАГА)
@@ -1764,7 +1862,7 @@
                 },
                 {
                     title: '3. Посмотри при свете дня',
-                    text: 'Утром оцени тревогу заново: большинство ночных страхов теряют остроту, а важное можно отправить Денису на сессию.'
+                    text: 'Утром пройди короткий КПТ-разбор: большинство ночных страхов теряют остроту, а важное можно отправить Денису на сессию.'
                 }
             ];
 
@@ -1967,7 +2065,7 @@
                 updateNightAnxiety(Number(nightSlider.value));
             }
 
-            // Время открытия
+            // Переключатель времени открытия (07:00 / 08:00 / 09:00 / 10:00)
             function applyUnlockHour(hour) {
                 state.unlockHour = hour;
                 try { localStorage.setItem(LS_UNLOCK_HOUR, String(hour)); } catch (e) {}
@@ -1975,7 +2073,7 @@
                     b.classList.toggle('active', Number(b.dataset.hour) === hour);
                 });
                 if ($('lock-btn-label')) {
-                    $('lock-btn-label').textContent = `Запереть в сейф до ${pad2(hour)}:00`;
+                    $('lock-btn-label').textContent = `Запереть до утра (${pad2(hour)}:00)`;
                 }
             }
             document.querySelectorAll('.time-pill').forEach(btn => {
@@ -1986,7 +2084,7 @@
             });
             applyUnlockHour(state.unlockHour);
 
-            // Кнопка «Запереть в сейф»
+            // Главная кнопка «Запереть до утра (ЧЧ:00)»
             if ($('lock-thought-btn')) {
                 $('lock-thought-btn').addEventListener('click', () => {
                     if (state.isRecording) {
@@ -2001,18 +2099,24 @@
                         return;
                     }
 
+                    const nowTs = Date.now();
+                    const unlockAt = getUnlockTimestamp(state.unlockHour);
+
                     const newThought = {
-                        id: 'th-' + Date.now(),
+                        id: 'th-' + nowTs,
                         text,
                         audioData: state.recordedDataUrl,
                         audioDuration: state.recordedDuration,
                         category: state.category,
                         nightAnxiety: nightSlider ? Number(nightSlider.value) : 7,
                         morningAnxiety: null,
-                        cbtNote: '',
+                        cbtFact: '',
+                        cbtAction: '',
                         verdict: null,
-                        createdAt: new Date().toISOString(),
+                        createdAt: nowTs,
                         unlockHour: state.unlockHour,
+                        unlockAt,
+                        unlockedEarly: false,
                         isDemo: false
                     };
 
@@ -2027,12 +2131,13 @@
                     if (input) input.value = '';
                     clearVoiceDraft();
 
-                    if ($('lock-confirm-title')) {
-                        $('lock-confirm-title').textContent = `Мысль заперта до ${pad2(state.unlockHour)}:00`;
-                    }
+                    const countdownText = formatUnlockCountdown(unlockAt);
+                    if ($('lock-confirm-title')) $('lock-confirm-title').textContent = 'Мысль заперта в сейфе';
+                    if ($('lock-confirm-sub')) $('lock-confirm-sub').textContent = `${countdownText}. Сейчас её не нужно решать.`;
                     if ($('lock-confirm-banner')) $('lock-confirm-banner').classList.remove('hidden');
                     if ($('calm-tools-panel')) $('calm-tools-panel').classList.remove('hidden');
-                    showToast(`Мысль заперта до ${pad2(state.unlockHour)}:00`);
+                    if ($('toggle-calm-tools-btn')) $('toggle-calm-tools-btn').textContent = 'Скрыть инструменты для сна ▴';
+                    showToast(countdownText);
                 });
             }
 
@@ -2044,7 +2149,7 @@
                     if (!panel) return;
                     const isHidden = panel.classList.toggle('hidden');
                     $('toggle-calm-tools-btn').textContent = isHidden
-                        ? 'Инструменты для сна (дыхание и дождь) ▾'
+                        ? 'Успокоиться перед сном (дыхание и дождь) ▾'
                         : 'Скрыть инструменты для сна ▴';
                 });
             }
@@ -2181,7 +2286,7 @@
             }
 
             /* =========================================================
-               8. ФОНОВЫЙ ЗВУК НА 10 МИНУТ (WEB AUDIO API)
+               8. ФОНОВЫЙ ЗВУК НА 10 МИНУТ (WEB AUDIO API + ПЛАВНОЕ ЗАТУХАНИЕ)
                ========================================================= */
             const ambient = { ctx: null, source: null, gain: null, mode: null, remSec: 0, iv: null, vol: 0.35 };
 
@@ -2273,6 +2378,9 @@
                     ambient.iv = setInterval(() => {
                         ambient.remSec--;
                         tick();
+                        if (ambient.remSec === 15 && ambient.gain && ambient.ctx) {
+                            ambient.gain.gain.linearRampToValueAtTime(0.001, ambient.ctx.currentTime + 15);
+                        }
                         if (ambient.remSec <= 0) stopAmbient();
                     }, 1000);
                 } catch (e) {
@@ -2294,13 +2402,18 @@
             }
 
             /* =========================================================
-               9. ВКЛАДКА 2: СЕЙФ, СТАТИСТИКА И УТРЕННИЙ РАЗБОР
+               9. ВКЛАДКА 2: СЕЙФ, СТАТИСТИКА, БЛОКИРОВКА И ЭКСПОРТ
                ========================================================= */
             const CAT_META = {
                 'control': { label: 'Могу повлиять завтра', cls: 'badge-gold', color: 'var(--gold)' },
                 'no-control': { label: 'Вне моего контроля', cls: 'badge-slate', color: 'var(--slate)' },
                 'noise': { label: 'Тревожный шум', cls: 'badge-sage', color: 'var(--sage)' }
             };
+
+            function isThoughtLocked(t) {
+                if (t.unlockedEarly) return false;
+                return typeof t.unlockAt === 'number' && Date.now() < t.unlockAt;
+            }
 
             function renderStats() {
                 const total = state.thoughts.length;
@@ -2354,8 +2467,56 @@
                     `).join('');
                 }
 
+                // Панель экспорта для сессии
+                const sessionItems = state.thoughts.filter(t => t.verdict === 'session');
+                const expBar = $('session-export-bar');
+                if (expBar) {
+                    if (sessionItems.length > 0) {
+                        expBar.classList.remove('hidden');
+                        $('session-export-title').textContent = `Выбрано для сессии: ${sessionItems.length}`;
+                    } else {
+                        expBar.classList.add('hidden');
+                    }
+                }
+
                 const hasDemo = state.thoughts.some(t => t.isDemo);
                 if ($('demo-clear-wrap')) $('demo-clear-wrap').classList.toggle('hidden', !hasDemo);
+            }
+
+            function buildSessionExportText() {
+                const items = state.thoughts.filter(t => t.verdict === 'session');
+                if (!items.length) return '';
+                const lines = ['Денис, привет! Подборка ночных мыслей из Сейфа на ближайшую сессию:', ''];
+                items.forEach((t, idx) => {
+                    const body = t.text ? `«${t.text}»` : `[Голосовая заметка, ${formatSec(t.audioDuration || 0)}]`;
+                    lines.push(`${idx + 1}. ${body}`);
+                    lines.push(`   • Тревога: ночью ${t.nightAnxiety}/10 → утром ${typeof t.morningAnxiety === 'number' ? t.morningAnxiety : '—'}/10`);
+                    if (t.cbtFact) lines.push(`   • Взгляд днём: ${t.cbtFact}`);
+                    if (t.cbtAction) lines.push(`   • На что могу повлиять: ${t.cbtAction}`);
+                    lines.push('');
+                });
+                return lines.join('\n').trim();
+            }
+
+            if ($('export-send-all-btn')) {
+                $('export-send-all-btn').addEventListener('click', () => {
+                    const msg = buildSessionExportText();
+                    if (!msg) return;
+                    copyText(msg);
+                    haptic.medium();
+                    showToast('Скопировано — открываю чат с Денисом');
+                    openTelegramUrl(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(msg)}`);
+                });
+            }
+
+            if ($('export-copy-all-btn')) {
+                $('export-copy-all-btn').addEventListener('click', () => {
+                    const msg = buildSessionExportText();
+                    if (!msg) return;
+                    copyText(msg);
+                    haptic.success();
+                    showToast('Текст для сессии скопирован');
+                });
             }
 
             if ($('clear-demo-btn')) {
@@ -2384,26 +2545,47 @@
 
                 listEl.innerHTML = state.thoughts.map(t => {
                     const cat = CAT_META[t.category] || CAT_META['control'];
+                    const locked = isThoughtLocked(t);
+
                     let vBadge = '';
-                    if (t.verdict === 'deflated') vBadge = '<span class="badge badge-sage">Сдулась к утру</span>';
-                    else if (t.verdict === 'plan') vBadge = '<span class="badge badge-slate">Есть план</span>';
+                    if (t.verdict === 'deflated') vBadge = '<span class="badge badge-sage">Сдулась, отпускаю</span>';
                     else if (t.verdict === 'session') vBadge = '<span class="badge badge-gold">На сессию</span>';
+
+                    if (locked) {
+                        return `
+                            <article class="thought-card">
+                                <div class="thought-meta">
+                                    <span>${formatCreatedLabel(t.createdAt)}</span>
+                                    <div style="display:flex;align-items:center;gap:6px;">
+                                        <span class="badge ${cat.cls}">${cat.label}</span>
+                                        <button type="button" data-del="${t.id}" style="color:var(--muted);padding:2px 5px;" title="Удалить">✕</button>
+                                    </div>
+                                </div>
+                                <div class="locked-box">
+                                    <div style="font-size:13.5px;font-weight:600;color:var(--gold);" data-countdown="${t.id}">
+                                        ${formatUnlockCountdown(t.unlockAt)}
+                                    </div>
+                                    <div style="font-size:12px;color:var(--muted);">Мысль в сейфе. Сейчас можно спокойно спать.</div>
+                                    <button type="button" class="early-btn" data-early="${t.id}">Открыть раньше, если очень нужно</button>
+                                </div>
+                                <div class="thought-footer">
+                                    <span style="font-size:12px;color:var(--muted);">Ночью: <strong style="color:var(--text);">${t.nightAnxiety}/10</strong></span>
+                                </div>
+                            </article>
+                        `;
+                    }
 
                     return `
                         <article class="thought-card ${t.verdict === 'session' ? 'session-card' : ''}">
                             <div class="thought-meta">
-                                <span>${formatDateTime(t.createdAt)}${t.isDemo ? ' · демо' : ''}</span>
+                                <span>${formatCreatedLabel(t.createdAt)}${t.isDemo ? ' · демо' : ''}</span>
                                 <div style="display:flex;align-items:center;gap:6px;">
                                     <span class="badge ${cat.cls}">${cat.label}</span>
                                     <button type="button" data-del="${t.id}" style="color:var(--muted);padding:2px 5px;" title="Удалить">✕</button>
                                 </div>
                             </div>
 
-                            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                                <span class="badge badge-slate">До ${pad2(t.unlockHour || 8)}:00</span>
-                                ${vBadge}
-                            </div>
-
+                            ${vBadge ? `<div>${vBadge}</div>` : ''}
                             ${t.text ? `<p class="thought-text">${escapeHTML(t.text)}</p>` : ''}
                             ${t.audioData ? `
                                 <div class="voice-preview" style="padding:8px;">
@@ -2414,7 +2596,8 @@
                                     <audio controls playsinline src="${t.audioData}"></audio>
                                 </div>
                             ` : ''}
-                            ${t.cbtNote ? `<div style="font-size:12px;color:var(--slate);">Днём: <strong style="color:var(--text);">${escapeHTML(t.cbtNote)}</strong></div>` : ''}
+                            ${t.cbtFact ? `<div style="font-size:12px;color:var(--slate);">Взгляд днём: <strong style="color:var(--text);">${escapeHTML(t.cbtFact)}</strong></div>` : ''}
+                            ${t.cbtAction ? `<div style="font-size:12px;color:var(--slate);">Шаг сегодня: <strong style="color:var(--text);">${escapeHTML(t.cbtAction)}</strong></div>` : ''}
 
                             <div class="thought-footer">
                                 <span style="font-size:12px;color:var(--muted);">
@@ -2440,6 +2623,19 @@
                     });
                 });
 
+                listEl.querySelectorAll('[data-early]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        haptic.medium();
+                        const t = state.thoughts.find(x => x.id === btn.dataset.early);
+                        if (t) {
+                            t.unlockedEarly = true;
+                            saveThoughts(state.thoughts);
+                            renderVault();
+                            openReviewModal(t.id);
+                        }
+                    });
+                });
+
                 listEl.querySelectorAll('[data-review]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         haptic.light();
@@ -2448,18 +2644,31 @@
                 });
             }
 
+            // Обновление обратного отсчёта на заблокированных карточках каждые 30 секунд
+            setInterval(() => {
+                if (state.activeTab !== 'vault') return;
+                let needRerender = false;
+                state.thoughts.forEach(t => {
+                    const el = document.querySelector(`[data-countdown="${t.id}"]`);
+                    if (el) {
+                        if (!isThoughtLocked(t)) needRerender = true;
+                        else el.textContent = formatUnlockCountdown(t.unlockAt);
+                    }
+                });
+                if (needRerender) renderVault();
+            }, 30000);
+
             /* =========================================================
-               10. МОДАЛКА УТРЕННЕГО КПТ-РАЗБОРА
+               10. МОДАЛКА 4-ШАГОВОГО УТРЕННЕГО КПТ-РАЗБОРА
                ========================================================= */
             function syncReviewUI() {
-                document.querySelectorAll('.cbt-chip').forEach(b => {
-                    b.classList.toggle('active', b.dataset.cbt === state.reviewDraft.cbtNote);
+                document.querySelectorAll('.fact-chip').forEach(b => {
+                    b.classList.toggle('active', b.dataset.fact === state.reviewDraft.cbtFact);
                 });
                 document.querySelectorAll('.verdict-btn').forEach(b => {
-                    b.classList.remove('active-sage', 'active-slate', 'active-gold');
+                    b.classList.remove('active-sage', 'active-gold');
                     if (b.dataset.verdict === state.reviewDraft.verdict) {
                         if (b.dataset.verdict === 'deflated') b.classList.add('active-sage');
-                        if (b.dataset.verdict === 'plan') b.classList.add('active-slate');
                         if (b.dataset.verdict === 'session') b.classList.add('active-gold');
                     }
                 });
@@ -2479,8 +2688,9 @@
                 if (!t) return;
                 state.reviewId = id;
                 state.reviewDraft = {
+                    cbtFact: t.cbtFact || '',
+                    cbtAction: t.cbtAction || '',
                     morningAnxiety: typeof t.morningAnxiety === 'number' ? t.morningAnxiety : Math.max(1, t.nightAnxiety - 3),
-                    cbtNote: t.cbtNote || '',
                     verdict: t.verdict || null
                 };
 
@@ -2492,6 +2702,7 @@
                     $('review-audio-wrap').classList.add('hidden');
                 }
 
+                $('review-action-input').value = state.reviewDraft.cbtAction;
                 $('review-morning-slider').value = String(state.reviewDraft.morningAnxiety);
                 updateReviewCompare(t.nightAnxiety, state.reviewDraft.morningAnxiety);
                 syncReviewUI();
@@ -2506,10 +2717,10 @@
                 });
             }
 
-            document.querySelectorAll('.cbt-chip').forEach(btn => {
+            document.querySelectorAll('.fact-chip').forEach(btn => {
                 btn.addEventListener('click', () => {
                     haptic.select();
-                    state.reviewDraft.cbtNote = state.reviewDraft.cbtNote === btn.dataset.cbt ? '' : btn.dataset.cbt;
+                    state.reviewDraft.cbtFact = state.reviewDraft.cbtFact === btn.dataset.fact ? '' : btn.dataset.fact;
                     syncReviewUI();
                 });
             });
@@ -2522,65 +2733,23 @@
                 });
             });
 
-            function saveCurrentReview() {
-                const t = state.thoughts.find(x => x.id === state.reviewId);
-                if (!t) return null;
-                t.morningAnxiety = state.reviewDraft.morningAnxiety;
-                t.cbtNote = state.reviewDraft.cbtNote;
-                t.verdict = state.reviewDraft.verdict || 'deflated';
-                saveThoughts(state.thoughts);
-                updateVaultBadge();
-                return t;
-            }
-
-            function buildSingleSessionText(t) {
-                const body = t.text ? `«${t.text}»` : `[Голосовая заметка, ${formatSec(t.audioDuration || 0)}]`;
-                const lines = [
-                    'Денис, привет! Хочу обсудить на сессии ночную мысль из Сейфа:',
-                    '',
-                    body,
-                    `• Тревога: ночью ${t.nightAnxiety}/10 → утром ${state.reviewDraft.morningAnxiety}/10`
-                ];
-                if (state.reviewDraft.cbtNote) lines.push(`• Днём: ${state.reviewDraft.cbtNote}`);
-                return lines.join('\n');
-            }
-
             if ($('review-save-btn')) {
                 $('review-save-btn').addEventListener('click', () => {
                     if (!state.reviewDraft.verdict) {
-                        showToast('Выбери итог разбора');
+                        showToast('Выбери итог на шаге 4');
                         return;
                     }
-                    saveCurrentReview();
-                    haptic.success();
-                    $('review-modal').classList.add('hidden');
-                    renderVault();
-                    showToast('Разбор сохранён');
-                });
-            }
-
-            if ($('review-send-btn')) {
-                $('review-send-btn').addEventListener('click', () => {
-                    state.reviewDraft.verdict = 'session';
-                    const t = saveCurrentReview();
-                    if (!t) return;
-                    const msg = buildSingleSessionText(t);
-                    copyText(msg);
-                    haptic.medium();
-                    $('review-modal').classList.add('hidden');
-                    renderVault();
-                    showToast('Скопировано — открываю чат с Денисом');
-                    openTelegramUrl(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(msg)}`);
-                });
-            }
-
-            if ($('review-copy-btn')) {
-                $('review-copy-btn').addEventListener('click', () => {
                     const t = state.thoughts.find(x => x.id === state.reviewId);
                     if (!t) return;
-                    copyText(buildSingleSessionText(t));
+                    t.cbtFact = state.reviewDraft.cbtFact;
+                    t.cbtAction = $('review-action-input').value.trim();
+                    t.morningAnxiety = state.reviewDraft.morningAnxiety;
+                    t.verdict = state.reviewDraft.verdict;
+                    saveThoughts(state.thoughts);
                     haptic.success();
-                    showToast('Текст для сессии скопирован');
+                    $('review-modal').classList.add('hidden');
+                    renderVault();
+                    showToast('Утренний разбор сохранён');
                 });
             }
 
