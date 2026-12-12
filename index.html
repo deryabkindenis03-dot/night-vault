@@ -212,6 +212,23 @@
             color: var(--amber);
         }
 
+        .header-book-btn {
+            padding: 7px 11px;
+            border-radius: 10px;
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: var(--amber);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .header-book-btn:hover {
+            background: var(--amber);
+            color: #0b1020;
+        }
+
         /* =========================================================
            4. МИНИ-ПАНЕЛЬ ФОНОВОГО ЗВУКА (ЕСЛИ ИГРАЕТ)
            ========================================================= */
@@ -690,6 +707,79 @@
             margin-top: 2px;
         }
 
+        /* Выбор ритма дыхания и переключатель вибрации */
+        .rhythm-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .rhythm-pill {
+            padding: 8px 6px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .rhythm-pill.active {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .toggle-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            font-size: 12px;
+            color: var(--lavender);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 38px;
+            height: 22px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            background: var(--border);
+            transition: background 0.2s;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--text);
+            transition: transform 0.2s;
+        }
+
+        .toggle-switch.on {
+            background: var(--amber);
+        }
+
+        .toggle-switch.on::after {
+            transform: translateX(16px);
+            background: #0b1020;
+        }
+
         /* Генератор дождя и розового шума */
         .ambient-card {
             width: 100%;
@@ -880,6 +970,104 @@
         .stats-drop {
             font-size: 12px;
             color: var(--lavender);
+        }
+
+        /* Карта ночных паттернов */
+        .patterns-box {
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .patterns-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--lavender);
+        }
+
+        .patterns-insight {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .patterns-insight strong {
+            color: var(--amber);
+        }
+
+        .pattern-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .pattern-row-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: var(--lavender);
+        }
+
+        .pattern-bar-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(11, 16, 32, 0.8);
+            overflow: hidden;
+        }
+
+        .pattern-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        /* Вкладка «Психолог» */
+        .psy-hero-card {
+            background: linear-gradient(145deg, #162240 0%, #11182d 100%);
+            border: 1px solid var(--amber-border);
+            border-radius: var(--radius-xl);
+            padding: 20px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .psy-action-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .psy-action-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .psy-action-desc {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .device-chip {
+            font-size: 11px;
+            color: var(--muted);
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 7px 10px;
         }
 
         /* Блок экспорта на сессию */
@@ -1073,10 +1261,10 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-top: 1px solid var(--border-soft);
-            padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+            padding: 10px 12px max(12px, env(safe-area-inset-bottom));
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
             z-index: 20;
         }
 
@@ -1084,10 +1272,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            padding: 10px;
+            gap: 5px;
+            padding: 10px 6px;
             border-radius: 12px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 500;
             color: var(--muted);
             border: 1px solid transparent;
@@ -1393,6 +1581,7 @@
                     </div>
                 </div>
                 <div class="header-actions">
+                    <button id="header-book-btn" class="header-book-btn" type="button">Записаться</button>
                     <button id="open-onboarding-btn" class="icon-btn" type="button" title="Как это работает" aria-label="Как это работает">?</button>
                 </div>
             </header>
@@ -1509,23 +1698,24 @@
                     <div id="calm-screen" class="calm-screen hidden">
                         <div class="calm-icon">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                <circle cx="12" cy="16" r="1"/>
-                            </svg>
-                        </div>
-
-                        <div>
-                            <h2 id="calm-confirm-title" class="calm-title">Мысль в сейфе до 08:00</h2>
-                            <p class="calm-desc">Сейчас ты можешь отдыхать. Вернёмся к этому при свете дня.</p>
-                        </div>
-
-                        <!-- 3 спокойных выдоха -->
+                        <!-- Дыхание с закрытыми глазами -->
                         <div class="breath-box">
                             <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-                                <span style="font-size:13.5px;font-weight:600;">3 спокойных выдоха</span>
-                                <span id="breath-counter" style="font-size:12px;color:var(--amber);font-weight:500;">4–2–6</span>
+                                <span style="font-size:13.5px;font-weight:600;">Дыхание для сна</span>
+                                <span id="breath-counter" style="font-size:12px;color:var(--amber);font-weight:500;">4–6 · 3 цикла</span>
                             </div>
+
+                            <div class="rhythm-grid">
+                                <button type="button" class="rhythm-pill active" data-rhythm="3-exhale">3 выдоха</button>
+                                <button type="button" class="rhythm-pill" data-rhythm="4-7-8">4-7-8 сон</button>
+                                <button type="button" class="rhythm-pill" data-rhythm="box">Квадрат</button>
+                            </div>
+
+                            <button id="breath-vibe-toggle" class="toggle-row" type="button" aria-pressed="true">
+                                <span>Вибрация в ритм (можно закрыть глаза)</span>
+                                <span id="breath-vibe-switch" class="toggle-switch on"></span>
+                            </button>
+
                             <div class="breath-stage">
                                 <div class="breath-ring"></div>
                                 <div id="breath-circle" class="breath-circle">
@@ -1554,20 +1744,7 @@
                                 </div>
                                 <button id="btn-ambient-stop" class="btn-secondary" type="button" style="padding:9px;font-size:12.5px;">Остановить звук</button>
                             </div>
-                        </div>
-
-                        <button id="calm-back-btn" class="btn-primary" type="button">Я готов(а) спать</button>
-                        <button id="calm-another-btn" class="btn-ghost" type="button">Выгрузить ещё одну мысль</button>
-                    </div>
-
-                </section>
-
-                <!-- =========================================
-                     ВКЛАДКА 2: СЕЙФ (УТРЕННИЙ РАЗБОР + КПТ-СТАТИСТИКА)
-                     ========================================= -->
-                <section id="view-vault" class="section-stack hidden">
-
-                    <!-- Счётчик сдувшихся тревог -->
+                    <!-- Счётчик сдувшихся тревог + Карта ночных паттернов -->
                     <div class="stats-card">
                         <div class="stats-top">
                             <span class="stats-heading">Счётчик сдувшихся тревог</span>
@@ -1580,6 +1757,16 @@
                             <div id="stats-progress-bar" class="progress-bar" style="width: 0%;"></div>
                         </div>
                         <div id="stats-drop" class="stats-drop"></div>
+
+                        <div id="patterns-box" class="patterns-box hidden">
+                            <span class="patterns-title">Карта ночных паттернов</span>
+                            <div id="patterns-insight" class="patterns-insight"></div>
+                            <div id="patterns-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="demo-clear-wrap" class="hidden" style="display:flex;justify-content:flex-end;">
+                        <button id="clear-demo-btn" class="btn-ghost" type="button" style="font-size:11.5px;padding:4px 8px;">Очистить демо-записи</button>
                     </div>
 
                     <!-- Блок отправки мыслей на сессию -->
@@ -1589,12 +1776,15 @@
                                 Выбрано на сессию: <span id="session-count">0</span>
                             </div>
                             <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
-                                Скопируется автоматически и откроется чат с Денисом
+                                Можно отправить сразу в чат или скопировать текстом
                             </div>
                         </div>
                         <div class="session-banner-actions">
                             <button id="send-session-btn" class="btn-primary" type="button" style="padding:10px 12px;font-size:12.5px;">
-                                Отправить Денису (@DenDeryabkin)
+                                Отправить Денису
+                            </button>
+                            <button id="copy-session-btn" class="btn-secondary" type="button" style="width:auto;padding:10px 12px;font-size:12.5px;white-space:nowrap;">
+                                Скопировать
                             </button>
                         </div>
                     </div>
@@ -1608,6 +1798,59 @@
                         <p style="font-size:12px;color:var(--muted);margin-top:6px;">
                             Если ночью появятся тревожные мысли, выгрузи их на вкладке «Выгрузить».
                         </p>
+                    </div>
+
+                </section>
+
+                <!-- =========================================
+                     ВКЛАДКА 3: ПСИХОЛОГ (ЗАПИСЬ, ШЕРИНГ, БАГИ/ИДЕИ)
+                     ========================================= -->
+                <section id="view-psy" class="section-stack hidden">
+
+                    <!-- Карточка психолога и запись -->
+                    <div class="psy-hero-card">
+                        <div class="psy-avatar">ДД</div>
+                        <div>
+                            <h2 style="font-size:19px;font-weight:700;">Денис Дерябкин</h2>
+                            <div style="font-size:13px;color:var(--amber);margin-top:2px;">Психолог-консультант · @DenDeryabkin</div>
+                        </div>
+                        <p style="font-size:13.5px;color:var(--text);line-height:1.55;">
+                            Если тревожные ночи повторяются чаще пары раз в неделю — не обязательно справляться в одиночку. Приходите, разберём причины бережно и без спешки.
+                        </p>
+                        <button id="psy-book-btn" class="btn-primary" type="button">
+                            Записаться на консультацию
+                        </button>
+                    </div>
+
+                    <!-- Поделиться с другом -->
+                    <div class="psy-action-card">
+                        <div class="psy-action-title">Поделиться с другом</div>
+                        <p class="psy-action-desc">
+                            Знаете кого-то, кто не спит из-за мыслей о работе? Поделитесь ботом — это бесплатно и помогает выгрузить голову перед сном.
+                        </p>
+                        <button id="share-bot-btn" class="btn-secondary" type="button">
+                            Поделиться сейфом
+                        </button>
+                    </div>
+
+                    <!-- Обратная связь: идея или ошибка -->
+                    <div class="psy-action-card">
+                        <div class="psy-action-title">Обратная связь: идея или ошибка</div>
+                        <p class="psy-action-desc">
+                            Заметили баг или знаете, чего не хватает в приложении? Напишите сюда — это отдельно от записи на консультацию.
+                        </p>
+                        <button id="open-feedback-btn" class="btn-secondary" type="button">
+                            Сообщить об ошибке или предложить идею
+                        </button>
+                    </div>
+
+                    <!-- Напоминание о приватности -->
+                    <div class="privacy-box">
+                        <svg width="18" height="18" style="flex-shrink:0;color:var(--sage);margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <span>Конфиденциальность: все ваши текстовые и голосовые записи хранятся исключительно на вашем телефоне и никуда не отправляются.</span>
                     </div>
 
                 </section>
@@ -1630,6 +1873,10 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
                     Сейф
                     <span id="vault-badge" class="nav-badge hidden">0</span>
+                </button>
+                <button id="tab-psy" class="nav-tab" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Психолог
                 </button>
             </nav>
 
@@ -1719,34 +1966,34 @@
     </div>
 
     <!-- =========================================================
-         МОДАЛКА 3: «О ПСИХОЛОГЕ»
+         МОДАЛКА 3: ОБРАТНАЯ СВЯЗЬ (#баг / #идея)
          ========================================================= -->
-    <div id="psy-modal" class="modal-backdrop hidden">
-        <div class="modal-sheet" style="text-align:center;">
-            <div style="display:flex;justify-content:flex-end;">
-                <button id="psy-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+    <div id="feedback-modal" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <span class="modal-title">Обратная связь</span>
+                <button id="feedback-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
             </div>
 
-            <div class="psy-avatar">ДД</div>
-
-            <div>
-                <div style="font-size:19px;font-weight:700;">Денис Дерябкин</div>
-                <div style="font-size:13px;color:var(--amber);margin-top:2px;">Психолог-консультант · @DenDeryabkin</div>
+            <div class="pills-wrap">
+                <button type="button" class="pill-btn feedback-type-pill active" data-fbtype="bug">Нашла(ёл) ошибку (#баг)</button>
+                <button type="button" class="pill-btn feedback-type-pill" data-fbtype="idea">Идея для улучшения (#идея)</button>
             </div>
 
-            <p style="font-size:13.5px;color:var(--text);line-height:1.55;">
-                Если тревожные ночи повторяются чаще пары раз в неделю — приходите, разберём причины бережно и без спешки.
-            </p>
+            <textarea
+                id="feedback-text"
+                class="text-input"
+                rows="4"
+                style="resize:none;line-height:1.45;"
+                placeholder="Опишите коротко, что произошло или какую функцию хотелось бы добавить..."
+            ></textarea>
 
-            <div class="privacy-box" style="text-align:left;">
-                <svg width="18" height="18" style="flex-shrink:0;color:var(--sage);margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-                <span>Все ваши текстовые и голосовые заметки хранятся только на вашем телефоне и никуда не передаются.</span>
+            <div id="feedback-device-info" class="device-chip"></div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <button id="feedback-send-btn" class="btn-primary" type="button">Отправить разработчику</button>
+                <button id="feedback-copy-btn" class="btn-secondary" type="button">Скопировать сообщение</button>
             </div>
-
-            <button id="psy-telegram-btn" class="btn-primary" type="button">Написать Денису в Telegram</button>
         </div>
     </div>
 
@@ -1758,6 +2005,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const PSY_USERNAME = 'DenDeryabkin';
+            const BOT_URL = 'https://t.me/DeryabkinVaultBot';
             const LS_THOUGHTS = 'night_vault_thoughts_v4';
             const LS_UNLOCK_HOUR = 'night_vault_unlock_hour_v4';
             const LS_ONBOARDING = 'night_vault_onboarding_seen_v4';
@@ -1779,104 +2027,32 @@
             } catch (e) {}
 
             const haptic = {
-                light: () => { try { tg?.HapticFeedback?.impactOccurred('light'); } catch (e) {} },
-                medium: () => { try { tg?.HapticFeedback?.impactOccurred('medium'); } catch (e) {} },
-                heavy: () => { try { tg?.HapticFeedback?.impactOccurred('heavy'); } catch (e) {} },
-                success: () => { try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {} },
-                select: () => { try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {} }
-            };
-
-            function openTelegramLink(url) {
-                try {
-                    if (tg && typeof tg.openTelegramLink === 'function' && url.startsWith('https://t.me/')) {
-                        tg.openTelegramLink(url);
-                        return;
-                    }
-                } catch (e) {}
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-
-            /* =========================================================
-               2. TOAST И КОПИРОВАНИЕ В БУФЕР
-               ========================================================= */
-            let toastTimer = null;
-            function showToast(msg) {
-                const el = document.getElementById('toast');
-                const inner = document.getElementById('toast-inner');
-                inner.textContent = msg;
-                el.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
-            }
-
-            function copyTextFallback(text) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                let ok = false;
-                try { ok = document.execCommand('copy'); } catch (e) {}
-                document.body.removeChild(ta);
-                return ok;
-            }
-
-            /* =========================================================
-               3. ХРАНИЛИЩЕ: LOCALSTORAGE (МЫСЛИ) + INDEXEDDB (АУДИО)
-               ========================================================= */
-            const audioDB = {
-                open() {
-                    return new Promise((resolve, reject) => {
-                        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
-                        const req = indexedDB.open(IDB_NAME, 1);
-                        req.onupgradeneeded = (e) => {
-                            const db = e.target.result;
-                            if (!db.objectStoreNames.contains(IDB_STORE)) {
-                                db.createObjectStore(IDB_STORE);
-                            }
-                        };
-                        req.onsuccess = () => resolve(req.result);
-                        req.onerror = () => reject(req.error);
-                    });
+                light: () => {
+                    try { tg?.HapticFeedback?.impactOccurred('light'); } catch (e) {}
+                    try { navigator.vibrate?.(20); } catch (e) {}
                 },
-                async put(id, blob) {
-                    try {
-                        const db = await this.open();
-                        await new Promise((resolve, reject) => {
-                            const tx = db.transaction(IDB_STORE, 'readwrite');
-                            tx.objectStore(IDB_STORE).put(blob, id);
-                            tx.oncomplete = () => resolve();
-                            tx.onerror = () => reject(tx.error);
-                        });
-                        return true;
-                    } catch (e) {
-                        return false;
-                    }
+                medium: () => {
+                    try { tg?.HapticFeedback?.impactOccurred('medium'); } catch (e) {}
+                    try { navigator.vibrate?.(35); } catch (e) {}
                 },
-                async get(id) {
-                    try {
-                        const db = await this.open();
-                        return await new Promise((resolve, reject) => {
-                            const tx = db.transaction(IDB_STORE, 'readonly');
-                            const req = tx.objectStore(IDB_STORE).get(id);
-                            req.onsuccess = () => resolve(req.result || null);
-                            req.onerror = () => reject(req.error);
-                        });
-                    } catch (e) {
-                        return null;
-                    }
+                heavy: () => {
+                    try { tg?.HapticFeedback?.impactOccurred('heavy'); } catch (e) {}
+                    try { navigator.vibrate?.(55); } catch (e) {}
                 },
-                async remove(id) {
+                double: () => {
                     try {
-                        const db = await this.open();
-                        await new Promise((resolve, reject) => {
-                            const tx = db.transaction(IDB_STORE, 'readwrite');
-                            tx.objectStore(IDB_STORE).delete(id);
-                            tx.oncomplete = () => resolve();
-                            tx.onerror = () => reject(tx.error);
-                        });
+                        tg?.HapticFeedback?.impactOccurred('light');
+                        setTimeout(() => tg?.HapticFeedback?.impactOccurred('medium'), 140);
                     } catch (e) {}
+                    try { navigator.vibrate?.([25, 90, 35]); } catch (e) {}
+                },
+                success: () => {
+                    try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
+                    try { navigator.vibrate?.([20, 60, 40]); } catch (e) {}
+                },
+                select: () => {
+                    try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {}
+                    try { navigator.vibrate?.(12); } catch (e) {}
                 }
             };
 
@@ -1965,6 +2141,9 @@
                 recordTimer: null,
                 breathingTimers: [],
                 breathingActive: false,
+                breathRhythm: '3-exhale',
+                breathVibeEnabled: true,
+                feedbackType: 'bug',
                 reviewingId: null,
                 reviewDraft: { morningAnxiety: 3, cbtType: null, actionStep: '', verdict: null },
                 onbIndex: 0,
@@ -2422,42 +2601,99 @@
             window.addEventListener('touchend', slideEnd);
 
             /* =========================================================
-               10. ДЫХАНИЕ «3 СПОКОЙНЫХ ВЫДОХА» (4–2–6)
+               10. ДЫХАНИЕ С ЗАКРЫТЫМИ ГЛАЗАМИ (3 РИТМА + ВИБРАЦИЯ)
                ========================================================= */
+            const RHYTHMS = {
+                '3-exhale': {
+                    label: '4–6 · 3 цикла',
+                    cycles: 3,
+                    phases: [
+                        { name: 'Вдох', sec: 4, scale: 1.42, hint: 'Мягкий вдох через нос', vibe: 'light' },
+                        { name: 'Выдох', sec: 6, scale: 0.86, hint: 'Длинный выдох — отпускай напряжение', vibe: 'double' }
+                    ]
+                },
+                '4-7-8': {
+                    label: '4–7–8 · 4 цикла',
+                    cycles: 4,
+                    phases: [
+                        { name: 'Вдох', sec: 4, scale: 1.42, hint: 'Спокойный вдох носом', vibe: 'light' },
+                        { name: 'Задержка', sec: 7, scale: 1.42, hint: 'Мягко удерживай воздух', vibe: 'select' },
+                        { name: 'Выдох', sec: 8, scale: 0.85, hint: 'Медленный плавный выдох', vibe: 'double' }
+                    ]
+                },
+                'box': {
+                    label: '4–4–4–4 · 4 цикла',
+                    cycles: 4,
+                    phases: [
+                        { name: 'Вдох', sec: 4, scale: 1.42, hint: 'Ровный вдох', vibe: 'light' },
+                        { name: 'Пауза', sec: 4, scale: 1.42, hint: 'Спокойная задержка', vibe: 'select' },
+                        { name: 'Выдох', sec: 4, scale: 0.86, hint: 'Ровный выдох', vibe: 'double' },
+                        { name: 'Пауза', sec: 4, scale: 0.86, hint: 'Отдых перед новым вдохом', vibe: 'select' }
+                    ]
+                }
+            };
+
             const breathCircle = document.getElementById('breath-circle');
             const breathWord = document.getElementById('breath-word');
             const breathSec = document.getElementById('breath-sec');
             const breathCounter = document.getElementById('breath-counter');
             const breathSubtext = document.getElementById('breath-subtext');
             const breathStartBtn = document.getElementById('breath-start-btn');
+            const breathVibeToggle = document.getElementById('breath-vibe-toggle');
+            const breathVibeSwitch = document.getElementById('breath-vibe-switch');
 
-            function stopBreathing() {
-                state.breathingTimers.forEach(t => clearTimeout(t));
-                state.breathingTimers = [];
-                state.breathingActive = false;
+            function resetBreathingUI() {
+                const cfg = RHYTHMS[state.breathRhythm];
                 breathCircle.style.transition = 'transform 0.4s ease';
                 breathCircle.style.transform = 'scale(0.95)';
                 breathWord.textContent = 'Начать';
-                breathSec.textContent = '3 цикла';
-                breathCounter.textContent = '4–2–6';
+                breathSec.textContent = `${cfg.cycles} цикла`;
+                breathCounter.textContent = cfg.label;
                 breathSubtext.textContent = 'Опусти плечи и расслабь челюсть';
                 breathStartBtn.textContent = 'Запустить дыхание';
             }
+
+            function stopBreathing() {
+                state.breathingTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+                state.breathingTimers = [];
+                state.breathingActive = false;
+                resetBreathingUI();
+            }
+
+            document.querySelectorAll('.rhythm-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.select();
+                    state.breathRhythm = btn.dataset.rhythm;
+                    document.querySelectorAll('.rhythm-pill').forEach(b => b.classList.toggle('active', b === btn));
+                    stopBreathing();
+                });
+            });
+
+            breathVibeToggle.addEventListener('click', () => {
+                state.breathVibeEnabled = !state.breathVibeEnabled;
+                breathVibeSwitch.classList.toggle('on', state.breathVibeEnabled);
+                breathVibeToggle.setAttribute('aria-pressed', String(state.breathVibeEnabled));
+                if (state.breathVibeEnabled) haptic.light();
+            });
 
             function startBreathing() {
                 if (state.breathingActive) {
                     stopBreathing();
                     return;
                 }
+                const cfg = RHYTHMS[state.breathRhythm];
                 state.breathingActive = true;
                 breathStartBtn.textContent = 'Остановить';
-                let cycle = 1;
 
-                function run() {
-                    if (cycle > 3) {
-                        haptic.success();
+                let cycle = 1;
+                let phaseIdx = 0;
+
+                function runPhase() {
+                    if (!state.breathingActive) return;
+                    if (cycle > cfg.cycles) {
+                        if (state.breathVibeEnabled) haptic.success();
                         state.breathingActive = false;
-                        breathCounter.textContent = '3 / 3 · Готово';
+                        breathCounter.textContent = `${cfg.cycles} / ${cfg.cycles} · Готово`;
                         breathWord.textContent = 'Спокойно';
                         breathSec.textContent = '';
                         breathSubtext.textContent = 'Можно отложить телефон и закрыть глаза';
@@ -2466,37 +2702,39 @@
                         breathStartBtn.textContent = 'Повторить ещё раз';
                         return;
                     }
-                    breathCounter.textContent = `Цикл ${cycle} / 3`;
-                    haptic.light();
-                    breathWord.textContent = 'Вдох';
-                    breathSec.textContent = '4 сек';
-                    breathSubtext.textContent = 'Мягкий вдох через нос';
-                    breathCircle.style.transition = 'transform 4s ease-in-out';
-                    breathCircle.style.transform = 'scale(1.42)';
 
-                    state.breathingTimers.push(setTimeout(() => {
-                        haptic.select();
-                        breathWord.textContent = 'Пауза';
-                        breathSec.textContent = '2 сек';
-                        breathSubtext.textContent = 'Спокойно задержи дыхание';
+                    const phase = cfg.phases[phaseIdx];
+                    breathCounter.textContent = `Цикл ${cycle} / ${cfg.cycles}`;
+                    breathWord.textContent = phase.name;
+                    breathSubtext.textContent = phase.hint;
+                    breathCircle.style.transition = `transform ${phase.sec}s ease-in-out`;
+                    breathCircle.style.transform = `scale(${phase.scale})`;
 
-                        state.breathingTimers.push(setTimeout(() => {
-                            haptic.light();
-                            breathWord.textContent = 'Выдох';
-                            breathSec.textContent = '6 сек';
-                            breathSubtext.textContent = 'Длинный выдох — отпускай напряжение';
-                            breathCircle.style.transition = 'transform 6s ease-in-out';
-                            breathCircle.style.transform = 'scale(0.86)';
+                    if (state.breathVibeEnabled && haptic[phase.vibe]) {
+                        haptic[phase.vibe]();
+                    }
 
-                            state.breathingTimers.push(setTimeout(() => {
-                                cycle++;
-                                run();
-                            }, 6050));
-                        }, 2000));
-                    }, 4000));
+                    let rem = phase.sec;
+                    breathSec.textContent = `${rem} сек`;
+                    const countdown = setInterval(() => {
+                        rem--;
+                        if (rem > 0) breathSec.textContent = `${rem} сек`;
+                    }, 1000);
+                    state.breathingTimers.push(countdown);
+
+                    const nextTimer = setTimeout(() => {
+                        clearInterval(countdown);
+                        phaseIdx++;
+                        if (phaseIdx >= cfg.phases.length) {
+                            phaseIdx = 0;
+                            cycle++;
+                        }
+                        runPhase();
+                    }, phase.sec * 1000);
+                    state.breathingTimers.push(nextTimer);
                 }
 
-                run();
+                runPhase();
             }
 
             breathStartBtn.addEventListener('click', startBreathing);
@@ -2692,55 +2930,71 @@
                     insightEl.textContent = 'Пока нет разобранных мыслей. Утром открой любую запись при свете дня.';
                     barEl.style.width = '0%';
                     dropEl.textContent = '';
-                    return;
-                }
-
-                const pct = Math.round((deflated.length / reviewed.length) * 100);
-                insightEl.innerHTML = `Из <strong>${reviewed.length}</strong> разобранных мыслей <strong>${deflated.length}</strong> потеряли остроту утром (<strong>${pct}%</strong>)`;
-                barEl.style.width = `${pct}%`;
-
-                const withDrop = reviewed.filter(t => typeof t.morningAnxiety === 'number');
-                if (withDrop.length > 0) {
-                    const avgDrop = withDrop.reduce((sum, t) => sum + (t.nightAnxiety - t.morningAnxiety), 0) / withDrop.length;
-                    if (avgDrop > 0) {
-                        dropEl.textContent = `Тревога снизилась в среднем на ${avgDrop.toFixed(1)} балла к утру`;
-                    } else {
-                        dropEl.textContent = `Ты регулярно проверяешь мысли при свете дня — это уже сильный навык`;
-                    }
                 } else {
-                    dropEl.textContent = '';
+                    const pct = Math.round((deflated.length / reviewed.length) * 100);
+                    insightEl.innerHTML = `Из <strong>${reviewed.length}</strong> разобранных мыслей <strong>${deflated.length}</strong> потеряли остроту утром (<strong>${pct}%</strong>)`;
+                    barEl.style.width = `${pct}%`;
+
+                    const withDrop = reviewed.filter(t => typeof t.morningAnxiety === 'number');
+                    if (withDrop.length > 0) {
+                        const avgDrop = withDrop.reduce((sum, t) => sum + (t.nightAnxiety - t.morningAnxiety), 0) / withDrop.length;
+                        if (avgDrop > 0) {
+                            dropEl.textContent = `Тревога снизилась в среднем на ${avgDrop.toFixed(1)} балла к утру`;
+                        } else {
+                            dropEl.textContent = `Ты регулярно проверяешь мысли при свете дня — это уже сильный навык`;
+                        }
+                    } else {
+                        dropEl.textContent = '';
+                    }
                 }
+
+                // Карта ночных паттернов
+                const patternsBox = document.getElementById('patterns-box');
+                const patternsInsight = document.getElementById('patterns-insight');
+                const patternsBars = document.getElementById('patterns-bars');
+
+                if (total === 0) {
+                    patternsBox.classList.add('hidden');
+                } else {
+                    patternsBox.classList.remove('hidden');
+                    const cats = [
+                        { key: 'control', label: 'Могу повлиять завтра', color: 'var(--amber)' },
+                        { key: 'no-control', label: 'Вне моего контроля', color: 'var(--lavender)' },
+                        { key: 'noise', label: 'Тревожный шум', color: 'var(--sage)' }
+                    ].map(c => {
+                        const count = state.thoughts.filter(t => t.category === c.key).length;
+                        const pct = Math.round((count / total) * 100);
+                        return { ...c, count, pct };
+                    });
+
+                    const top = [...cats].sort((a, b) => b.count - a.count)[0];
+                    patternsInsight.innerHTML = `Чаще всего вас будит категория <strong>«${top.label}»</strong> — <strong>${top.pct}%</strong> записей`;
+
+                    patternsBars.innerHTML = cats.map(c => `
+                        <div class="pattern-row">
+                            <div class="pattern-row-head">
+                                <span>${c.label}</span>
+                                <span>${c.pct}% (${c.count})</span>
+                            </div>
+                            <div class="pattern-bar-track">
+                                <div class="pattern-bar-fill" style="width:${c.pct}%;background:${c.color};"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // Кнопка очистки демо-записей
+                const hasDemo = state.thoughts.some(t => t.isDemo);
+                document.getElementById('demo-clear-wrap').classList.toggle('hidden', !hasDemo);
             }
 
-            async function renderVault() {
-                renderStats();
-                updateVaultBadge();
-
-                const listEl = document.getElementById('thoughts-list');
-                const emptyEl = document.getElementById('vault-empty');
-                const sessionBanner = document.getElementById('session-banner');
-                const sessionCountEl = document.getElementById('session-count');
-
-                const sessionList = state.thoughts.filter(t => t.verdict === 'session');
-                if (sessionList.length > 0) {
-                    sessionBanner.classList.remove('hidden');
-                    sessionCountEl.textContent = sessionList.length;
-                } else {
-                    sessionBanner.classList.add('hidden');
-                }
-
-                if (state.thoughts.length === 0) {
-                    listEl.innerHTML = '';
-                    emptyEl.classList.remove('hidden');
-                    return;
-                }
-                emptyEl.classList.add('hidden');
-
-                const order = (t) => !t.verdict ? 0 : (t.verdict === 'session' ? 1 : 2);
-                const sorted = [...state.thoughts].sort((a, b) => {
-                    if (order(a) !== order(b)) return order(a) - order(b);
-                    return new Date(b.createdAt) - new Date(a.createdAt);
-                });
+            document.getElementById('clear-demo-btn').addEventListener('click', () => {
+                haptic.light();
+                state.thoughts = state.thoughts.filter(t => !t.isDemo);
+                saveThoughts(state.thoughts);
+                renderVault();
+                showToast('Демо-записи очищены');
+            });
 
                 const cards = [];
                 for (const t of sorted) {
@@ -2955,9 +3209,9 @@
             /* =========================================================
                14. ОТПРАВКА МЫСЛЕЙ НА СЕССИЮ ДЕНИСУ
                ========================================================= */
-            document.getElementById('send-session-btn').addEventListener('click', () => {
+            function buildSessionSummary() {
                 const list = state.thoughts.filter(t => t.verdict === 'session');
-                if (!list.length) return;
+                if (!list.length) return '';
                 const cbtMap = { fact: 'Факт', forecast: 'Скорее прогноз', mix: 'Смесь' };
 
                 const lines = ['Денис, привет! Вот ночные мысли из Сейфа на нашу сессию:', ''];
@@ -2969,49 +3223,144 @@
                     if (t.actionStep) lines.push(`• Шаг: ${t.actionStep}`);
                     lines.push('');
                 });
+                return lines.join('\n').trim();
+            }
 
-                const summary = lines.join('\n').trim();
+            document.getElementById('send-session-btn').addEventListener('click', () => {
+                const summary = buildSessionSummary();
+                if (!summary) return;
                 copyTextFallback(summary);
                 haptic.medium();
                 showToast('Текст скопирован — открываю чат с Денисом');
                 openTelegramLink(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(summary)}`);
             });
 
-            /* =========================================================
-               15. МОДАЛКА «О ПСИХОЛОГЕ»
-               ========================================================= */
-            const psyModal = document.getElementById('psy-modal');
-            const openPsy = () => { haptic.light(); psyModal.classList.remove('hidden'); };
-            document.getElementById('open-psy-header').addEventListener('click', openPsy);
-            document.getElementById('open-psy-footer').addEventListener('click', openPsy);
-            document.getElementById('psy-close-btn').addEventListener('click', () => psyModal.classList.add('hidden'));
-            psyModal.addEventListener('click', (e) => { if (e.target === psyModal) psyModal.classList.add('hidden'); });
-            document.getElementById('psy-telegram-btn').addEventListener('click', () => {
-                haptic.medium();
-                openTelegramLink(`https://t.me/${PSY_USERNAME}`);
+            document.getElementById('copy-session-btn').addEventListener('click', () => {
+                const summary = buildSessionSummary();
+                if (!summary) return;
+                copyTextFallback(summary);
+                haptic.success();
+                showToast('Список мыслей скопирован');
             });
 
             /* =========================================================
-               16. НАВИГАЦИЯ ПО ВКЛАДКАМ
+               15. ВКЛАДКА «ПСИХОЛОГ»: ЗАПИСЬ, ШЕРИНГ, ОБРАТНАЯ СВЯЗЬ
+               ========================================================= */
+            function detectDeviceInfo() {
+                const ua = navigator.userAgent || '';
+                let os = 'Desktop';
+                if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+                else if (/Android/i.test(ua)) os = 'Android';
+
+                if (tg && tg.platform && tg.platform !== 'unknown') {
+                    return `Telegram Mini App (${tg.platform}, v${tg.version || '?'}) · ${os}`;
+                }
+                return `Браузер · ${os}`;
+            }
+
+            document.getElementById('psy-book-btn').addEventListener('click', () => {
+                haptic.medium();
+                const msg = 'Здравствуйте, Денис! Я пользуюсь «Сейфом ночных мыслей» и хотел(а) бы записаться на консультацию.';
+                openTelegramLink(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(msg)}`);
+            });
+
+            document.getElementById('share-bot-btn').addEventListener('click', () => {
+                haptic.light();
+                const shareText = 'Держи «Сейф для ночных мыслей» — помогает выгрузить тревожные мысли перед сном и спокойно уснуть';
+                const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(BOT_URL)}&text=${encodeURIComponent(shareText)}`;
+                copyTextFallback(`${shareText}: ${BOT_URL}`);
+                openTelegramLink(shareUrl);
+                showToast('Ссылка также скопирована в буфер');
+            });
+
+            // Модалка обратной связи (#баг / #идея)
+            const feedbackModal = document.getElementById('feedback-modal');
+            const feedbackTextEl = document.getElementById('feedback-text');
+            const feedbackDeviceEl = document.getElementById('feedback-device-info');
+
+            function buildFeedbackMessage() {
+                const tag = state.feedbackType === 'bug' ? '#баг' : '#идея';
+                const text = feedbackTextEl.value.trim();
+                const device = detectDeviceInfo();
+                return `${tag} Сейф ночных мыслей\n\n${text}\n\nУстройство: ${device}`;
+            }
+
+            document.getElementById('open-feedback-btn').addEventListener('click', () => {
+                haptic.light();
+                feedbackDeviceEl.textContent = `Определено автоматически: ${detectDeviceInfo()}`;
+                feedbackModal.classList.remove('hidden');
+            });
+
+            document.getElementById('feedback-close-btn').addEventListener('click', () => {
+                feedbackModal.classList.add('hidden');
+            });
+
+            feedbackModal.addEventListener('click', (e) => {
+                if (e.target === feedbackModal) feedbackModal.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.feedback-type-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.select();
+                    state.feedbackType = btn.dataset.fbtype;
+                    document.querySelectorAll('.feedback-type-pill').forEach(b => b.classList.toggle('active', b === btn));
+                });
+            });
+
+            document.getElementById('feedback-send-btn').addEventListener('click', () => {
+                if (!feedbackTextEl.value.trim()) {
+                    showToast('Напиши пару слов об ошибке или идее');
+                    feedbackTextEl.focus();
+                    return;
+                }
+                const msg = buildFeedbackMessage();
+                copyTextFallback(msg);
+                haptic.success();
+                feedbackModal.classList.add('hidden');
+                feedbackTextEl.value = '';
+                showToast('Открываю чат для отправки');
+                openTelegramLink(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(msg)}`);
+            });
+
+            document.getElementById('feedback-copy-btn').addEventListener('click', () => {
+                if (!feedbackTextEl.value.trim()) {
+                    showToast('Сначала напиши текст сообщения');
+                    feedbackTextEl.focus();
+                    return;
+                }
+                copyTextFallback(buildFeedbackMessage());
+                haptic.success();
+                showToast('Сообщение скопировано');
+            });
+
+            /* =========================================================
+               16. НАВИГАЦИЯ ПО 3 ВКЛАДКАМ
                ========================================================= */
             const viewUnload = document.getElementById('view-unload');
             const viewVault = document.getElementById('view-vault');
+            const viewPsy = document.getElementById('view-psy');
             const tabUnload = document.getElementById('tab-unload');
             const tabVault = document.getElementById('tab-vault');
+            const tabPsy = document.getElementById('tab-psy');
 
             function switchTab(tab) {
                 haptic.select();
                 stopBreathing();
-                const isUnload = tab === 'unload';
-                viewUnload.classList.toggle('hidden', !isUnload);
-                viewVault.classList.toggle('hidden', isUnload);
-                tabUnload.classList.toggle('active', isUnload);
-                tabVault.classList.toggle('active', !isUnload);
-                if (!isUnload) renderVault();
+                viewUnload.classList.toggle('hidden', tab !== 'unload');
+                viewVault.classList.toggle('hidden', tab !== 'vault');
+                viewPsy.classList.toggle('hidden', tab !== 'psy');
+                tabUnload.classList.toggle('active', tab === 'unload');
+                tabVault.classList.toggle('active', tab === 'vault');
+                tabPsy.classList.toggle('active', tab === 'psy');
+                if (tab === 'vault') renderVault();
             }
 
             tabUnload.addEventListener('click', () => switchTab('unload'));
             tabVault.addEventListener('click', () => switchTab('vault'));
+            tabPsy.addEventListener('click', () => switchTab('psy'));
+            document.getElementById('open-psy-header').addEventListener('click', () => switchTab('psy'));
+            document.getElementById('header-book-btn').addEventListener('click', () => switchTab('psy'));
+            document.getElementById('open-psy-footer').addEventListener('click', () => switchTab('psy'));
 
             // Первичная инициализация
             updateVaultBadge();
