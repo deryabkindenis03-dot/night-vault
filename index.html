@@ -603,6 +603,97 @@
             transform: scale(0.98);
         }
 
+        /* Кнопка «Письмо себе на ночь» */
+        .btn-self-letter {
+            margin-top: 9px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 13.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.15s;
+        }
+
+        .btn-self-letter:active {
+            transform: scale(0.98);
+        }
+
+        /* Кнопка «Спокойная ночь» */
+        .calm-night-btn {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--slate);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+
+        .calm-night-btn.active {
+            background: var(--sage-soft);
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        /* Кнопка «Шредер» с удержанием */
+        .shred-btn {
+            position: relative;
+            overflow: hidden;
+            min-height: 36px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-input);
+            border: 1px solid rgba(227, 130, 122, 0.4);
+            color: var(--rose);
+            font-size: 12px;
+            font-weight: 600;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .shred-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            background: rgba(227, 130, 122, 0.35);
+            pointer-events: none;
+        }
+
+        .shred-btn span.shred-label {
+            position: relative;
+            z-index: 1;
+        }
+
+        .thought-card.shred-anim {
+            animation: shredDissolve 0.55s ease forwards;
+            pointer-events: none;
+        }
+
+        @keyframes shredDissolve {
+            0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+            50% { opacity: 0.6; transform: scale(0.96) translateY(-6px); filter: blur(2px); }
+            100% { opacity: 0; transform: scale(0.86) translateY(-18px); filter: blur(8px); }
+        }
+
         /* Заземление 5-4-3-2-1 и SOS-протокол */
         .grounding-circles {
             display: flex;
@@ -1783,6 +1874,9 @@
                         <button id="sos-immediate-btn" class="btn-sos-now hidden" type="button">
                             Помочь себе прямо сейчас
                         </button>
+                        <button id="self-letter-trigger-btn" class="btn-self-letter hidden" type="button">
+                            Послушать себя днём
+                        </button>
                     </div>
 
                     <!-- Время открытия -->
@@ -1869,13 +1963,16 @@
                             <div id="strip-14-grid" class="strip-14-grid"></div>
                             <div class="strip-legend">
                                 <div class="legend-items">
-                                    <span><i class="legend-dot" style="background:var(--bg-input);border:1px solid var(--border);"></i>тихо</span>
-                                    <span><i class="legend-dot" style="background:var(--sage);"></i>1–3</span>
-                                    <span><i class="legend-dot" style="background:var(--gold);"></i>4–6</span>
+                                    <span><i class="legend-dot" style="background:var(--bg-input);border:1px solid var(--border);"></i>нет отметок</span>
+                                    <span><i class="legend-dot" style="background:var(--sage);"></i>спокойно</span>
+                                    <span><i class="legend-dot" style="background:var(--gold);"></i>1–6</span>
                                     <span><i class="legend-dot" style="background:var(--rose);"></i>7–10</span>
                                 </div>
                             </div>
-                            <button id="open-weekly-summary-btn" class="btn-secondary" type="button" style="margin-top:12px;border-color:var(--gold-border);color:var(--gold);">
+                            <button id="calm-night-btn" class="calm-night-btn" type="button">
+                                Сегодня спал(а) спокойно
+                            </button>
+                            <button id="open-weekly-summary-btn" class="btn-secondary" type="button" style="margin-top:8px;border-color:var(--gold-border);color:var(--gold);">
                                 Собрать сводку за 7 дней
                             </button>
                         </div>
@@ -1978,6 +2075,35 @@
                     </div>
 
                     <!-- Поделиться с другом -->
+                    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                        <div style="font-size:15px;font-weight:600;">Письмо себе на ночь (голос спокойного «я»)</div>
+                        <p style="font-size:12.5px;color:var(--muted);">Днём запиши короткое аудио (до 30 сек) или пару фраз самому себе. Ночью при тревоге 7+ появится кнопка поддержки.</p>
+
+                        <textarea id="self-letter-text" class="text-input" rows="3" style="resize:none;" placeholder="Если ты это слушаешь ночью — ты просто устал. Утром станет легче..."></textarea>
+
+                        <div class="voice-row">
+                            <button id="self-voice-btn" class="voice-btn" type="button">
+                                <span id="self-voice-dot" class="rec-dot hidden"></span>
+                                <span id="self-voice-label">Записать голос (до 30 сек)</span>
+                            </button>
+                            <span id="self-voice-timer" class="voice-timer hidden">00:00</span>
+                        </div>
+                        <div id="self-voice-status" class="voice-status">Можно сохранить только текст, только голос или оба варианта</div>
+
+                        <div id="self-voice-preview" class="voice-preview hidden">
+                            <div class="voice-preview-head">
+                                <span style="color:var(--gold);font-weight:500;">Голосовое письмо готово</span>
+                                <button id="self-voice-del-btn" type="button" style="color:var(--rose);font-size:12px;font-weight:500;">Удалить голос</button>
+                            </div>
+                            <div id="self-voice-player"></div>
+                        </div>
+
+                        <div style="display:flex;gap:8px;">
+                            <button id="self-letter-save-btn" class="btn-primary" type="button" style="padding:11px 12px;font-size:13px;">Сохранить письмо</button>
+                            <button id="self-letter-clear-btn" class="btn-secondary hidden" type="button" style="width:auto;padding:11px 14px;font-size:13px;color:var(--rose);">Удалить</button>
+                        </div>
+                    </div>
+
                     <div class="card" style="display:flex;flex-direction:column;gap:10px;">
                         <div style="font-size:15px;font-weight:600;">Поделиться сейфом с другом</div>
                         <p style="font-size:12.5px;color:var(--muted);">Если кто-то из близких не спит из-за мыслей о работе, отправьте ему ссылку на этот бот.</p>
@@ -2094,6 +2220,9 @@
 
             <!-- Блок 4 (уровень 9–10): SOS-протокол «Стоп-кран» -->
             <div id="sleep-sos-block" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <button id="sos-self-letter-btn" class="btn-self-letter hidden" type="button" style="margin-top:0;">
+                    Послушать себя днём
+                </button>
                 <!-- Шаг 1: Холод -->
                 <div id="sos-step-1" class="sos-big-card">
                     <span class="badge badge-rose">SOS · Шаг 1 из 3</span>
@@ -2277,6 +2406,23 @@
         </div>
     </div>
 
+    <!-- =========================================================
+         МОДАЛКА 6: ПИСЬМО СЕБЕ НА НОЧЬ
+         ========================================================= -->
+    <div id="self-letter-modal" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <span style="font-size:16px;font-weight:600;color:var(--gold);">Письмо от тебя днём</span>
+                <button id="self-letter-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+            </div>
+            <div id="self-letter-modal-text" class="anchor-quote hidden" style="text-align:left;font-style:normal;"></div>
+            <div id="self-letter-modal-audio-wrap" class="hidden">
+                <div id="self-letter-modal-player"></div>
+            </div>
+            <button id="self-letter-ok-btn" class="btn-primary" type="button">Спасибо, стало спокойнее</button>
+        </div>
+    </div>
+
     <!-- TOAST -->
     <div id="toast" class="toast">
         <div id="toast-inner" class="toast-inner"></div>
@@ -2298,10 +2444,10 @@
             const LS_ANCHOR_IDX = 'night_vault_anchor_idx_v8';
             const LS_ANCHOR_CUSTOM = 'night_vault_anchor_custom_v8';
             const LS_PIN = 'night_vault_pin_v8';
-
-            const ANCHOR_PHRASES = [
-                'Ночью мозг всегда преувеличивает. Сейчас твоя задача — отдыхать, а утром разберёмся.',
-                'Эта мысль уже в безопасности и никуда не денется. Тебе больше не нужно её удерживать.',
+            const LS_SELF_LETTER = 'night_vault_self_letter_v8';
+            const LS_SHREDDED_STATS = 'night_vault_shredded_v8';
+            const LS_CALM_NIGHTS = 'night_vault_calm_nights_v8';
+            const SELF_LETTER_AUDIO_ID = 'self-letter-audio';
                 'Ты не обязан(а) решать эту задачу в темноте. При свете дня у тебя будет больше сил и ясности.',
                 'Прямо сейчас ничего не горит. Можно выдохнуть и отложить переживания до утра.'
             ];
@@ -2392,13 +2538,10 @@
                 return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
             }
 
-            /** Расчёт времени открытия: если выбранный час строго в будущем сегодня — сегодня, иначе завтра */
-            function getUnlockTimestamp(unlockHour) {
-                const now = new Date();
-                const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), unlockHour, 0, 0, 0);
-                if (target.getTime() <= now.getTime()) {
-                    target.setDate(target.getDate() + 1);
-                }
+            /** Локальная дата YYYY-MM-DD */
+            function getDateKey(d = new Date()) {
+                return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+            }
                 return target.getTime();
             }
 
@@ -2755,8 +2898,28 @@
                 return safeLS.set(LS_THOUGHTS, JSON.stringify(list));
             }
 
+            function loadJSON(key, fallback) {
+                try {
+                    const raw = safeLS.get(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
             const state = {
                 thoughts: loadThoughts(),
+                selfLetter: loadJSON(LS_SELF_LETTER, { text: '', hasAudio: false, audioDuration: 0 }),
+                shreddedStats: loadJSON(LS_SHREDDED_STATS, { total: 0, deflated: 0, dropSum: 0, dropCount: 0 }),
+                calmNights: loadJSON(LS_CALM_NIGHTS, []),
+                selfRecActive: false,
+                selfMediaRecorder: null,
+                selfAudioChunks: [],
+                selfDraftBlob: null,
+                selfDraftUrl: null,
+                selfDraftDuration: 0,
+                selfRecStart: 0,
+                selfRecTimer: null,
                 activeTab: 'unload',
                 category: 'control',
                 unlockHour: (() => {
@@ -2961,115 +3124,9 @@
             }
             window.addEventListener('pagehide', releaseMicStream);
             window.addEventListener('beforeunload', releaseMicStream);
-
-            function stopVoiceRecording() {
-                clearInterval(state.recordTimer);
-                state.isRecording = false;
-                $('voice-btn').classList.remove('recording');
-                $('voice-rec-dot').classList.add('hidden');
-                $('voice-mic-icon').classList.remove('hidden');
-                $('voice-timer').classList.add('hidden');
-                $('voice-btn-label').textContent = 'Записать голос';
-
-                try {
-                    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') state.mediaRecorder.stop();
-                } catch (e) {}
-                try {
-                    if (cachedMicStream) {
-                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
-                    }
-                } catch (e) {}
-            }
-
-            $('voice-btn').addEventListener('click', async () => {
-                if (state.isRecording) {
-                    haptic.medium();
-                    setVoiceStatus('Сохраняю запись...');
-                    stopVoiceRecording();
-                    return;
-                }
-
-                haptic.light();
-                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-                    setVoiceStatus('Этот браузер не поддерживает запись голоса. Напиши мысль текстом.', true);
-                    return;
-                }
-
-                clearVoiceDraft();
-
-                try {
-                    let stream = null;
-                    if (cachedMicStream && cachedMicStream.getAudioTracks().some(t => t.readyState === 'live')) {
-                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = true; });
-                        stream = cachedMicStream;
-                    } else {
-                        setVoiceStatus('Запрашиваю доступ к микрофону...');
-                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                        cachedMicStream = stream;
-                    }
-                    state.mediaStream = stream;
-                    state.audioChunks = [];
-                    state.recStartTime = Date.now();
-
-                    const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-                    let opts;
-                    if (typeof MediaRecorder.isTypeSupported === 'function') {
-                        const found = mimes.find(m => MediaRecorder.isTypeSupported(m));
-                        if (found) opts = { mimeType: found };
-                    }
-
-                    const rec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
-                    state.mediaRecorder = rec;
-
-                    rec.ondataavailable = (e) => {
-                        if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
-                    };
-
-                    rec.onstop = () => {
-                        if (!state.audioChunks.length) {
-                            setVoiceStatus('Запись получилась пустой. Попробуй сказать чуть дольше.', true);
-                            return;
-                        }
-                        const exactSec = Math.max(1, Math.round((Date.now() - state.recStartTime) / 1000));
-                        const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' });
-                        state.recordedBlob = blob;
-                        state.recordedUrl = URL.createObjectURL(blob);
-                        state.recordedDuration = exactSec;
-                        mountCustomAudioPlayer($('voice-preview-player'), state.recordedUrl, exactSec);
-                        $('voice-preview').classList.remove('hidden');
-                        setVoiceStatus(`Записано (${formatSec(exactSec)}). Можно переслушать и запереть.`);
-                        haptic.success();
-                    };
-
-                    rec.start();
-                    state.isRecording = true;
-                    $('voice-btn').classList.add('recording');
-                    $('voice-rec-dot').classList.remove('hidden');
-                    $('voice-mic-icon').classList.add('hidden');
-                    $('voice-timer').classList.remove('hidden');
-                    $('voice-timer').textContent = '00:00';
-                    $('voice-btn-label').textContent = 'Остановить';
-                    setVoiceStatus('Идёт запись — говори спокойно...');
-
-                    state.recordTimer = setInterval(() => {
-                        const elapsed = Math.floor((Date.now() - state.recStartTime) / 1000);
-                        $('voice-timer').textContent = formatSec(elapsed);
-                        if (elapsed >= 180) {
-                            showToast('Достигнут лимит 3 минуты');
-                            stopVoiceRecording();
-                        }
-                    }, 250);
-                } catch (err) {
-                    stopVoiceRecording();
-                    const name = err && err.name ? err.name : '';
-                    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-                        setVoiceStatus('Доступ к микрофону запрещён. Разреши его в настройках или напиши текстом.', true);
-                    } else if (name === 'NotFoundError') {
-                        setVoiceStatus('Микрофон не найден. Напиши мысль текстом.', true);
-                    } else {
-                        setVoiceStatus('Не удалось включить микрофон. Попробуй написать текстом.', true);
-                    }
-                    haptic.error();
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && !state.isRecording && !state.selfRecActive) {
+                    releaseMicStream();
                 }
             });
 
@@ -3088,12 +3145,21 @@
             });
 
             // Ползунок тревоги с адаптивной подсказкой и SOS-кнопкой
+            function hasSelfLetter() {
+                return Boolean((state.selfLetter.text && state.selfLetter.text.trim()) || state.selfLetter.hasAudio);
+            }
+
+            function getSelfLetterBtnLabel() {
+                return state.selfLetter.hasAudio ? 'Послушать себя днём' : 'Прочитать письмо себе';
+            }
+
             const nightSlider = $('night-anxiety-slider');
             function updateNightAnxiety(val) {
                 $('night-anxiety-val').textContent = String(val);
                 const desc = $('night-anxiety-desc');
                 const hint = $('night-anxiety-hint');
                 const sosBtn = $('sos-immediate-btn');
+                const letterBtn = $('self-letter-trigger-btn');
 
                 if (val <= 3) {
                     desc.textContent = 'Спокойно';
@@ -3120,6 +3186,13 @@
                     hint.classList.add('sos-alert');
                     sosBtn.classList.remove('hidden');
                 }
+
+                if (val >= 7 && hasSelfLetter()) {
+                    letterBtn.textContent = getSelfLetterBtnLabel();
+                    letterBtn.classList.remove('hidden');
+                } else {
+                    letterBtn.classList.add('hidden');
+                }
             }
             nightSlider.addEventListener('input', (e) => updateNightAnxiety(Number(e.target.value)));
             updateNightAnxiety(Number(nightSlider.value));
@@ -3127,6 +3200,49 @@
             $('sos-immediate-btn').addEventListener('click', () => {
                 haptic.medium();
                 openPostLockModal('sos', '', false);
+            });
+
+            async function openSelfLetterModal() {
+                haptic.light();
+                stopActiveCustomAudio();
+                const txtEl = $('self-letter-modal-text');
+                const audWrap = $('self-letter-modal-audio-wrap');
+                const playerEl = $('self-letter-modal-player');
+                playerEl.innerHTML = '';
+
+                if (state.selfLetter.text && state.selfLetter.text.trim()) {
+                    txtEl.textContent = state.selfLetter.text.trim();
+                    txtEl.classList.remove('hidden');
+                } else {
+                    txtEl.classList.add('hidden');
+                }
+
+                if (state.selfLetter.hasAudio) {
+                    const url = await getAudioUrl(SELF_LETTER_AUDIO_ID);
+                    if (url) {
+                        mountCustomAudioPlayer(playerEl, url, state.selfLetter.audioDuration || 1);
+                        audWrap.classList.remove('hidden');
+                    } else {
+                        audWrap.classList.add('hidden');
+                    }
+                } else {
+                    audWrap.classList.add('hidden');
+                }
+
+                $('self-letter-modal').classList.remove('hidden');
+            }
+
+            function closeSelfLetterModal() {
+                stopActiveCustomAudio();
+                $('self-letter-modal').classList.add('hidden');
+            }
+
+            $('self-letter-trigger-btn').addEventListener('click', openSelfLetterModal);
+            $('sos-self-letter-btn').addEventListener('click', openSelfLetterModal);
+            $('self-letter-close-btn').addEventListener('click', closeSelfLetterModal);
+            $('self-letter-ok-btn').addEventListener('click', () => {
+                haptic.success();
+                closeSelfLetterModal();
             });
 
             // Время открытия
@@ -3246,6 +3362,13 @@
                     resetGrounding();
                 } else if (mode === 'sos') {
                     $('postlock-modal-title').textContent = 'SOS-протокол «Стоп-кран»';
+                    const sosLetterBtn = $('sos-self-letter-btn');
+                    if (hasSelfLetter()) {
+                        sosLetterBtn.textContent = getSelfLetterBtnLabel();
+                        sosLetterBtn.classList.remove('hidden');
+                    } else {
+                        sosLetterBtn.classList.add('hidden');
+                    }
                     showSosStep(1);
                 } else {
                     $('postlock-modal-title').textContent = 'Звук для сна';
@@ -3711,18 +3834,66 @@
                     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
                     const start = d.getTime();
                     const end = start + 24 * 3600 * 1000;
+                    const key = getDateKey(d);
                     if (i === 13) firstLabel = `${d.getDate()} ${months[d.getMonth()]}`;
 
                     const dayThoughts = state.thoughts.filter(t => t.createdAt >= start && t.createdAt < end);
+                    const isCalm = state.calmNights.includes(key);
                     let cls = '';
-                    let title = `${d.getDate()} ${months[d.getMonth()]}: спокойно`;
+                    let title = `${d.getDate()} ${months[d.getMonth()]}: нет отметок`;
                     if (dayThoughts.length > 0) {
                         const maxAnx = Math.max(...dayThoughts.map(t => t.nightAnxiety));
-                        if (maxAnx <= 3) cls = 'low';
-                        else if (maxAnx <= 6) cls = 'med';
-                        else cls = 'high';
+                        if (maxAnx >= 7) cls = 'high';
+                        else cls = 'med';
                         title = `${d.getDate()} ${months[d.getMonth()]}: макс. тревога ${maxAnx}/10`;
+                    } else if (isCalm) {
+                        cls = 'low';
+                        title = `${d.getDate()} ${months[d.getMonth()]}: спокойная ночь`;
                     }
+                    cells.push(`<div class="night-pill ${cls}" title="${title}"></div>`);
+                }
+                grid.innerHTML = cells.join('');
+                $('strip-range-label').textContent = `${firstLabel} — сегодня`;
+
+                // Обновляем кнопку «Сегодня спал(а) спокойно»
+                const todayKey = getDateKey();
+                const calmBtn = $('calm-night-btn');
+                const todayCalm = state.calmNights.includes(todayKey);
+                calmBtn.classList.toggle('active', todayCalm);
+                calmBtn.textContent = todayCalm ? '✓ Спокойная ночь отмечена' : 'Сегодня спал(а) спокойно';
+            }
+
+            $('calm-night-btn').addEventListener('click', () => {
+                const todayKey = getDateKey();
+                const idx = state.calmNights.indexOf(todayKey);
+                if (idx >= 0) {
+                    state.calmNights.splice(idx, 1);
+                    haptic.select();
+                    showToast('Отметка снята');
+                } else {
+                    state.calmNights.push(todayKey);
+                    haptic.success();
+                    showToast('Отлично! Спокойная ночь отмечена');
+                }
+                safeLS.set(LS_CALM_NIGHTS, JSON.stringify(state.calmNights));
+                render14NightStrip();
+            });
+
+            function buildWeeklySummaryText() {
+                const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
+                const weekItems = state.thoughts.filter(t => t.createdAt >= cutoff);
+
+                // Считаем спокойные ночи за последние 7 дней
+                let calmCount7 = 0;
+                const now = new Date();
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+                    if (state.calmNights.includes(getDateKey(d))) calmCount7++;
+                }
+
+                if (weekItems.length === 0) {
+                    return `Денис, привет! Сводка из «Сейфа ночных мыслей» за последние 7 дней:\n\n• Спокойных ночей отмечено: ${calmCount7} из 7\n• Ночных тревожных записей за неделю не было.`;
+                }
                     cells.push(`<div class="night-pill ${cls}" title="${title}"></div>`);
                 }
                 grid.innerHTML = cells.join('');
@@ -3760,6 +3931,7 @@
                 const lines = [
                     'Денис, привет! Сводка из «Сейфа ночных мыслей» за 7 дней:',
                     '',
+                    `• Спокойных ночей отмечено: ${calmCount7} из 7`,
                     `• Тревожных ночей: ${uniqueDays} из 7`,
                     `• Всего заперто мыслей: ${weekItems.length}`,
                     `• Средняя тревога: ночью ${avgNight}/10 → утром ${avgMorning}/10`,
@@ -3799,24 +3971,31 @@
             });
 
             function renderStats() {
-                const total = state.thoughts.length;
+                const activeTotal = state.thoughts.length;
                 const reviewed = state.thoughts.filter(t => t.status !== null || typeof t.morningAnxiety === 'number');
                 const deflated = reviewed.filter(t => t.status === 'deflated' || (typeof t.morningAnxiety === 'number' && t.morningAnxiety < t.nightAnxiety));
 
-                $('stats-total-pill').textContent = `Всего: ${total}`;
+                const sh = state.shreddedStats || { total: 0, deflated: 0, dropSum: 0, dropCount: 0 };
+                const totalAll = activeTotal + sh.total;
+                const reviewedAll = reviewed.length + sh.total;
+                const deflatedAll = deflated.length + sh.deflated;
 
-                if (reviewed.length === 0) {
+                $('stats-total-pill').textContent = `Всего: ${totalAll}`;
+
+                if (reviewedAll === 0) {
                     $('stats-insight').textContent = 'Пока нет разобранных мыслей. Утром открой любую запись при свете дня.';
                     $('stats-progress-bar').style.width = '0%';
                     $('stats-drop').textContent = '';
                 } else {
-                    const pct = Math.round((deflated.length / reviewed.length) * 100);
-                    $('stats-insight').innerHTML = `Сдулось <strong>${pct}%</strong> тревог (${deflated.length} из ${reviewed.length} разобранных)`;
+                    const pct = Math.round((deflatedAll / reviewedAll) * 100);
+                    $('stats-insight').innerHTML = `Сдулось <strong>${pct}%</strong> тревог (${deflatedAll} из ${reviewedAll} разобранных${sh.total ? `, включая ${sh.total} уничтоженных` : ''})`;
                     $('stats-progress-bar').style.width = `${pct}%`;
 
                     const withMorning = reviewed.filter(t => typeof t.morningAnxiety === 'number');
-                    if (withMorning.length > 0) {
-                        const avg = withMorning.reduce((acc, t) => acc + (t.nightAnxiety - t.morningAnxiety), 0) / withMorning.length;
+                    const dropSum = withMorning.reduce((acc, t) => acc + (t.nightAnxiety - t.morningAnxiety), 0) + sh.dropSum;
+                    const dropCount = withMorning.length + sh.dropCount;
+                    if (dropCount > 0) {
+                        const avg = dropSum / dropCount;
                         $('stats-drop').textContent = avg > 0
                             ? `Среднее снижение тревоги к утру: −${avg.toFixed(1)} балла`
                             : 'Ты регулярно проверяешь мысли днём — это уже сильный навык';
@@ -3826,13 +4005,13 @@
                 }
 
                 const pBox = $('patterns-box');
-                if (total === 0) {
+                if (activeTotal === 0) {
                     pBox.classList.add('hidden');
                 } else {
                     pBox.classList.remove('hidden');
                     const items = ['control', 'no-control', 'noise'].map(key => {
                         const count = state.thoughts.filter(t => t.category === key).length;
-                        return { key, ...CAT_META[key], count, pct: Math.round((count / total) * 100) };
+                        return { key, ...CAT_META[key], count, pct: Math.round((count / activeTotal) * 100) };
                     });
                     const top = [...items].sort((a, b) => b.count - a.count)[0];
                     $('patterns-insight').innerHTML = `Чаще всего будит: <strong style="color:var(--gold);">${top.label}</strong> (${top.pct}%)`;
@@ -3978,9 +4157,17 @@
                                     Ночью: <strong style="color:var(--text);">${t.nightAnxiety}/10</strong>
                                     ${typeof t.morningAnxiety === 'number' ? ` → Утром: <strong style="color:var(--sage);">${t.morningAnxiety}/10</strong>` : ''}
                                 </span>
-                                <button type="button" class="review-btn" data-review="${t.id}">
-                                    ${t.status ? 'Изменить разбор' : 'Разобрать при свете дня'}
-                                </button>
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                                    ${t.status ? `
+                                        <button type="button" class="shred-btn" data-shred="${t.id}">
+                                            <span class="shred-fill"></span>
+                                            <span class="shred-label">Удерживай, чтобы уничтожить</span>
+                                        </button>
+                                    ` : ''}
+                                    <button type="button" class="review-btn" data-review="${t.id}">
+                                        ${t.status ? 'Изменить разбор' : 'Разобрать при свете дня'}
+                                    </button>
+                                </div>
                             </div>
                         </article>
                     `;
@@ -4023,198 +4210,69 @@
                         openReviewModal(btn.dataset.review);
                     });
                 });
-            }
 
-            // Подтверждение досрочного открытия
-            function closeEarlyModal() {
-                state.pendingEarlyId = null;
-                $('early-confirm-modal').classList.add('hidden');
-            }
-            $('early-cancel-x').addEventListener('click', closeEarlyModal);
-            $('early-confirm-no').addEventListener('click', closeEarlyModal);
-            $('early-confirm-yes').addEventListener('click', () => {
-                const id = state.pendingEarlyId;
-                closeEarlyModal();
-                if (!id) return;
-                const t = state.thoughts.find(x => x.id === id);
-                if (t) {
-                    haptic.medium();
-                    t.unlockedEarly = true;
-                    saveThoughts(state.thoughts);
-                    renderVault();
-                    openReviewModal(t.id);
-                }
-            });
+                // Шредер с удержанием 1.5 сек
+                listEl.querySelectorAll('[data-shred]').forEach(btn => {
+                    let holdTimer = null;
+                    let vibeIv = null;
+                    const fill = btn.querySelector('.shred-fill');
+                    const card = btn.closest('.thought-card');
+                    const id = btn.dataset.shred;
 
-            // Обновление обратного отсчёта каждые 30 сек
-            setInterval(() => {
-                if (state.activeTab !== 'vault') return;
-                let needRerender = false;
-                state.thoughts.forEach(t => {
-                    const el = document.querySelector(`[data-countdown="${t.id}"]`);
-                    if (el) {
-                        if (!isThoughtLocked(t)) needRerender = true;
-                        else el.textContent = formatUnlockCountdown(t.unlockAt);
-                    }
-                });
-                if (needRerender) renderVault();
-            }, 30000);
+                    const cancelHold = () => {
+                        clearTimeout(holdTimer);
+                        clearInterval(vibeIv);
+                        holdTimer = null;
+                        vibeIv = null;
+                        if (fill) {
+                            fill.style.transition = 'width 0.15s ease';
+                            fill.style.width = '0%';
+                        }
+                    };
 
-            /* =========================================================
-               10. МОДАЛКА 4-ШАГОВОГО УТРЕННЕГО КПТ-РАЗБОРА
-               ========================================================= */
-            function syncReviewUI() {
-                document.querySelectorAll('.status-btn').forEach(b => {
-                    b.classList.remove('active-sage', 'active-rose', 'active-gold');
-                    if (b.dataset.status === state.reviewDraft.status) {
-                        if (b.dataset.status === 'deflated') b.classList.add('active-sage');
-                        if (b.dataset.status === 'worries') b.classList.add('active-rose');
-                        if (b.dataset.status === 'session') b.classList.add('active-gold');
-                    }
-                });
-                document.querySelectorAll('.fact-chip').forEach(b => {
-                    b.classList.toggle('active', b.dataset.fact === state.reviewDraft.cbtFact);
-                });
-                $('review-session-checkbox').checked = Boolean(state.reviewDraft.forSession);
-            }
+                    const startHold = (e) => {
+                        e.preventDefault();
+                        if (holdTimer) return;
+                        haptic.light();
+                        if (fill) {
+                            fill.style.transition = 'width 1.5s linear';
+                            fill.style.width = '100%';
+                        }
+                        vibeIv = setInterval(() => {
+                            try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
+                        }, 300);
 
-            function updateReviewCompare(night, morning) {
-                $('review-morning-val').textContent = String(morning);
-                const diff = night - morning;
-                const hint = $('review-compare-hint');
-                if (diff > 0) { hint.textContent = `Ночью было ${night}/10 — сейчас ниже на ${diff}`; hint.style.color = 'var(--sage)'; }
-                else if (diff === 0) { hint.textContent = `Ночью тоже было ${night}/10`; hint.style.color = 'var(--slate)'; }
-                else { hint.textContent = `Ночью было ${night}/10 — сейчас выше`; hint.style.color = 'var(--gold)'; }
-            }
+                        holdTimer = setTimeout(() => {
+                            clearInterval(vibeIv);
+                            holdTimer = null;
+                            haptic.success();
+                            const t = state.thoughts.find(x => x.id === id);
+                            if (t) {
+                                const isDeflated = t.status === 'deflated' || (typeof t.morningAnxiety === 'number' && t.morningAnxiety < t.nightAnxiety);
+                                state.shreddedStats.total += 1;
+                                if (isDeflated) state.shreddedStats.deflated += 1;
+                                if (typeof t.morningAnxiety === 'number') {
+                                    state.shreddedStats.dropSum += (t.nightAnxiety - t.morningAnxiety);
+                                    state.shreddedStats.dropCount += 1;
+                                }
+                                safeLS.set(LS_SHREDDED_STATS, JSON.stringify(state.shreddedStats));
+                            }
+                            if (card) card.classList.add('shred-anim');
+                            setTimeout(() => {
+                                state.thoughts = state.thoughts.filter(x => x.id !== id);
+                                saveThoughts(state.thoughts);
+                                audioDB.del(id);
+                                updateVaultBadge();
+                                renderVault();
+                                showToast('Мысль отпущена и уничтожена');
+                            }, 520);
+                        }, 1500);
+                    };
 
-            async function openReviewModal(id) {
-                const t = state.thoughts.find(x => x.id === id);
-                if (!t) return;
-                state.reviewId = id;
-                state.reviewDraft = {
-                    status: t.status || null,
-                    cbtFact: t.cbtFact || '',
-                    cbtAction: t.cbtAction || '',
-                    morningAnxiety: typeof t.morningAnxiety === 'number' ? t.morningAnxiety : Math.max(1, t.nightAnxiety - 3),
-                    forSession: Boolean(t.forSession)
-                };
-
-                $('review-quote').textContent = t.text || 'Ночная голосовая заметка';
-                $('review-audio-player').innerHTML = '';
-                if (t.hasAudio) {
-                    const url = await getAudioUrl(t.id);
-                    if (url) {
-                        mountCustomAudioPlayer($('review-audio-player'), url, t.audioDuration || 1);
-                        $('review-audio-wrap').classList.remove('hidden');
-                    } else {
-                        $('review-audio-wrap').classList.add('hidden');
-                    }
-                } else {
-                    $('review-audio-wrap').classList.add('hidden');
-                }
-
-                $('review-action-input').value = state.reviewDraft.cbtAction;
-                $('review-morning-slider').value = String(state.reviewDraft.morningAnxiety);
-                updateReviewCompare(t.nightAnxiety, state.reviewDraft.morningAnxiety);
-                syncReviewUI();
-                $('review-modal').classList.remove('hidden');
-            }
-
-            $('review-morning-slider').addEventListener('input', (e) => {
-                const t = state.thoughts.find(x => x.id === state.reviewId);
-                state.reviewDraft.morningAnxiety = Number(e.target.value);
-                if (t) updateReviewCompare(t.nightAnxiety, state.reviewDraft.morningAnxiety);
-            });
-
-            document.querySelectorAll('.status-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    haptic.select();
-                    state.reviewDraft.status = btn.dataset.status;
-                    if (btn.dataset.status === 'session') state.reviewDraft.forSession = true;
-                    syncReviewUI();
-                });
-            });
-
-            document.querySelectorAll('.fact-chip').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    haptic.select();
-                    state.reviewDraft.cbtFact = state.reviewDraft.cbtFact === btn.dataset.fact ? '' : btn.dataset.fact;
-                    syncReviewUI();
-                });
-            });
-
-            $('review-session-checkbox').addEventListener('change', (e) => {
-                haptic.select();
-                state.reviewDraft.forSession = e.target.checked;
-            });
-
-            $('review-save-btn').addEventListener('click', () => {
-                if (!state.reviewDraft.status) {
-                    showToast('Выбери статус на шаге 1');
-                    return;
-                }
-                const t = state.thoughts.find(x => x.id === state.reviewId);
-                if (!t) return;
-                t.status = state.reviewDraft.status;
-                t.cbtFact = state.reviewDraft.cbtFact;
-                t.cbtAction = $('review-action-input').value.trim();
-                t.morningAnxiety = state.reviewDraft.morningAnxiety;
-                t.forSession = $('review-session-checkbox').checked || t.status === 'session';
-                saveThoughts(state.thoughts);
-                haptic.success();
-                stopActiveCustomAudio();
-                $('review-modal').classList.add('hidden');
-                renderVault();
-                showToast('Утренний разбор сохранён');
-            });
-            $('review-close-btn').addEventListener('click', () => {
-                stopActiveCustomAudio();
-                $('review-modal').classList.add('hidden');
-            });
-
-            /* =========================================================
-               11. ВКЛАДКА 3: ПСИХОЛОГ, НАСТРОЙКИ, ШЕРИНГ, ФИДБЭК
-               ========================================================= */
-            const BOOKING_MSG = 'Здравствуйте, Денис! Я пользуюсь «Сейфом ночных мыслей» и хотел(а) бы записаться на консультацию.';
-
-            $('psy-book-btn').addEventListener('click', () => {
-                haptic.medium();
-                copyText(BOOKING_MSG);
-                openTelegramUrl(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(BOOKING_MSG)}`);
-            });
-            $('psy-book-copy-btn').addEventListener('click', () => {
-                copyText(BOOKING_MSG);
-                haptic.success();
-                showToast('Текст сообщения скопирован');
-            });
-
-            // Фразы-якоря
-            function renderAnchorOptions() {
-                const container = $('anchor-options-list');
-                const btns = ANCHOR_PHRASES.map((phrase, idx) => `
-                    <button type="button" class="anchor-option ${state.anchorIdx === idx ? 'active' : ''}" data-aidx="${idx}">
-                        ${phrase}
-                    </button>
-                `);
-                btns.push(`
-                    <button type="button" class="anchor-option ${state.anchorIdx === 'custom' ? 'active' : ''}" data-aidx="custom">
-                        Своя фраза${state.anchorCustom ? `: «${escapeHTML(state.anchorCustom)}»` : '...'}
-                    </button>
-                `);
-                container.innerHTML = btns.join('');
-                $('custom-anchor-wrap').classList.toggle('hidden', state.anchorIdx !== 'custom');
-                $('custom-anchor-input').value = state.anchorCustom;
-
-                container.querySelectorAll('.anchor-option').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        haptic.select();
-                        const val = btn.dataset.aidx;
-                        state.anchorIdx = val === 'custom' ? 'custom' : Number(val);
-                        safeLS.set(LS_ANCHOR_IDX, String(state.anchorIdx));
-                        renderAnchorOptions();
-                        if (state.anchorIdx !== 'custom') showToast('Фраза-якорь сохранена');
-                        else $('custom-anchor-input').focus();
-                    });
+                    btn.addEventListener('pointerdown', startHold);
+                    btn.addEventListener('pointerup', cancelHold);
+                    btn.addEventListener('pointerleave', cancelHold);
+                    btn.addEventListener('pointercancel', cancelHold);
                 });
             }
 
@@ -4278,6 +4336,209 @@
             });
 
             // Поделиться с другом
+            // =========================================================
+            // ПИСЬМО СЕБЕ НА НОЧЬ (НА ВКЛАДКЕ «ПСИХОЛОГ»)
+            // =========================================================
+            function setSelfVoiceStatus(msg, isErr = false) {
+                const el = $('self-voice-status');
+                el.textContent = msg;
+                el.className = isErr ? 'voice-status error' : 'voice-status';
+            }
+
+            async function syncSelfLetterUI() {
+                $('self-letter-text').value = state.selfLetter.text || '';
+                const hasAny = hasSelfLetter();
+                $('self-letter-clear-btn').classList.toggle('hidden', !hasAny);
+
+                const preview = $('self-voice-preview');
+                const player = $('self-voice-player');
+                if (state.selfDraftUrl) {
+                    mountCustomAudioPlayer(player, state.selfDraftUrl, state.selfDraftDuration || 1);
+                    preview.classList.remove('hidden');
+                } else if (state.selfLetter.hasAudio) {
+                    const url = await getAudioUrl(SELF_LETTER_AUDIO_ID);
+                    if (url) {
+                        mountCustomAudioPlayer(player, url, state.selfLetter.audioDuration || 1);
+                        preview.classList.remove('hidden');
+                    } else {
+                        preview.classList.add('hidden');
+                    }
+                } else {
+                    player.innerHTML = '';
+                    preview.classList.add('hidden');
+                }
+                updateNightAnxiety(Number(nightSlider.value));
+            }
+
+            function stopSelfRecording() {
+                clearInterval(state.selfRecTimer);
+                state.selfRecActive = false;
+                $('self-voice-btn').classList.remove('recording');
+                $('self-voice-dot').classList.add('hidden');
+                $('self-voice-timer').classList.add('hidden');
+                $('self-voice-label').textContent = 'Записать голос (до 30 сек)';
+                try {
+                    if (state.selfMediaRecorder && state.selfMediaRecorder.state !== 'inactive') {
+                        state.selfMediaRecorder.stop();
+                    }
+                } catch (e) {}
+                try {
+                    if (cachedMicStream) {
+                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
+                    }
+                } catch (e) {}
+            }
+
+            $('self-voice-btn').addEventListener('click', async () => {
+                if (state.selfRecActive) {
+                    haptic.medium();
+                    setSelfVoiceStatus('Сохраняю запись...');
+                    stopSelfRecording();
+                    return;
+                }
+                haptic.light();
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    setSelfVoiceStatus('Браузер не поддерживает запись голоса. Напиши письмо текстом.', true);
+                    return;
+                }
+
+                try {
+                    let stream = null;
+                    if (cachedMicStream && cachedMicStream.getAudioTracks().some(t => t.readyState === 'live')) {
+                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = true; });
+                        stream = cachedMicStream;
+                    } else {
+                        setSelfVoiceStatus('Запрашиваю доступ к микрофону...');
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        cachedMicStream = stream;
+                    }
+
+                    state.selfAudioChunks = [];
+                    state.selfRecStart = Date.now();
+                    const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+                    let opts;
+                    if (typeof MediaRecorder.isTypeSupported === 'function') {
+                        const found = mimes.find(m => MediaRecorder.isTypeSupported(m));
+                        if (found) opts = { mimeType: found };
+                    }
+                    const rec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+                    state.selfMediaRecorder = rec;
+
+                    rec.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) state.selfAudioChunks.push(e.data);
+                    };
+
+                    rec.onstop = () => {
+                        if (!state.selfAudioChunks.length) {
+                            setSelfVoiceStatus('Запись пустая. Попробуй чуть дольше.', true);
+                            return;
+                        }
+                        const exactSec = Math.max(1, Math.round((Date.now() - state.selfRecStart) / 1000));
+                        const blob = new Blob(state.selfAudioChunks, { type: rec.mimeType || 'audio/webm' });
+                        if (state.selfDraftUrl) {
+                            try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {}
+                        }
+                        state.selfDraftBlob = blob;
+                        state.selfDraftUrl = URL.createObjectURL(blob);
+                        state.selfDraftDuration = exactSec;
+                        syncSelfLetterUI();
+                        setSelfVoiceStatus(`Записано (${formatSec(exactSec)}). Нажми «Сохранить письмо».`);
+                        haptic.success();
+                    };
+
+                    rec.start();
+                    state.selfRecActive = true;
+                    $('self-voice-btn').classList.add('recording');
+                    $('self-voice-dot').classList.remove('hidden');
+                    $('self-voice-timer').classList.remove('hidden');
+                    $('self-voice-timer').textContent = '00:00';
+                    $('self-voice-label').textContent = 'Остановить';
+                    setSelfVoiceStatus('Идёт запись — скажи себе пару спокойных слов...');
+
+                    state.selfRecTimer = setInterval(() => {
+                        const elapsed = Math.floor((Date.now() - state.selfRecStart) / 1000);
+                        $('self-voice-timer').textContent = formatSec(elapsed);
+                        if (elapsed >= 30) {
+                            showToast('Лимит 30 секунд');
+                            stopSelfRecording();
+                        }
+                    }, 250);
+                } catch (err) {
+                    stopSelfRecording();
+                    setSelfVoiceStatus('Не удалось включить микрофон. Можно написать текстом.', true);
+                    haptic.error();
+                }
+            });
+
+            $('self-voice-del-btn').addEventListener('click', () => {
+                haptic.light();
+                stopActiveCustomAudio();
+                if (state.selfDraftUrl) {
+                    try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {}
+                }
+                state.selfDraftBlob = null;
+                state.selfDraftUrl = null;
+                state.selfDraftDuration = 0;
+                state.selfLetter.hasAudio = false;
+                state.selfLetter.audioDuration = 0;
+                delete audioUrlCache[SELF_LETTER_AUDIO_ID];
+                audioDB.del(SELF_LETTER_AUDIO_ID);
+                safeLS.set(LS_SELF_LETTER, JSON.stringify(state.selfLetter));
+                setSelfVoiceStatus('Голосовое письмо удалено');
+                syncSelfLetterUI();
+            });
+
+            $('self-letter-save-btn').addEventListener('click', async () => {
+                if (state.selfRecActive) {
+                    showToast('Сначала останови запись');
+                    return;
+                }
+                const txt = $('self-letter-text').value.trim();
+                let hasAudio = state.selfLetter.hasAudio;
+                let dur = state.selfLetter.audioDuration || 0;
+
+                if (state.selfDraftBlob) {
+                    const ok = await audioDB.put(SELF_LETTER_AUDIO_ID, state.selfDraftBlob);
+                    if (ok) {
+                        hasAudio = true;
+                        dur = state.selfDraftDuration;
+                        delete audioUrlCache[SELF_LETTER_AUDIO_ID];
+                    }
+                    state.selfDraftBlob = null;
+                    state.selfDraftUrl = null;
+                    state.selfDraftDuration = 0;
+                }
+
+                if (!txt && !hasAudio) {
+                    showToast('Напиши текст или запиши голос');
+                    return;
+                }
+
+                state.selfLetter = { text: txt, hasAudio, audioDuration: dur };
+                safeLS.set(LS_SELF_LETTER, JSON.stringify(state.selfLetter));
+                haptic.success();
+                setSelfVoiceStatus('Письмо сохранено и появится ночью при тревоге 7+');
+                syncSelfLetterUI();
+                showToast('Письмо себе сохранено');
+            });
+
+            $('self-letter-clear-btn').addEventListener('click', () => {
+                haptic.light();
+                stopActiveCustomAudio();
+                state.selfDraftBlob = null;
+                state.selfDraftUrl = null;
+                state.selfDraftDuration = 0;
+                state.selfLetter = { text: '', hasAudio: false, audioDuration: 0 };
+                delete audioUrlCache[SELF_LETTER_AUDIO_ID];
+                audioDB.del(SELF_LETTER_AUDIO_ID);
+                safeLS.del(LS_SELF_LETTER);
+                setSelfVoiceStatus('Можно сохранить только текст, только голос или оба варианта');
+                syncSelfLetterUI();
+                showToast('Письмо удалено');
+            });
+
+            syncSelfLetterUI();
+
             $('share-bot-btn').addEventListener('click', () => {
                 haptic.light();
                 const text = 'Держи «Сейф ночных мыслей» — помогает выгрузить тревожные мысли перед сном и спокойно уснуть';
