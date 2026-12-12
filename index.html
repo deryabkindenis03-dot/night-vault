@@ -217,25 +217,47 @@
                         <textarea 
                             id="thought-input" 
                             rows="4" 
-                            placeholder="Например: «Не успел закрыть задачу, завтра на созвоне всё пойдёт не так...»"
+                            placeholder="Напиши мысль или просто запиши её голосом ниже (текст необязателен)..."
                             class="w-full bg-transparent text-sm text-night-text placeholder-night-muted/60 focus:outline-none resize-none leading-relaxed"
                         ></textarea>
+
+                        <!-- Предпросмотр записанной голосовой заметки -->
+                        <div id="voice-preview-box" class="hidden mt-2 mb-1 p-2.5 rounded-xl bg-night-bg/85 border border-night-amber/35 flex items-center gap-2.5 animate-fade-in">
+                            <button id="preview-play-btn" type="button" class="w-8 h-8 shrink-0 rounded-full bg-night-amber text-night-bg flex items-center justify-center hover:opacity-90 transition-opacity" title="Прослушать">
+                                <svg id="preview-play-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            </button>
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <div class="flex items-center justify-between text-[11px]">
+                                    <span class="text-night-amber font-medium">Голосовая заметка</span>
+                                    <span id="preview-duration" class="text-night-lavender tabular-nums">00:00</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-night-border rounded-full overflow-hidden">
+                                    <div id="preview-progress" class="h-full bg-night-amber w-0 transition-all duration-100"></div>
+                                </div>
+                            </div>
+                            <button id="preview-delete-btn" type="button" class="p-1.5 text-night-muted hover:text-night-terracotta transition-colors" title="Удалить и перезаписать">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            </button>
+                        </div>
                         
-                        <div class="flex items-center justify-between pt-2 border-t border-night-border/50 mt-1">
-                            <span id="voice-status" class="text-[11px] text-night-muted">
-                                Напиши или надиктуй голосом
-                            </span>
+                        <div class="flex items-center justify-between pt-2.5 border-t border-night-border/50 mt-1 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="voice-rec-dot" class="hidden w-2 h-2 rounded-full bg-night-terracotta animate-pulse shrink-0"></span>
+                                <span id="voice-status" class="text-[11px] text-night-muted truncate">
+                                    Можно выговориться голосом (до 3 мин)
+                                </span>
+                            </div>
                             <button 
                                 id="voice-btn" 
                                 type="button"
-                                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-night-lavenderSoft text-night-lavender hover:text-night-text transition-all text-xs font-medium"
+                                class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-night-lavenderSoft text-night-lavender hover:text-night-text transition-all text-xs font-medium"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg id="voice-btn-icon" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
                                     <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                                     <line x1="12" x2="12" y1="19" y2="22"/>
                                 </svg>
-                                <span id="voice-btn-label">Голосом</span>
+                                <span id="voice-btn-label">Записать голос</span>
                             </button>
                         </div>
                     </div>
@@ -555,69 +577,69 @@
         const STORAGE_KEY = 'night_thought_vault_deryabkin_v2';
         const PSYCHOLOGIST_USERNAME = 'DenDeryabkin';
 
-        // --- TELEGRAM WEB APP SDK И ТАКТИЛЬНАЯ ОТДАЧА ---
-        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-
-        function initTelegramSDK() {
-            if (!tg) return;
-            try {
-                tg.ready();
-                tg.expand();
-                if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0b1021');
-                if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0b1021');
-            } catch (e) {
-                console.warn('Telegram WebApp init skipped:', e);
-            }
-        }
-
-        // Обёртка для HapticFeedback (безопасна в обычном браузере)
-        const haptic = {
-            light() {
-                try { tg?.HapticFeedback?.impactOccurred('light'); } catch (e) {}
+        // --- ХРАНИЛИЩЕ АУДИО (IndexedDB) ---
+        const audioDB = {
+            dbName: 'NightVaultAudioDB',
+            storeName: 'audios',
+            open() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(this.dbName, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(this.storeName)) {
+                            db.createObjectStore(this.storeName);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
             },
-            medium() {
-                try { tg?.HapticFeedback?.impactOccurred('medium'); } catch (e) {}
+            async save(id, blob) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, 'readwrite');
+                    tx.objectStore(this.storeName).put(blob, id);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
             },
-            heavy() {
-                try { tg?.HapticFeedback?.impactOccurred('heavy'); } catch (e) {}
+            async get(id) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, 'readonly');
+                    const req = tx.objectStore(this.storeName).get(id);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
             },
-            success() {
-                try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
+            async remove(id) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, 'readwrite');
+                    tx.objectStore(this.storeName).delete(id);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
             },
-            selection() {
-                try { tg?.HapticFeedback?.selectionChanged(); } catch (e) {}
+            async clearAll() {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, 'readwrite');
+                    tx.objectStore(this.storeName).clear();
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
             }
         };
 
-        // Безопасное открытие ссылки в Telegram
-        function openTelegramUrl(url) {
-            try {
-                if (tg && typeof tg.openTelegramLink === 'function') {
-                    tg.openTelegramLink(url);
-                } else {
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                }
-            } catch (e) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-        }
-
         // --- ДЕМО-ДАННЫЕ (2 мысли, уже готовые к утреннему разбору) ---
-        function getDemoThoughts() {
-            const now = new Date();
-            const night1 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 2, 14);
-            const night2 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 23, 50);
-
-            return [
-                {
-                    id: 'demo-work-1',
-                    text: 'Не успел доделать презентацию до конца рабочего дня. Кажется, завтра на встрече все решат, что я не справляюсь, и проект передадут другому.',
-                    category: 'control',
+// ... existing code ... -->
                     nightAnxiety: 8,
                     morningAnxiety: 4,
-                    factOrForecast: null, // 'fact' | 'forecast' | '50-50'
-                    weekImportance: null, // 'forget' | 'little' | 'important'
+                    factOrForecast: null, // 'fact' | 'forecast' | 'mix'
                     actionStep: '',
+                    hasAudio: false,
+                    audioDuration: 0,
                     createdAt: night1.toISOString(),
                     unlockAt: null, // уже готово к утреннему разбору
                     isReviewOpen: false,
@@ -630,8 +652,9 @@
                     nightAnxiety: 7,
                     morningAnxiety: 3,
                     factOrForecast: null,
-                    weekImportance: null,
                     actionStep: '',
+                    hasAudio: false,
+                    audioDuration: 0,
                     createdAt: night2.toISOString(),
                     unlockAt: null,
                     isReviewOpen: false,
@@ -647,18 +670,26 @@
             timeLockEnabled: true,
             thoughts: [],
             isRecording: false,
+            mediaRecorder: null,
+            mediaStream: null,
+            audioChunks: [],
+            recordedBlob: null,
+            recordedUrl: null,
+            recordedDuration: 0,
+            recordSeconds: 0,
+            recordInterval: null,
+            previewAudio: null,
+            activeVaultAudio: null,
+            activeVaultAudioId: null,
             breathingTimers: []
         };
 
-        // --- ХРАНИЛИЩЕ ---
-        function loadThoughts() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    const demos = getDemoThoughts();
-                    saveThoughts(demos);
-                    return demos;
-                }
+        function formatSeconds(sec) {
+            const s = Math.max(0, Math.floor(sec || 0));
+            const mm = String(Math.floor(s / 60)).padStart(2, '0');
+            const ss = String(s % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
                 return JSON.parse(raw);
             } catch (e) {
                 return getDemoThoughts();
@@ -735,91 +766,173 @@
             state.activeTab = tab;
             haptic.selection();
             stopBreathingExercise();
-
-            const vUnload = document.getElementById('view-unload');
-            const vVault = document.getElementById('view-vault');
-            const tUnload = document.getElementById('tab-unload');
-            const tVault = document.getElementById('tab-vault');
-
-            if (tab === 'unload') {
-                vUnload.classList.remove('hidden');
-                vVault.classList.add('hidden');
-                tUnload.className = 'nav-tab flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all bg-night-amberSoft text-night-amber border border-night-amber/30';
-                tVault.className = 'nav-tab relative flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all text-night-muted hover:text-night-text border border-transparent';
-            } else {
-                vUnload.classList.add('hidden');
-                vVault.classList.remove('hidden');
-                tVault.className = 'nav-tab relative flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all bg-night-amberSoft text-night-amber border border-night-amber/30';
-                tUnload.className = 'nav-tab flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-medium transition-all text-night-muted hover:text-night-text border border-transparent';
-                renderVault();
+            stopActiveVaultAudio();
+        // --- НАСТОЯЩАЯ ЗАПИСЬ ГОЛОСОВЫХ ЗАМЕТОК (MediaRecorder + IndexedDB) ---
+        function getSupportedMimeType() {
+            if (typeof MediaRecorder === 'undefined') return '';
+            const types = [
+                'audio/webm;codecs=opus',
+                'audio/webm',
+                'audio/mp4',
+                'audio/ogg;codecs=opus',
+                'audio/ogg'
+            ];
+            for (const type of types) {
+                if (MediaRecorder.isTypeSupported(type)) return type;
             }
+            return '';
         }
 
-        function updateVaultBadge() {
-            const pendingCount = state.thoughts.filter(t => t.status === 'pending').length;
-            const badge = document.getElementById('vault-badge');
-            if (pendingCount > 0) {
-                badge.textContent = pendingCount;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
+        function clearRecordedVoice() {
+            if (state.previewAudio) {
+                state.previewAudio.pause();
+                state.previewAudio = null;
             }
+            if (state.recordedUrl) {
+                URL.revokeObjectURL(state.recordedUrl);
+                state.recordedUrl = null;
+            }
+            state.recordedBlob = null;
+            state.recordedDuration = 0;
+
+            document.getElementById('voice-preview-box').classList.add('hidden');
+            document.getElementById('preview-progress').style.width = '0%';
+            document.getElementById('preview-play-icon').innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+            document.getElementById('voice-status').textContent = 'Можно выговориться голосом (до 3 мин)';
         }
 
-        // --- ГОЛОСОВОЙ ВВОД ---
         function initVoiceInput() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const voiceBtn = document.getElementById('voice-btn');
             const voiceLabel = document.getElementById('voice-btn-label');
             const voiceStatus = document.getElementById('voice-status');
-            const textarea = document.getElementById('thought-input');
+            const recDot = document.getElementById('voice-rec-dot');
+            const previewBox = document.getElementById('voice-preview-box');
+            const previewPlayBtn = document.getElementById('preview-play-btn');
+            const previewPlayIcon = document.getElementById('preview-play-icon');
+            const previewDurationEl = document.getElementById('preview-duration');
+            const previewProgressEl = document.getElementById('preview-progress');
+            const previewDeleteBtn = document.getElementById('preview-delete-btn');
 
-            if (!SpeechRecognition) {
-                voiceBtn.classList.add('hidden');
-                voiceStatus.textContent = 'Запиши мысль коротко, своими словами';
-                return;
+            function stopRecording() {
+                if (!state.isRecording) return;
+                clearInterval(state.recordInterval);
+                state.isRecording = false;
+
+                if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+                    state.mediaRecorder.stop();
+                }
+                if (state.mediaStream) {
+                    state.mediaStream.getTracks().forEach(track => track.stop());
+                    state.mediaStream = null;
+                }
+
+                haptic.medium();
+                recDot.classList.add('hidden');
+                voiceBtn.classList.remove('bg-night-terracotta', 'text-night-bg', 'mic-recording');
+                voiceBtn.classList.add('bg-night-lavenderSoft', 'text-night-lavender');
+                voiceLabel.textContent = 'Записать голос';
             }
 
-            const recognition = new SpeechRecognition();
-            recognition.lang = 'ru-RU';
-            recognition.interimResults = false;
-            recognition.continuous = false;
+            async function startRecording() {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    showToast('Запись голоса не поддерживается этим устройством. Напиши текстом.');
+                    return;
+                }
 
-            recognition.onstart = () => {
-                state.isRecording = true;
-                haptic.light();
-                voiceBtn.classList.add('bg-night-amber', 'text-night-bg', 'mic-recording');
-                voiceBtn.classList.remove('bg-night-lavenderSoft', 'text-night-lavender');
-                voiceLabel.textContent = 'Слушаю...';
-                voiceStatus.textContent = 'Говори спокойно, я записываю';
-            };
+                clearRecordedVoice();
 
-            recognition.onresult = (event) => {
-                const transcript = event.results[0][0].transcript;
-                const current = textarea.value.trim();
-                textarea.value = current ? `${current} ${transcript}` : transcript;
-                haptic.success();
-            };
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    state.mediaStream = stream;
+                    state.audioChunks = [];
+                    state.recordSeconds = 0;
 
-            recognition.onerror = () => {
-                showToast('Голосовой ввод недоступен. Попробуй написать текстом.');
-            };
+                    const mimeType = getSupportedMimeType();
+                    const options = mimeType ? { mimeType } : undefined;
+                    const recorder = new MediaRecorder(stream, options);
+                    state.mediaRecorder = recorder;
 
-            recognition.onend = () => {
-                state.isRecording = false;
-                voiceBtn.classList.remove('bg-night-amber', 'text-night-bg', 'mic-recording');
-                voiceBtn.classList.add('bg-night-lavenderSoft', 'text-night-lavender');
-                voiceLabel.textContent = 'Голосом';
-                voiceStatus.textContent = 'Напиши или надиктуй голосом';
-            };
+                    recorder.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) {
+                            state.audioChunks.push(e.data);
+                        }
+                    };
+
+                    recorder.onstop = () => {
+                        if (state.audioChunks.length === 0) return;
+                        const finalType = recorder.mimeType || mimeType || 'audio/webm';
+                        const blob = new Blob(state.audioChunks, { type: finalType });
+                        state.recordedBlob = blob;
+                        state.recordedDuration = Math.max(1, state.recordSeconds);
+                        state.recordedUrl = URL.createObjectURL(blob);
+
+                        previewDurationEl.textContent = formatSeconds(state.recordedDuration);
+                        previewProgressEl.style.width = '0%';
+                        previewBox.classList.remove('hidden');
+                        voiceStatus.textContent = 'Заметка готова — можно запереть в сейф';
+                        haptic.success();
+                    };
+
+                    recorder.start();
+                    state.isRecording = true;
+                    haptic.light();
+
+                    recDot.classList.remove('hidden');
+                    voiceBtn.classList.add('bg-night-terracotta', 'text-night-bg', 'mic-recording');
+                    voiceBtn.classList.remove('bg-night-lavenderSoft', 'text-night-lavender');
+                    voiceLabel.textContent = 'Остановить';
+                    voiceStatus.textContent = 'Идёт запись · 00:00';
+
+                    state.recordInterval = setInterval(() => {
+                        state.recordSeconds++;
+                        voiceStatus.textContent = `Идёт запись · ${formatSeconds(state.recordSeconds)}`;
+                        if (state.recordSeconds >= 180) {
+                            showToast('Достигнут лимит 3 минуты — запись сохранена');
+                            stopRecording();
+                        }
+                    }, 1000);
+                } catch (err) {
+                    console.warn('Mic error:', err);
+                    showToast('Нет доступа к микрофону. Разреши его в настройках Telegram или напиши текстом.');
+                }
+            }
 
             voiceBtn.addEventListener('click', () => {
-                try {
-                    if (state.isRecording) recognition.stop();
-                    else recognition.start();
-                } catch (e) {
-                    showToast('Не удалось запустить микрофон');
+                if (state.isRecording) stopRecording();
+                else startRecording();
+            });
+
+            previewPlayBtn.addEventListener('click', () => {
+                if (!state.recordedUrl) return;
+                haptic.light();
+
+                if (!state.previewAudio) {
+                    state.previewAudio = new Audio(state.recordedUrl);
+                    state.previewAudio.ontimeupdate = () => {
+                        const dur = (isFinite(state.previewAudio.duration) && state.previewAudio.duration > 0)
+                            ? state.previewAudio.duration
+                            : state.recordedDuration;
+                        const pct = Math.min(100, (state.previewAudio.currentTime / dur) * 100);
+                        previewProgressEl.style.width = `${pct}%`;
+                    };
+                    state.previewAudio.onended = () => {
+                        previewPlayIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+                        previewProgressEl.style.width = '0%';
+                    };
                 }
+
+                if (state.previewAudio.paused) {
+                    state.previewAudio.play().catch(() => showToast('Не удалось воспроизвести запись'));
+                    previewPlayIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+                } else {
+                    state.previewAudio.pause();
+                    previewPlayIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+                }
+            });
+
+            previewDeleteBtn.addEventListener('click', () => {
+                haptic.light();
+                clearRecordedVoice();
             });
         }
 
@@ -893,34 +1006,19 @@
         // --- СЛАЙДЕР-ЗАМОК ---
         function initLockSlider() {
             const track = document.getElementById('lock-slider-track');
-            const thumb = document.getElementById('lock-slider-thumb');
-            const fill = document.getElementById('lock-slider-fill');
-            const text = document.getElementById('lock-slider-text');
+            async function lockThought() {
+                if (state.isRecording) {
+                    showToast('Сначала останови запись голоса');
+                    resetSlider();
+                    return;
+                }
 
-            let isDragging = false;
-            let startX = 0;
-            let currentX = 0;
-            let maxSlide = 0;
-            let hasMoved = false;
-
-            function resetSlider() {
-                thumb.style.transition = 'transform 0.25s ease';
-                fill.style.transition = 'width 0.25s ease';
-                thumb.style.transform = 'translateX(0px)';
-                fill.style.width = '0px';
-                text.style.opacity = '1';
-                setTimeout(() => {
-                    thumb.style.transition = 'none';
-                    fill.style.transition = 'none';
-                }, 260);
-            }
-
-            function lockThought() {
                 const textarea = document.getElementById('thought-input');
                 const thoughtText = textarea.value.trim();
+                const hasAudio = Boolean(state.recordedBlob);
 
-                if (!thoughtText) {
-                    showToast('Сначала напиши мысль, которую хочешь запереть');
+                if (!thoughtText && !hasAudio) {
+                    showToast('Напиши мысль или запиши голосовую заметку');
                     textarea.focus();
                     resetSlider();
                     return;
@@ -930,16 +1028,30 @@
                 haptic.heavy();
                 setTimeout(() => haptic.success(), 120);
 
+                const id = 'th-' + Date.now();
                 const nightAnxiety = Number(document.getElementById('anxiety-range').value);
+
+                if (hasAudio) {
+                    try {
+                        await audioDB.save(id, state.recordedBlob);
+                    } catch (e) {
+                        console.error('Ошибка сохранения аудио:', e);
+                        showToast('Не удалось сохранить аудиозапись');
+                        resetSlider();
+                        return;
+                    }
+                }
+
                 const newThought = {
-                    id: 'th-' + Date.now(),
+                    id: id,
                     text: thoughtText,
                     category: state.selectedCategory,
                     nightAnxiety: nightAnxiety,
                     morningAnxiety: Math.max(1, nightAnxiety - 2),
                     factOrForecast: null,
-                    weekImportance: null,
                     actionStep: '',
+                    hasAudio: hasAudio,
+                    audioDuration: state.recordedDuration || 0,
                     createdAt: new Date().toISOString(),
                     unlockAt: state.timeLockEnabled ? getNextMorning8AM() : null,
                     isReviewOpen: false,
@@ -958,6 +1070,7 @@
                     formContainer.classList.add('hidden');
                     formContainer.classList.remove('animate-fold-vault');
                     textarea.value = '';
+                    clearRecordedVoice();
                     resetSlider();
                     successContainer.classList.remove('hidden');
                 }, 500);
@@ -1205,13 +1318,31 @@
                                     Под замком до 08:00
                                 </div>
                                 <button type="button" class="unlock-early-btn text-[11px] text-night-muted hover:text-night-amber underline underline-offset-2 transition-colors" data-id="${t.id}">
-                                    Открыть досрочно
+                                    Открыть досрочно, если очень нужно
                                 </button>
                             </div>
                         </div>
                     ` : `
                         <!-- Открытый текст мысли -->
-                        <p class="text-sm text-night-text leading-relaxed">${escapeHTML(t.text)}</p>
+                        ${t.text ? `<p class="text-sm text-night-text leading-relaxed">${escapeHTML(t.text)}</p>` : ''}
+
+                        <!-- Встроенный плеер голосовой заметки -->
+                        ${t.hasAudio ? `
+                            <div class="p-2.5 rounded-xl bg-night-bg/80 border border-night-amber/30 flex items-center gap-2.5">
+                                <button type="button" class="vault-audio-btn w-9 h-9 shrink-0 rounded-full bg-night-amber text-night-bg flex items-center justify-center hover:opacity-90 transition-opacity" data-id="${t.id}" title="Прослушать">
+                                    <svg id="vault-play-icon-${t.id}" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </button>
+                                <div class="flex-1 min-w-0 space-y-1">
+                                    <div class="flex items-center justify-between text-[11px]">
+                                        <span class="text-night-amber font-medium">Ночная голосовая заметка</span>
+                                        <span id="vault-audio-time-${t.id}" class="text-night-lavender tabular-nums">${formatSeconds(t.audioDuration)}</span>
+                                    </div>
+                                    <div class="h-1.5 w-full bg-night-border rounded-full overflow-hidden">
+                                        <div id="vault-audio-progress-${t.id}" class="h-full bg-night-amber w-0 transition-all duration-100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : ''}
 
                         ${!t.isReviewOpen ? `
                             <div class="pt-1 flex items-center justify-between gap-2">
@@ -1231,7 +1362,7 @@
                                 <!-- Шаг 1: Переоценка тревоги утром -->
                                 <div class="space-y-2 bg-night-bg/60 rounded-xl p-3 border border-night-border/60">
                                     <div class="flex items-center justify-between text-xs">
-                                        <span class="text-night-lavender font-medium">1. Тревога при свете дня</span>
+                                        <span class="text-night-lavender font-medium">1. Насколько это тревожит сейчас?</span>
                                         <span class="font-semibold text-night-amber" id="morning-val-${t.id}">${t.morningAnxiety} / 10</span>
                                     </div>
                                     <input 
@@ -1246,12 +1377,12 @@
 
                                 <!-- Шаг 2: Факт или прогноз? -->
                                 <div class="space-y-1.5">
-                                    <div class="text-xs text-night-lavender font-medium">2. Это факт или мой прогноз?</div>
+                                    <div class="text-xs text-night-lavender font-medium">2. Это факт или прогноз?</div>
                                     <div class="grid grid-cols-3 gap-1.5">
                                         ${[
-                                            { key: 'fact', label: 'Точный факт' },
-                                            { key: 'forecast', label: 'Прогноз / домысел' },
-                                            { key: '50-50', label: '50 на 50' }
+                                            { key: 'fact', label: 'Факт' },
+                                            { key: 'forecast', label: 'Тревожный прогноз' },
+                                            { key: 'mix', label: 'Смесь' }
                                         ].map(opt => `
                                             <button type="button" class="cbt-opt-btn py-2 px-1.5 rounded-xl text-[11px] font-medium border transition-all ${t.factOrForecast === opt.key ? 'bg-night-amberSoft border-night-amber/60 text-night-amber' : 'bg-night-bg/60 border-night-border text-night-muted hover:text-night-text'}"
                                                 data-id="${t.id}" data-field="factOrForecast" data-val="${opt.key}">
@@ -1261,51 +1392,37 @@
                                     </div>
                                 </div>
 
-                                <!-- Шаг 3: Важность через неделю? -->
+                                <!-- Шаг 3: Что реально в зоне контроля сегодня? -->
                                 <div class="space-y-1.5">
-                                    <div class="text-xs text-night-lavender font-medium">3. Будет ли это важно через неделю?</div>
-                                    <div class="grid grid-cols-3 gap-1.5">
-                                        ${[
-                                            { key: 'forget', label: 'Вряд ли вспомню' },
-                                            { key: 'little', label: 'Немного важно' },
-                                            { key: 'important', label: 'Действительно важно' }
-                                        ].map(opt => `
-                                            <button type="button" class="cbt-opt-btn py-2 px-1.5 rounded-xl text-[11px] font-medium border transition-all ${t.weekImportance === opt.key ? 'bg-night-amberSoft border-night-amber/60 text-night-amber' : 'bg-night-bg/60 border-night-border text-night-muted hover:text-night-text'}"
-                                                data-id="${t.id}" data-field="weekImportance" data-val="${opt.key}">
-                                                ${opt.label}
-                                            </button>
-                                        `).join('')}
-                                    </div>
-                                </div>
-
-                                <!-- Шаг 4: Один маленький шаг -->
-                                <div class="space-y-1.5">
-                                    <label class="block text-xs text-night-lavender font-medium">4. Один маленький шаг сегодня (если нужен)</label>
+                                    <label class="block text-xs text-night-lavender font-medium">3. Что реально в моей зоне контроля сегодня?</label>
                                     <input 
                                         type="text" 
                                         class="action-step-input w-full bg-night-bg/80 border border-night-border rounded-xl px-3 py-2 text-xs text-night-text placeholder-night-muted/60 focus:outline-none focus:border-night-amber/50"
-                                        placeholder="Необязательно. Например: уточнить срок у коллеги..."
+                                        placeholder="Коротко: один реальный шаг или «ничего»..."
                                         value="${escapeHTML(t.actionStep)}"
                                         data-id="${t.id}"
                                     >
                                 </div>
 
-                                <!-- Итоговые кнопки -->
-                                <div class="grid grid-cols-2 gap-2 pt-1">
-                                    <button 
-                                        type="button" 
-                                        class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-sage/20 border border-night-sage/50 text-night-sage text-xs font-medium hover:bg-night-sage/30 transition-colors"
-                                        data-id="${t.id}" data-status="deflated"
-                                    >
-                                        Сдулась к утру (в архив)
-                                    </button>
-                                    <button 
-                                        type="button" 
-                                        class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-amberSoft border border-night-amber/50 text-night-amber text-xs font-medium hover:bg-night-amber hover:text-night-bg transition-colors"
-                                        data-id="${t.id}" data-status="session"
-                                    >
-                                        Вынести на сессию
-                                    </button>
+                                <!-- Шаг 4: Итог -->
+                                <div class="space-y-1.5 pt-1">
+                                    <div class="text-xs text-night-lavender font-medium">4. Итог разбора</div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button 
+                                            type="button" 
+                                            class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-sage/20 border border-night-sage/50 text-night-sage text-xs font-medium hover:bg-night-sage/30 transition-colors"
+                                            data-id="${t.id}" data-status="deflated"
+                                        >
+                                            Сдулась к утру (архив)
+                                        </button>
+                                        <button 
+                                            type="button" 
+                                            class="finish-review-btn py-2.5 px-2 rounded-xl bg-night-amberSoft border border-night-amber/50 text-night-amber text-xs font-medium hover:bg-night-amber hover:text-night-bg transition-colors"
+                                            data-id="${t.id}" data-status="session"
+                                        >
+                                            Вынести на сессию
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         `}
@@ -1314,7 +1431,82 @@
             `;
         }
 
+        function stopActiveVaultAudio() {
+            if (state.activeVaultAudio) {
+                state.activeVaultAudio.pause();
+                state.activeVaultAudio = null;
+            }
+            if (state.activeVaultAudioId) {
+                const oldIcon = document.getElementById(`vault-play-icon-${state.activeVaultAudioId}`);
+                if (oldIcon) oldIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+                state.activeVaultAudioId = null;
+            }
+        }
+
         function attachVaultListeners() {
+            // Прослушивание голосовой заметки в сейфе
+            document.querySelectorAll('.vault-audio-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    haptic.light();
+
+                    // Пауза/продолжение текущей записи
+                    if (state.activeVaultAudio && state.activeVaultAudioId === id) {
+                        const icon = document.getElementById(`vault-play-icon-${id}`);
+                        if (state.activeVaultAudio.paused) {
+                            state.activeVaultAudio.play().catch(() => showToast('Не удалось воспроизвести'));
+                            if (icon) icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+                        } else {
+                            state.activeVaultAudio.pause();
+                            if (icon) icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+                        }
+                        return;
+                    }
+
+                    stopActiveVaultAudio();
+
+                    try {
+                        const blob = await audioDB.get(id);
+                        if (!blob) {
+                            showToast('Аудиофайл не найден на этом устройстве');
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        const audio = new Audio(url);
+                        const thought = state.thoughts.find(x => x.id === id);
+                        const fallbackDur = thought?.audioDuration || 1;
+
+                        state.activeVaultAudio = audio;
+                        state.activeVaultAudioId = id;
+
+                        const icon = document.getElementById(`vault-play-icon-${id}`);
+                        const prog = document.getElementById(`vault-audio-progress-${id}`);
+                        const timeEl = document.getElementById(`vault-audio-time-${id}`);
+
+                        audio.ontimeupdate = () => {
+                            const dur = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : fallbackDur;
+                            if (prog) prog.style.width = `${Math.min(100, (audio.currentTime / dur) * 100)}%`;
+                            if (timeEl) timeEl.textContent = `${formatSeconds(audio.currentTime)} / ${formatSeconds(dur)}`;
+                        };
+
+                        audio.onended = () => {
+                            URL.revokeObjectURL(url);
+                            if (icon) icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+                            if (prog) prog.style.width = '0%';
+                            if (timeEl) timeEl.textContent = formatSeconds(fallbackDur);
+                            state.activeVaultAudio = null;
+                            state.activeVaultAudioId = null;
+                        };
+
+                        await audio.play();
+                        if (icon) icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+                    } catch (e) {
+                        console.error(e);
+                        showToast('Не удалось воспроизвести голосовую заметку');
+                    }
+                });
+            });
+
             // Досрочное открытие
             document.querySelectorAll('.unlock-early-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1343,10 +1535,13 @@
 
             // Удаление мысли
             document.querySelectorAll('.delete-thought-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
                     haptic.light();
-                    state.thoughts = state.thoughts.filter(x => x.id !== btn.dataset.id);
+                    if (state.activeVaultAudioId === id) stopActiveVaultAudio();
+                    state.thoughts = state.thoughts.filter(x => x.id !== id);
                     saveThoughts(state.thoughts);
+                    try { await audioDB.remove(id); } catch (e) {}
                     renderVault();
                     showToast('Запись удалена');
                 });
@@ -1411,25 +1606,21 @@
                             showToast('Добавлено в список для сессии с Денисом');
                         }
                     }
-                });
-            });
-        }
-
-        // --- ФОРМИРОВАНИЕ ТЕКСТА И ОТПРАВКА ДЕНИСУ (@Deryabkin) ---
+        // --- ФОРМИРОВАНИЕ ТЕКСТА И ОТПРАВКА ДЕНИСУ (@DenDeryabkin) ---
         function buildSessionSummaryText() {
             const sessionThoughts = state.thoughts.filter(t => t.status === 'session');
             if (sessionThoughts.length === 0) return '';
 
-            const factMap = { fact: 'Точный факт', forecast: 'Прогноз / домысел', '50-50': '50 на 50' };
-            const weekMap = { forget: 'Вряд ли вспомню', little: 'Немного важно', important: 'Действительно важно' };
+            const factMap = { fact: 'Факт', forecast: 'Тревожный прогноз', mix: 'Смесь' };
 
             const lines = ['Денис, привет! Вот ночные мысли из Сейфа на нашу сессию:', ''];
             sessionThoughts.forEach((t, i) => {
-                lines.push(`${i + 1}. «${t.text}»`);
+                const title = t.text ? `«${t.text}»` : `[Голосовая заметка, ${formatSeconds(t.audioDuration)}]`;
+                lines.push(`${i + 1}. ${title}`);
+                if (t.text && t.hasAudio) lines.push(`• Также записана голосовая заметка (${formatSeconds(t.audioDuration)})`);
                 lines.push(`• Тревога: ночью ${t.nightAnxiety}/10 → утром ${t.morningAnxiety}/10`);
                 if (t.factOrForecast) lines.push(`• Факт или прогноз: ${factMap[t.factOrForecast]}`);
-                if (t.weekImportance) lines.push(`• Важность через неделю: ${weekMap[t.weekImportance]}`);
-                if (t.actionStep && t.actionStep.trim()) lines.push(`• Маленький шаг: ${t.actionStep.trim()}`);
+                if (t.actionStep && t.actionStep.trim()) lines.push(`• В зоне контроля сегодня: ${t.actionStep.trim()}`);
                 lines.push('');
             });
 
@@ -1442,15 +1633,17 @@
                 showToast('Нет мыслей, отмеченных на сессию');
                 return;
             }
+            // Копируем в буфер на случай, если Telegram не подставит длинный текст
+            copySessionText(true);
             haptic.medium();
             const url = `https://t.me/${PSYCHOLOGIST_USERNAME}?text=${encodeURIComponent(text)}`;
             openTelegramUrl(url);
         }
 
-        function copySessionText() {
+        function copySessionText(silent = false) {
             const text = buildSessionSummaryText();
             if (!text) {
-                showToast('Нет мыслей для копирования');
+                if (!silent) showToast('Нет мыслей для копирования');
                 return;
             }
             const temp = document.createElement('textarea');
@@ -1461,10 +1654,12 @@
             temp.select();
             try {
                 document.execCommand('copy');
-                haptic.success();
-                showToast('Скопировано');
+                if (!silent) {
+                    haptic.success();
+                    showToast('Скопировано');
+                }
             } catch (e) {
-                showToast('Не удалось скопировать');
+                if (!silent) showToast('Не удалось скопировать');
             } finally {
                 document.body.removeChild(temp);
             }
@@ -1519,11 +1714,11 @@
 
             // Модальное окно сброса
             const modal = document.getElementById('reset-modal');
-            document.getElementById('reset-data-btn').addEventListener('click', () => modal.classList.remove('hidden'));
-            document.getElementById('cancel-reset-modal').addEventListener('click', () => modal.classList.add('hidden'));
-            document.getElementById('confirm-clear-all').addEventListener('click', () => {
+            document.getElementById('confirm-clear-all').addEventListener('click', async () => {
+                stopActiveVaultAudio();
                 state.thoughts = [];
                 saveThoughts([]);
+                try { await audioDB.clearAll(); } catch (e) {}
                 modal.classList.add('hidden');
                 renderVault();
                 showToast('Сейф очищен');
