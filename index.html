@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Сейф ночных мыслей · Денис Дерябкин</title>
-    <!-- Официальный SDK Telegram Mini App (с защитной проверкой в JS) -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         /* =========================================================
@@ -12,30 +11,30 @@
            ========================================================= */
         :root {
             --bg-outer: #070b17;
-            --bg-main: #0b1020;
-            --bg-card: #131b31;
-            --bg-input: #0d1426;
-            --border: #243052;
-            --border-soft: rgba(36, 48, 82, 0.65);
+            --bg-main: #0b1021;
+            --bg-card: #141c33;
+            --bg-input: #0e1529;
+            --border: #253256;
+            --border-soft: rgba(37, 50, 86, 0.65);
 
-            --gold: #e8b86d;
-            --gold-soft: rgba(232, 184, 109, 0.14);
-            --gold-border: rgba(232, 184, 109, 0.42);
+            --gold: #f5b971;
+            --gold-soft: rgba(245, 185, 113, 0.14);
+            --gold-border: rgba(245, 185, 113, 0.42);
 
-            --slate: #9aa6c8;
-            --slate-soft: rgba(154, 166, 200, 0.14);
-            --text: #eaeff9;
-            --muted: #7c8bb0;
+            --slate: #9aa8cc;
+            --slate-soft: rgba(154, 168, 204, 0.14);
+            --text: #e8ecf8;
+            --muted: #7f8eb3;
 
             --sage: #6ee7b7;
             --sage-soft: rgba(110, 231, 183, 0.15);
             --rose: #e3827a;
             --rose-soft: rgba(227, 130, 122, 0.16);
 
-            --header-bg: rgba(11, 16, 32, 0.94);
-            --nav-bg: rgba(11, 16, 32, 0.97);
-            --glow-top: rgba(232, 184, 109, 0.08);
-            --btn-text-dark: #0b1020;
+            --header-bg: rgba(11, 16, 33, 0.94);
+            --nav-bg: rgba(11, 16, 33, 0.97);
+            --glow-top: rgba(245, 185, 113, 0.08);
+            --btn-text-dark: #0b1021;
 
             --radius-xl: 22px;
             --radius-lg: 16px;
@@ -43,7 +42,6 @@
             --radius-sm: 10px;
         }
 
-        /* Режим «Сумерки»: тёплый янтарный фильтр без синего спектра */
         body.twilight-mode {
             --bg-outer: #0c0705;
             --bg-main: #130b08;
@@ -145,7 +143,7 @@
         }
 
         /* =========================================================
-           3. ШАПКА
+           3. ШАПКА И МИНИ-ПАНЕЛЬ ЗВУКА
            ========================================================= */
         .app-header {
             padding: max(10px, env(safe-area-inset-top)) 12px 10px;
@@ -188,9 +186,7 @@
             color: var(--gold);
         }
 
-        .header-titles {
-            min-width: 0;
-        }
+        .header-titles { min-width: 0; }
 
         .header-title {
             font-size: 14px;
@@ -252,12 +248,7 @@
             transition: all 0.2s;
         }
 
-        .header-chip-btn.active {
-            background: var(--gold-soft);
-            border-color: var(--gold-border);
-            color: var(--gold);
-        }
-
+        .header-chip-btn.active,
         .header-chip-btn.book-cta {
             background: var(--gold-soft);
             border-color: var(--gold-border);
@@ -279,9 +270,6 @@
             font-weight: 600;
         }
 
-        /* =========================================================
-           4. МИНИ-ПАНЕЛЬ ФОНОВОГО ЗВУКА
-           ========================================================= */
         .ambient-minibar {
             background: linear-gradient(90deg, var(--gold-soft), var(--slate-soft));
             border-bottom: 1px solid var(--gold-border);
@@ -321,7 +309,7 @@
         }
 
         /* =========================================================
-           5. ОСНОВНАЯ ОБЛАСТЬ
+           4. ОСНОВНАЯ ОБЛАСТЬ И КАРТОЧКИ
            ========================================================= */
         .app-main {
             flex: 1;
@@ -330,9 +318,7 @@
             scrollbar-width: none;
         }
 
-        .app-main::-webkit-scrollbar {
-            display: none;
-        }
+        .app-main::-webkit-scrollbar { display: none; }
 
         .stack {
             display: flex;
@@ -368,7 +354,6 @@
             margin-bottom: 9px;
         }
 
-        /* Быстрые заготовки */
         .quick-prompts {
             display: flex;
             flex-wrap: wrap;
@@ -394,7 +379,6 @@
             color: var(--gold);
         }
 
-        /* Поле ввода */
         .thought-textarea {
             width: 100%;
             min-height: 92px;
@@ -412,7 +396,9 @@
             opacity: 0.72;
         }
 
-        /* Голосовые заметки */
+        /* =========================================================
+           5. ДИКТОФОН И КАСТОМНЫЙ АУДИОПЛЕЕР
+           ========================================================= */
         .voice-box {
             margin-top: 8px;
             padding-top: 11px;
@@ -499,7 +485,6 @@
             font-size: 11.5px;
         }
 
-        /* Кастомный аудиоплеер с точным временем */
         .custom-audio-player {
             display: flex;
             align-items: center;
@@ -525,9 +510,7 @@
             transition: transform 0.12s;
         }
 
-        .cap-play-btn:active {
-            transform: scale(0.92);
-        }
+        .cap-play-btn:active { transform: scale(0.92); }
 
         .cap-track-wrap {
             flex: 1;
@@ -545,7 +528,6 @@
             border: 1px solid var(--border-soft);
             overflow: hidden;
             cursor: pointer;
-            position: relative;
         }
 
         .cap-progress-fill {
@@ -564,211 +546,9 @@
             justify-content: space-between;
         }
 
-        /* Адаптивная подсказка тревоги и SOS-плашка */
-        .anxiety-hint-box {
-            margin-top: 10px;
-            padding: 10px 12px;
-            border-radius: var(--radius-md);
-            background: var(--bg-input);
-            border: 1px solid var(--border-soft);
-            font-size: 12.5px;
-            line-height: 1.45;
-            color: var(--slate);
-            transition: all 0.2s;
-        }
-
-        .anxiety-hint-box.sos-alert {
-            background: var(--rose-soft);
-            border-color: rgba(227, 130, 122, 0.45);
-            color: var(--text);
-        }
-
-        .btn-sos-now {
-            margin-top: 9px;
-            width: 100%;
-            min-height: 42px;
-            padding: 10px 14px;
-            border-radius: var(--radius-md);
-            background: var(--rose);
-            color: var(--btn-text-dark);
-            font-size: 13.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-        }
-
-        .btn-sos-now:active {
-            transform: scale(0.98);
-        }
-
-        /* Кнопка «Письмо себе на ночь» */
-        .btn-self-letter {
-            margin-top: 9px;
-            width: 100%;
-            min-height: 42px;
-            padding: 10px 14px;
-            border-radius: var(--radius-md);
-            background: var(--gold-soft);
-            border: 1px solid var(--gold-border);
-            color: var(--gold);
-            font-size: 13.5px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            transition: transform 0.15s;
-        }
-
-        .btn-self-letter:active {
-            transform: scale(0.98);
-        }
-
-        /* Кнопка «Спокойная ночь» */
-        .calm-night-btn {
-            width: 100%;
-            min-height: 42px;
-            padding: 10px 12px;
-            margin-top: 10px;
-            border-radius: var(--radius-md);
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            color: var(--slate);
-            font-size: 13px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            transition: all 0.2s;
-        }
-
-        .calm-night-btn.active {
-            background: var(--sage-soft);
-            border-color: var(--sage);
-            color: var(--sage);
-        }
-
-        /* Кнопка «Шредер» с удержанием */
-        .shred-btn {
-            position: relative;
-            overflow: hidden;
-            min-height: 36px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background: var(--bg-input);
-            border: 1px solid rgba(227, 130, 122, 0.4);
-            color: var(--rose);
-            font-size: 12px;
-            font-weight: 600;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: none;
-        }
-
-        .shred-fill {
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 0%;
-            background: rgba(227, 130, 122, 0.35);
-            pointer-events: none;
-        }
-
-        .shred-btn span.shred-label {
-            position: relative;
-            z-index: 1;
-        }
-
-        .thought-card.shred-anim {
-            animation: shredDissolve 0.55s ease forwards;
-            pointer-events: none;
-        }
-
-        @keyframes shredDissolve {
-            0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
-            50% { opacity: 0.6; transform: scale(0.96) translateY(-6px); filter: blur(2px); }
-            100% { opacity: 0; transform: scale(0.86) translateY(-18px); filter: blur(8px); }
-        }
-
-        /* Заземление 5-4-3-2-1 и SOS-протокол */
-        .grounding-circles {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin: 10px 0;
-        }
-
-        .g-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--bg-input);
-            border: 2px solid var(--border);
-            color: var(--slate);
-            font-size: 16px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.18s ease;
-        }
-
-        .g-circle.done {
-            background: var(--gold);
-            border-color: var(--gold);
-            color: var(--btn-text-dark);
-            transform: scale(0.94);
-        }
-
-        .sos-big-card {
-            background: var(--bg-input);
-            border: 1px solid var(--gold-border);
-            border-radius: var(--radius-lg);
-            padding: 18px 14px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .sos-timer-num {
-            font-size: 38px;
-            font-weight: 700;
-            color: var(--gold);
-            font-variant-numeric: tabular-nums;
-            line-height: 1.1;
-        }
-
-        .sos-phase-badge {
-            padding: 6px 16px;
-            border-radius: 999px;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            background: var(--gold-soft);
-            color: var(--gold);
-            border: 1px solid var(--gold-border);
-        }
-
-        .sos-phase-badge.tense {
-            background: var(--rose-soft);
-            color: var(--rose);
-            border-color: var(--rose);
-        }
-
-        .sos-phase-badge.release {
-            background: var(--sage-soft);
-            color: var(--sage);
-            border-color: var(--sage);
-        }
-
-        /* Чипсы и время */
+        /* =========================================================
+           6. КНОПКИ, ЧИПСЫ, ПОЛЗУНКИ
+           ========================================================= */
         .pills-wrap {
             display: flex;
             flex-wrap: wrap;
@@ -819,7 +599,6 @@
             color: var(--gold);
         }
 
-        /* Ползунки */
         .slider-head {
             display: flex;
             justify-content: space-between;
@@ -879,7 +658,56 @@
             color: var(--muted);
         }
 
-        /* Кнопки */
+        .anxiety-hint-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: var(--slate);
+        }
+
+        .anxiety-hint-box.sos-alert {
+            background: var(--rose-soft);
+            border-color: rgba(227, 130, 122, 0.45);
+            color: var(--text);
+        }
+
+        .btn-sos-now {
+            margin-top: 9px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--rose);
+            color: var(--btn-text-dark);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-self-letter {
+            margin-top: 9px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 13.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
         .btn-primary {
             width: 100%;
             min-height: 48px;
@@ -896,9 +724,7 @@
             transition: transform 0.15s;
         }
 
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
+        .btn-primary:active { transform: scale(0.98); }
 
         .btn-secondary {
             width: 100%;
@@ -917,9 +743,7 @@
             transition: transform 0.15s;
         }
 
-        .btn-secondary:active {
-            transform: scale(0.98);
-        }
+        .btn-secondary:active { transform: scale(0.98); }
 
         .btn-ghost {
             padding: 8px 12px;
@@ -928,7 +752,7 @@
         }
 
         /* =========================================================
-           6. ЭКРАН ПОСЛЕ ЗАПИРАНИЯ И ИНСТРУМЕНТЫ СНА
+           7. ИНСТРУМЕНТЫ СНА, ЗАЗЕМЛЕНИЕ И SOS
            ========================================================= */
         .anchor-quote {
             background: var(--gold-soft);
@@ -1006,10 +830,7 @@
             transition: transform 0.2s;
         }
 
-        .toggle-switch.on {
-            background: var(--gold);
-        }
-
+        .toggle-switch.on { background: var(--gold); }
         .toggle-switch.on::after {
             transform: translateX(16px);
             background: var(--btn-text-dark);
@@ -1017,7 +838,7 @@
 
         .breath-stage {
             position: relative;
-            height: 160px;
+            height: 156px;
             width: 100%;
             display: flex;
             align-items: center;
@@ -1027,15 +848,15 @@
 
         .breath-ring {
             position: absolute;
-            width: 140px;
-            height: 140px;
+            width: 136px;
+            height: 136px;
             border-radius: 50%;
             border: 1px solid var(--border);
         }
 
         .breath-circle {
-            width: 92px;
-            height: 92px;
+            width: 90px;
+            height: 90px;
             border-radius: 50%;
             background: var(--gold-soft);
             border: 1px solid var(--gold-border);
@@ -1046,17 +867,8 @@
             transform: scale(0.95);
         }
 
-        .breath-word {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--gold);
-        }
-
-        .breath-sec {
-            font-size: 11px;
-            color: var(--slate);
-            margin-top: 2px;
-        }
+        .breath-word { font-size: 14px; font-weight: 600; color: var(--gold); }
+        .breath-sec { font-size: 11px; color: var(--slate); margin-top: 2px; }
 
         .ambient-btns {
             display: grid;
@@ -1111,8 +923,81 @@
             cursor: pointer;
         }
 
+        .grounding-circles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .g-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            color: var(--slate);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+        }
+
+        .g-circle.done {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--btn-text-dark);
+            transform: scale(0.94);
+        }
+
+        .sos-big-card {
+            background: var(--bg-input);
+            border: 1px solid var(--gold-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sos-timer-num {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .sos-phase-badge {
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            background: var(--gold-soft);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+        }
+
+        .sos-phase-badge.tense {
+            background: var(--rose-soft);
+            color: var(--rose);
+            border-color: var(--rose);
+        }
+
+        .sos-phase-badge.release {
+            background: var(--sage-soft);
+            color: var(--sage);
+            border-color: var(--sage);
+        }
+
         /* =========================================================
-           7. ВКЛАДКА «СЕЙФ»: PIN, 14 НОЧЕЙ, СТАТИСТИКА, СПИСОК
+           8. ВКЛАДКА «СЕЙФ»: PIN, 14 НОЧЕЙ, СТАТИСТИКА, ШРЕДЕР
            ========================================================= */
         .pin-screen {
             display: flex;
@@ -1123,11 +1008,7 @@
             text-align: center;
         }
 
-        .pin-dots {
-            display: flex;
-            gap: 14px;
-            margin: 4px 0;
-        }
+        .pin-dots { display: flex; gap: 14px; margin: 4px 0; }
 
         .pin-dot {
             width: 14px;
@@ -1143,9 +1024,7 @@
             border-color: var(--gold);
         }
 
-        .pin-dots.shake {
-            animation: shake 0.35s ease;
-        }
+        .pin-dots.shake { animation: shake 0.35s ease; }
 
         .pin-keypad {
             display: grid;
@@ -1166,7 +1045,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.1s, background 0.15s;
         }
 
         .pin-key:active {
@@ -1175,11 +1053,8 @@
             border-color: var(--gold-border);
         }
 
-        .pin-key.empty {
-            visibility: hidden;
-        }
+        .pin-key.empty { visibility: hidden; }
 
-        /* Полоска последних 14 ночей */
         .strip-14-grid {
             display: grid;
             grid-template-columns: repeat(14, 1fr);
@@ -1194,20 +1069,9 @@
             border: 1px solid var(--border-soft);
         }
 
-        .night-pill.low {
-            background: var(--sage);
-            border-color: var(--sage);
-        }
-
-        .night-pill.med {
-            background: var(--gold);
-            border-color: var(--gold);
-        }
-
-        .night-pill.high {
-            background: var(--rose);
-            border-color: var(--rose);
-        }
+        .night-pill.low { background: var(--sage); border-color: var(--sage); }
+        .night-pill.med { background: var(--gold); border-color: var(--gold); }
+        .night-pill.high { background: var(--rose); border-color: var(--rose); }
 
         .strip-legend {
             display: flex;
@@ -1219,18 +1083,31 @@
             gap: 6px;
         }
 
-        .legend-items {
+        .legend-items { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 3px; }
+
+        .calm-night-btn {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--slate);
+            font-size: 13px;
+            font-weight: 600;
             display: flex;
-            gap: 8px;
             align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s;
         }
 
-        .legend-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 3px;
-            margin-right: 3px;
+        .calm-night-btn.active {
+            background: var(--sage-soft);
+            border-color: var(--sage);
+            color: var(--sage);
         }
 
         .stats-card {
@@ -1243,81 +1120,19 @@
             gap: 10px;
         }
 
-        .stats-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
+        .stats-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .stats-heading { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+        .stats-pill { font-size: 11px; color: var(--slate); background: var(--bg-input); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; }
 
-        .stats-heading {
-            font-size: 11.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--gold);
-        }
+        .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-input); overflow: hidden; }
+        .progress-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sage), var(--gold)); transition: width 0.4s ease; }
 
-        .stats-pill {
-            font-size: 11px;
-            color: var(--slate);
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            padding: 3px 9px;
-            border-radius: 999px;
-        }
+        .patterns-box { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+        .pattern-row { display: flex; flex-direction: column; gap: 4px; }
+        .pattern-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--slate); }
+        .pattern-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-input); overflow: hidden; }
+        .pattern-fill { height: 100%; border-radius: 999px; }
 
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: var(--bg-input);
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--sage), var(--gold));
-            transition: width 0.4s ease;
-        }
-
-        .patterns-box {
-            margin-top: 4px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-soft);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .pattern-row {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .pattern-head {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11.5px;
-            color: var(--slate);
-        }
-
-        .pattern-track {
-            width: 100%;
-            height: 6px;
-            border-radius: 999px;
-            background: var(--bg-input);
-            overflow: hidden;
-        }
-
-        .pattern-fill {
-            height: 100%;
-            border-radius: 999px;
-        }
-
-        /* Карточка мысли */
         .thought-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -1328,18 +1143,10 @@
             gap: 10px;
         }
 
-        .thought-card.session-card {
-            border-color: var(--gold-border);
-        }
+        .thought-card.session-card { border-color: var(--gold-border); }
+        .thought-card.shred-anim { animation: shredDissolve 0.55s ease forwards; pointer-events: none; }
 
-        .thought-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 11.5px;
-            color: var(--muted);
-        }
+        .thought-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
 
         .badge {
             display: inline-block;
@@ -1350,29 +1157,10 @@
             border: 1px solid transparent;
         }
 
-        .badge-gold {
-            background: var(--gold-soft);
-            color: var(--gold);
-            border-color: var(--gold-border);
-        }
-
-        .badge-slate {
-            background: var(--slate-soft);
-            color: var(--slate);
-            border-color: var(--border);
-        }
-
-        .badge-sage {
-            background: var(--sage-soft);
-            color: var(--sage);
-            border-color: rgba(110, 231, 183, 0.35);
-        }
-
-        .badge-rose {
-            background: var(--rose-soft);
-            color: var(--rose);
-            border-color: rgba(227, 130, 122, 0.4);
-        }
+        .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+        .badge-slate { background: var(--slate-soft); color: var(--slate); border-color: var(--border); }
+        .badge-sage { background: var(--sage-soft); color: var(--sage); border-color: rgba(110, 231, 183, 0.35); }
+        .badge-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(227, 130, 122, 0.4); }
 
         .locked-box {
             background: var(--bg-input);
@@ -1386,21 +1174,8 @@
             text-align: center;
         }
 
-        .thought-text {
-            font-size: 14.5px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-
-        .thought-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding-top: 4px;
-            flex-wrap: wrap;
-        }
+        .thought-text { font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+        .thought-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 4px; flex-wrap: wrap; }
 
         .review-btn {
             min-height: 36px;
@@ -1423,7 +1198,32 @@
             font-size: 12px;
         }
 
-        /* Панель экспорта выбранных для сессии мыслей */
+        .shred-btn {
+            position: relative;
+            overflow: hidden;
+            min-height: 36px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-input);
+            border: 1px solid rgba(227, 130, 122, 0.4);
+            color: var(--rose);
+            font-size: 12px;
+            font-weight: 600;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .shred-fill {
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 0%;
+            background: rgba(227, 130, 122, 0.35);
+            pointer-events: none;
+        }
+
+        .shred-btn span.shred-label { position: relative; z-index: 1; }
+
         .session-export-bar {
             background: var(--bg-card);
             border: 1px solid var(--gold-border);
@@ -1435,7 +1235,7 @@
         }
 
         /* =========================================================
-           8. ВКЛАДКА «ПСИХОЛОГ» И НАСТРОЙКИ
+           9. ВКЛАДКА «ПСИХОЛОГ» И НАСТРОЙКИ
            ========================================================= */
         .psy-hero {
             background: var(--bg-card);
@@ -1473,7 +1273,6 @@
             color: var(--slate);
             font-size: 12.5px;
             line-height: 1.4;
-            transition: all 0.15s;
         }
 
         .anchor-option.active {
@@ -1494,9 +1293,7 @@
             outline: none;
         }
 
-        .text-input:focus {
-            border-color: var(--gold-border);
-        }
+        .text-input:focus { border-color: var(--gold-border); }
 
         .device-chip {
             font-size: 11px;
@@ -1521,13 +1318,11 @@
         }
 
         /* =========================================================
-           9. НИЖНЯЯ НАВИГАЦИЯ
+           10. НИЖНЯЯ НАВИГАЦИЯ, МОДАЛКИ И TOAST
            ========================================================= */
         .bottom-nav {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: 0; left: 0; right: 0;
             background: var(--nav-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -1569,9 +1364,6 @@
             line-height: 1.1;
         }
 
-        /* =========================================================
-           10. МОДАЛЬНЫЕ ОКНА И TOAST
-           ========================================================= */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1586,9 +1378,7 @@
         }
 
         @media (min-width: 520px) {
-            .modal-backdrop {
-                align-items: center;
-            }
+            .modal-backdrop { align-items: center; }
         }
 
         .modal-sheet {
@@ -1607,11 +1397,7 @@
             animation: slideUp 0.2s ease;
         }
 
-        .modal-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; }
 
         .quote-box {
             background: var(--bg-input);
@@ -1622,11 +1408,7 @@
             white-space: pre-wrap;
         }
 
-        .status-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-        }
+        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
         .status-btn {
             min-height: 44px;
@@ -1641,23 +1423,9 @@
             line-height: 1.25;
         }
 
-        .status-btn.active-sage {
-            background: var(--sage-soft);
-            border-color: var(--sage);
-            color: var(--sage);
-        }
-
-        .status-btn.active-rose {
-            background: var(--rose-soft);
-            border-color: var(--rose);
-            color: var(--rose);
-        }
-
-        .status-btn.active-gold {
-            background: var(--gold-soft);
-            border-color: var(--gold-border);
-            color: var(--gold);
-        }
+        .status-btn.active-sage { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+        .status-btn.active-rose { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+        .status-btn.active-gold { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
 
         .checkbox-row {
             display: flex;
@@ -1679,24 +1447,9 @@
             flex-shrink: 0;
         }
 
-        .dots {
-            display: flex;
-            justify-content: center;
-            gap: 7px;
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background: var(--border);
-            transition: all 0.2s;
-        }
-
-        .dot.active {
-            width: 22px;
-            background: var(--gold);
-        }
+        .dots { display: flex; justify-content: center; gap: 7px; }
+        .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--border); transition: all 0.2s; }
+        .dot.active { width: 22px; background: var(--gold); }
 
         .toast {
             position: fixed;
@@ -1710,10 +1463,7 @@
             max-width: 90%;
         }
 
-        .toast.show {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
         .toast-inner {
             background: var(--bg-card);
@@ -1727,30 +1477,16 @@
             text-align: center;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes micPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(227, 130, 122, 0.55); }
-            50% { box-shadow: 0 0 0 10px rgba(227, 130, 122, 0); }
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.25; }
-        }
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.5; }
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-7px); }
-            40%, 80% { transform: translateX(7px); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 130, 122, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(227, 130, 122, 0); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+        @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.5; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+        @keyframes shredDissolve {
+            0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+            50% { opacity: 0.6; transform: scale(0.96) translateY(-6px); filter: blur(2px); }
+            100% { opacity: 0; transform: scale(0.86) translateY(-18px); filter: blur(8px); }
         }
     </style>
 </head>
@@ -1778,10 +1514,7 @@
                     </div>
                 </div>
                 <div class="header-row-tools">
-                    <button id="twilight-toggle-btn" class="header-chip-btn" type="button" title="Режим Сумерки без синего света">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>
-                        </svg>
+                    <button id="twilight-toggle-btn" class="header-chip-btn" type="button">
                         <span>Сумерки</span>
                     </button>
                     <button id="header-book-btn" class="header-chip-btn book-cta" type="button">
@@ -1803,16 +1536,13 @@
             <!-- ОСНОВНОЙ КОНТЕНТ -->
             <main class="app-main" id="app-main-scroll">
 
-                <!-- =========================================
-                     ВКЛАДКА 1: ВЫГРУЗИТЬ (НОЧНОЙ РЕЖИМ)
-                     ========================================= -->
+                <!-- ВКЛАДКА 1: ВЫГРУЗИТЬ -->
                 <section id="view-unload" class="stack">
                     <div>
                         <h1 class="hero-title">Не спится? Оставь мысль здесь до утра</h1>
                         <p class="hero-sub">Напиши или надиктуй голосом. Все записи хранятся только на твоём устройстве.</p>
                     </div>
 
-                    <!-- Поле ввода + быстрые заготовки + диктофон -->
                     <div class="card">
                         <div class="quick-prompts">
                             <button type="button" class="prompt-chip" data-prompt="Накосячил(а) на работе">Накосячил(а) на работе</button>
@@ -1827,11 +1557,6 @@
                             <div class="voice-row">
                                 <button id="voice-btn" class="voice-btn" type="button">
                                     <span id="voice-rec-dot" class="rec-dot hidden"></span>
-                                    <svg id="voice-mic-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                                        <line x1="12" x2="12" y1="19" y2="22"/>
-                                    </svg>
                                     <span id="voice-btn-label">Записать голос</span>
                                 </button>
                                 <span id="voice-timer" class="voice-timer hidden">00:00</span>
@@ -1848,7 +1573,6 @@
                         </div>
                     </div>
 
-                    <!-- Категория -->
                     <div>
                         <span class="card-label">Что это за мысль?</span>
                         <div class="pills-wrap">
@@ -1858,7 +1582,6 @@
                         </div>
                     </div>
 
-                    <!-- Тревога -->
                     <div class="card">
                         <div class="slider-head">
                             <span class="card-label" style="margin:0;">Уровень тревоги сейчас</span>
@@ -1871,15 +1594,10 @@
                             <span>Очень тяжело</span>
                         </div>
                         <div id="night-anxiety-hint" class="anxiety-hint-box"></div>
-                        <button id="sos-immediate-btn" class="btn-sos-now hidden" type="button">
-                            Помочь себе прямо сейчас
-                        </button>
-                        <button id="self-letter-trigger-btn" class="btn-self-letter hidden" type="button">
-                            Послушать себя днём
-                        </button>
+                        <button id="sos-immediate-btn" class="btn-sos-now hidden" type="button">Помочь себе прямо сейчас</button>
+                        <button id="self-letter-trigger-btn" class="btn-self-letter hidden" type="button">Послушать себя днём</button>
                     </div>
 
-                    <!-- Время открытия -->
                     <div class="card">
                         <span class="card-label">Когда открыть сейф утром?</span>
                         <div class="time-grid">
@@ -1890,34 +1608,19 @@
                         </div>
                     </div>
 
-                    <!-- Главная кнопка запирания -->
                     <button id="lock-thought-btn" class="btn-primary" type="button">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
                         <span id="lock-btn-label">Запереть в сейф до утра (08:00)</span>
                     </button>
 
-                    <!-- Вторичная кнопка инструментов сна -->
                     <button id="open-sleep-tools-btn" class="btn-secondary" type="button">
                         Инструменты для сна (дыхание и шум дождя)
                     </button>
                 </section>
 
-                <!-- =========================================
-                     ВКЛАДКА 2: СЕЙФ (PIN + 14 НОЧЕЙ + РАЗБОР)
-                     ========================================= -->
+                <!-- ВКЛАДКА 2: СЕЙФ -->
                 <section id="view-vault" class="stack hidden">
-
-                    <!-- Экран ввода PIN-кода -->
                     <div id="vault-pin-gate" class="pin-screen hidden">
-                        <div class="logo-box" style="width:52px;height:52px;border-radius:16px;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                        </div>
+                        <div class="logo-box" style="width:52px;height:52px;border-radius:16px;">PIN</div>
                         <div>
                             <h2 style="font-size:18px;font-weight:600;">Сейф защищён кодом</h2>
                             <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Введите 4-значный PIN-код</p>
@@ -1952,9 +1655,7 @@
                         </div>
                     </div>
 
-                    <!-- Основное содержимое «Сейфа» -->
                     <div id="vault-content" class="stack">
-                        <!-- Полоска последних 14 ночей + Сводка за 7 дней -->
                         <div class="card">
                             <div class="stats-top">
                                 <span class="stats-heading">Последние 14 ночей</span>
@@ -1969,15 +1670,12 @@
                                     <span><i class="legend-dot" style="background:var(--rose);"></i>7–10</span>
                                 </div>
                             </div>
-                            <button id="calm-night-btn" class="calm-night-btn" type="button">
-                                Сегодня спал(а) спокойно
-                            </button>
+                            <button id="calm-night-btn" class="calm-night-btn" type="button">Сегодня спал(а) спокойно</button>
                             <button id="open-weekly-summary-btn" class="btn-secondary" type="button" style="margin-top:8px;border-color:var(--gold-border);color:var(--gold);">
                                 Собрать сводку за 7 дней
                             </button>
                         </div>
 
-                        <!-- Статистика и карта паттернов -->
                         <div class="stats-card">
                             <div class="stats-top">
                                 <span class="stats-heading">Счётчик сдувшихся тревог</span>
@@ -2002,7 +1700,6 @@
                             <button id="clear-demo-btn" class="btn-ghost" type="button" style="font-size:12px;padding:4px 8px;">Очистить демо-записи</button>
                         </div>
 
-                        <!-- Список мыслей -->
                         <div id="thoughts-list" class="stack"></div>
 
                         <div id="vault-empty" class="card hidden" style="text-align:center;padding:28px 16px;">
@@ -2010,11 +1707,8 @@
                             <p style="font-size:12px;color:var(--muted);margin-top:6px;">Выгрузи ночную мысль на вкладке «Выгрузить».</p>
                         </div>
 
-                        <!-- Нижняя панель экспорта выбранных для сессии мыслей -->
                         <div id="session-export-bar" class="session-export-bar hidden">
-                            <div style="font-size:13px;font-weight:600;color:var(--gold);" id="session-export-title">
-                                Выбрано на сессию: 0
-                            </div>
+                            <div style="font-size:13px;font-weight:600;color:var(--gold);" id="session-export-title">Выбрано на сессию: 0</div>
                             <div style="display:flex;gap:8px;">
                                 <button id="export-session-send-btn" class="btn-primary" type="button" style="font-size:13px;padding:11px 12px;">Отправить выбранное Денису</button>
                                 <button id="export-session-copy-btn" class="btn-secondary" type="button" style="width:auto;font-size:13px;padding:11px 14px;">Скопировать</button>
@@ -2023,12 +1717,9 @@
                     </div>
                 </section>
 
-                <!-- =========================================
-                     ВКЛАДКА 3: ПСИХОЛОГ, НАСТРОЙКИ, ФИДБЭК
-                     ========================================= -->
+                <!-- ВКЛАДКА 3: ПСИХОЛОГ -->
                 <section id="view-psy" class="stack hidden">
-                    <!-- Карточка психолога -->
-                    <div class="psy-hero" id="psy-booking-card">
+                    <div class="psy-hero">
                         <div class="psy-avatar">ДД</div>
                         <div>
                             <h2 style="font-size:18.5px;font-weight:700;">Денис Дерябкин</h2>
@@ -2041,11 +1732,9 @@
                         <button id="psy-book-copy-btn" class="btn-ghost" type="button" style="font-size:12px;">Скопировать текст сообщения</button>
                     </div>
 
-                    <!-- Настройки сейфа: Фраза-якорь + PIN-код -->
                     <div class="card" style="display:flex;flex-direction:column;gap:14px;">
                         <div style="font-size:15px;font-weight:600;">Настройки сейфа</div>
 
-                        <!-- Фраза-якорь -->
                         <div style="display:flex;flex-direction:column;gap:7px;">
                             <span class="card-label" style="margin:0;">Личная «фраза-якорь» после запирания</span>
                             <div id="anchor-options-list" style="display:flex;flex-direction:column;gap:6px;"></div>
@@ -2055,7 +1744,6 @@
                             </div>
                         </div>
 
-                        <!-- PIN-код -->
                         <div style="padding-top:10px;border-top:1px solid var(--border-soft);display:flex;flex-direction:column;gap:10px;">
                             <button id="pin-setting-toggle" class="toggle-row" type="button">
                                 <span>Защита сейфа PIN-кодом</span>
@@ -2074,13 +1762,10 @@
                         </div>
                     </div>
 
-                    <!-- Поделиться с другом -->
                     <div class="card" style="display:flex;flex-direction:column;gap:10px;">
                         <div style="font-size:15px;font-weight:600;">Письмо себе на ночь (голос спокойного «я»)</div>
                         <p style="font-size:12.5px;color:var(--muted);">Днём запиши короткое аудио (до 30 сек) или пару фраз самому себе. Ночью при тревоге 7+ появится кнопка поддержки.</p>
-
                         <textarea id="self-letter-text" class="text-input" rows="3" style="resize:none;" placeholder="Если ты это слушаешь ночью — ты просто устал. Утром станет легче..."></textarea>
-
                         <div class="voice-row">
                             <button id="self-voice-btn" class="voice-btn" type="button">
                                 <span id="self-voice-dot" class="rec-dot hidden"></span>
@@ -2089,7 +1774,6 @@
                             <span id="self-voice-timer" class="voice-timer hidden">00:00</span>
                         </div>
                         <div id="self-voice-status" class="voice-status">Можно сохранить только текст, только голос или оба варианта</div>
-
                         <div id="self-voice-preview" class="voice-preview hidden">
                             <div class="voice-preview-head">
                                 <span style="color:var(--gold);font-weight:500;">Голосовое письмо готово</span>
@@ -2097,7 +1781,6 @@
                             </div>
                             <div id="self-voice-player"></div>
                         </div>
-
                         <div style="display:flex;gap:8px;">
                             <button id="self-letter-save-btn" class="btn-primary" type="button" style="padding:11px 12px;font-size:13px;">Сохранить письмо</button>
                             <button id="self-letter-clear-btn" class="btn-secondary hidden" type="button" style="width:auto;padding:11px 14px;font-size:13px;color:var(--rose);">Удалить</button>
@@ -2106,30 +1789,16 @@
 
                     <div class="card" style="display:flex;flex-direction:column;gap:10px;">
                         <div style="font-size:15px;font-weight:600;">Поделиться сейфом с другом</div>
-                        <p style="font-size:12.5px;color:var(--muted);">Если кто-то из близких не спит из-за мыслей о работе, отправьте ему ссылку на этот бот.</p>
+                        <p style="font-size:12.5px;color:var(--muted);">Если кто-то из близких не спит из-за тревожных мыслей, отправьте ему ссылку на этот бот.</p>
                         <button id="share-bot-btn" class="btn-secondary" type="button">Поделиться сейфом с другом</button>
                     </div>
 
-                    <!-- Отдельная обратная связь -->
-                    <div class="card" style="display:flex;flex-direction:column;gap:11px;">
-                        <div style="font-size:15px;font-weight:600;">Сообщить об ошибке или предложить идею</div>
-                        <p style="font-size:12.5px;color:var(--muted);">Отдельно от записи на терапию — напишите, если нашли баг или есть идея для улучшения.</p>
-
-                        <div class="pills-wrap">
-                            <button type="button" class="pill-btn fb-type-pill active" data-fbtype="bug">#баг (ошибка)</button>
-                            <button type="button" class="pill-btn fb-type-pill" data-fbtype="idea">#идея (улучшение)</button>
-                        </div>
-
-                        <textarea id="feedback-text" class="text-input" rows="3" style="resize:none;" placeholder="Опишите коротко, что произошло или что добавить..."></textarea>
-                        <div id="feedback-device-info" class="device-chip"></div>
-
-                        <div style="display:flex;gap:8px;">
-                            <button id="feedback-send-btn" class="btn-primary" type="button" style="padding:11px 12px;font-size:13px;">Отправить Денису</button>
-                            <button id="feedback-copy-btn" class="btn-secondary" type="button" style="width:auto;padding:11px 14px;font-size:13px;">Скопировать</button>
-                        </div>
+                    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                        <div style="font-size:15px;font-weight:600;">Обратная связь</div>
+                        <p style="font-size:12.5px;color:var(--muted);">Отдельно от записи на терапию — сообщите об ошибке или предложите улучшение.</p>
+                        <button id="open-feedback-modal-btn" class="btn-secondary" type="button">Сообщить об ошибке или предложить идею</button>
                     </div>
                 </section>
-
             </main>
 
             <!-- НИЖНЯЯ НАВИГАЦИЯ -->
@@ -2140,13 +1809,10 @@
                 </button>
                 <button id="tab-psy" class="nav-tab" type="button">Психолог</button>
             </nav>
-
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 1: ЭКРАН ПОСЛЕ ЗАПИРАНИЯ + АДАПТИВНАЯ САМОПОМОЩЬ
-         ========================================================= -->
+    <!-- МОДАЛКА 1: АДАПТИВНАЯ САМОПОМОЩЬ И ИНСТРУМЕНТЫ СНА -->
     <div id="postlock-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -2154,13 +1820,11 @@
                 <button id="postlock-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
             </div>
 
-            <!-- Верхняя строка: обратный отсчёт + фраза-якорь (показывается после запирания) -->
             <div id="postlock-anchor-wrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
                 <div id="postlock-countdown" style="font-size:12.5px;color:var(--slate);"></div>
                 <div id="postlock-anchor-quote" class="anchor-quote"></div>
             </div>
 
-            <!-- Блок 1 (уровень 1–3): Мягкое завершение -->
             <div id="postlock-calm-block" class="hidden" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;">
                 <button id="calm-rain-btn" class="btn-primary" type="button">Включить тихий дождь (10 мин) и спать</button>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
@@ -2169,15 +1833,14 @@
                 </div>
             </div>
 
-            <!-- Блок 2 (уровень 4–6 и общий): Дыхание -->
             <div id="sleep-breath-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span style="font-size:14px;font-weight:600;">Дыхание с закрытыми глазами</span>
                     <span id="breath-counter" style="font-size:12px;color:var(--gold);">4–7–8 · 4 цикла</span>
                 </div>
                 <div class="rhythm-grid">
-                    <button type="button" class="rhythm-pill active" data-rhythm="4-7-8">4-7-8 для сна</button>
-                    <button type="button" class="rhythm-pill" data-rhythm="3-exhale">3 спокойных выдоха</button>
+                    <button type="button" class="rhythm-pill active" data-rhythm="4-7-8">4-7-8 сон</button>
+                    <button type="button" class="rhythm-pill" data-rhythm="3-exhale">3 выдоха</button>
                     <button type="button" class="rhythm-pill" data-rhythm="box">Квадрат 4-4-4-4</button>
                     <button type="button" class="rhythm-pill" data-rhythm="physio">Физиол. вздох</button>
                 </div>
@@ -2200,7 +1863,6 @@
                 </div>
             </div>
 
-            <!-- Блок 3 (уровень 7–8): Заземление «5-4-3-2-1» -->
             <div id="sleep-grounding-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                     <button id="g-tab-54321" class="rhythm-pill active" type="button">Техника 5-4-3-2-1</button>
@@ -2209,7 +1871,7 @@
                 <div class="sos-big-card">
                     <span id="g-step-badge" class="badge badge-gold">Шаг 1 из 5</span>
                     <div id="g-step-title" style="font-size:16px;font-weight:600;">Назови 5 вещей, которые видишь вокруг</div>
-                    <div id="g-step-hint" style="font-size:12.5px;color:var(--muted);">Нажимай на кружки по очереди, просто замечая предметы</div>
+                    <div id="g-step-hint" style="font-size:12.5px;color:var(--muted);">Нажимай на кружки по очереди</div>
                     <div id="g-circles" class="grounding-circles"></div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -2218,17 +1880,13 @@
                 </div>
             </div>
 
-            <!-- Блок 4 (уровень 9–10): SOS-протокол «Стоп-кран» -->
             <div id="sleep-sos-block" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
-                <button id="sos-self-letter-btn" class="btn-self-letter hidden" type="button" style="margin-top:0;">
-                    Послушать себя днём
-                </button>
-                <!-- Шаг 1: Холод -->
+                <button id="sos-self-letter-btn" class="btn-self-letter hidden" type="button" style="margin-top:0;">Послушать себя днём</button>
                 <div id="sos-step-1" class="sos-big-card">
                     <span class="badge badge-rose">SOS · Шаг 1 из 3</span>
                     <div style="font-size:18px;font-weight:700;">Холод</div>
                     <p style="font-size:13.5px;color:var(--slate);line-height:1.5;">
-                        Умойся прохладной водой или приложи что-то холодное к щекам и запястьям на 30 секунд. Это физически тормозит пульс.
+                        Умойся прохладной водой или приложи что-то холодное к щекам и запястьям на 30 секунд.
                     </p>
                     <div id="sos-cold-timer" class="sos-timer-num">00:30</div>
                     <div style="display:flex;gap:8px;width:100%;">
@@ -2237,12 +1895,11 @@
                     </div>
                 </div>
 
-                <!-- Шаг 2: Сброс зажима -->
                 <div id="sos-step-2" class="sos-big-card hidden">
                     <span class="badge badge-rose">SOS · Шаг 2 из 3</span>
                     <div style="font-size:18px;font-weight:700;">Сброс зажима</div>
                     <p style="font-size:13.5px;color:var(--slate);line-height:1.5;">
-                        Сожми кулаки и подними плечи изо всех сил на 5 сек, затем резко брось и расслабься на 5 сек (3 цикла).
+                        Сожми кулаки и плечи изо всех сил на 5 сек, затем резко брось и расслабься на 5 сек (3 цикла).
                     </p>
                     <div id="sos-tense-badge" class="sos-phase-badge">Готовность</div>
                     <div id="sos-tense-timer" class="sos-timer-num">5</div>
@@ -2253,7 +1910,6 @@
                     </div>
                 </div>
 
-                <!-- Шаг 3: Опора -->
                 <div id="sos-step-3" class="sos-big-card hidden">
                     <span class="badge badge-sage">SOS · Шаг 3 из 3</span>
                     <div style="font-size:18px;font-weight:700;">Опора</div>
@@ -2268,7 +1924,6 @@
                 </div>
             </div>
 
-            <!-- Блок 5: Фоновый звук -->
             <div id="sleep-sound-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span style="font-size:14px;font-weight:600;">Фоновый звук на 10 минут</span>
@@ -2289,14 +1944,11 @@
                 <button id="switch-to-breath-btn" class="btn-secondary" type="button">Перейти к дыханию</button>
             </div>
 
-            <!-- Всегда доступная кнопка выхода -->
             <button id="postlock-done-btn" class="btn-ghost" type="button" style="width:100%;margin-top:2px;">Пропустить и лечь спать</button>
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 2: ПОДТВЕРЖДЕНИЕ ДОСРОЧНОГО ОТКРЫТИЯ
-         ========================================================= -->
+    <!-- МОДАЛКА 2: ПОДТВЕРЖДЕНИЕ ДОСРОЧНОГО ОТКРЫТИЯ -->
     <div id="early-confirm-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -2313,9 +1965,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 3: СВОДКА ЗА 7 ДНЕЙ
-         ========================================================= -->
+    <!-- МОДАЛКА 3: СВОДКА ЗА 7 ДНЕЙ -->
     <div id="weekly-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -2328,13 +1978,11 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 4: 4-ШАГОВЫЙ УТРЕННИЙ КПТ-РАЗБОР
-         ========================================================= -->
+    <!-- МОДАЛКА 4: 4-ШАГОВЫЙ УТРЕННИЙ КПТ-РАЗБОР -->
     <div id="review-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
-                <span style="font-size:16px;font-weight:600;">Разбор при свете дня</span>
+                <span style="font-size:16px;font-weight:600;">Разобрать утром</span>
                 <button id="review-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
             </div>
 
@@ -2343,7 +1991,6 @@
                 <div id="review-audio-player"></div>
             </div>
 
-            <!-- Шаг 1: Утренняя тревога + статус -->
             <div style="display:flex;flex-direction:column;gap:8px;">
                 <div class="slider-head" style="margin-bottom:0;">
                     <span class="card-label" style="margin:0;">1. Утренняя тревога сейчас</span>
@@ -2358,7 +2005,6 @@
                 </div>
             </div>
 
-            <!-- Шаг 2: Факт или ночной прогноз -->
             <div>
                 <span class="card-label">2. Это факт или ночной прогноз?</span>
                 <div class="pills-wrap">
@@ -2368,25 +2014,21 @@
                 </div>
             </div>
 
-            <!-- Шаг 3: Что в зоне моего контроля сегодня? -->
             <div>
                 <span class="card-label">3. Что в зоне моего контроля сегодня?</span>
                 <input id="review-action-input" type="text" class="text-input" placeholder="Например: уточню детали на встрече в 11:00">
             </div>
 
-            <!-- Шаг 4: Вынести на сессию -->
             <label class="checkbox-row">
                 <input id="review-session-checkbox" type="checkbox">
-                <span>4. Вынести на сессию с Денисом</span>
+                <span>4. Взять на сессию с Денисом</span>
             </label>
 
             <button id="review-save-btn" class="btn-primary" type="button">Сохранить разбор</button>
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 5: ОНБОРДИНГ (3 СЛАЙДА)
-         ========================================================= -->
+    <!-- МОДАЛКА 5: ОНБОРДИНГ -->
     <div id="onboarding-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -2406,9 +2048,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         МОДАЛКА 6: ПИСЬМО СЕБЕ НА НОЧЬ
-         ========================================================= -->
+    <!-- МОДАЛКА 6: ПИСЬМО СЕБЕ НА НОЧЬ -->
     <div id="self-letter-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -2420,6 +2060,26 @@
                 <div id="self-letter-modal-player"></div>
             </div>
             <button id="self-letter-ok-btn" class="btn-primary" type="button">Спасибо, стало спокойнее</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА 7: ОБРАТНАЯ СВЯЗЬ (#БАГ / #ИДЕЯ) -->
+    <div id="feedback-modal" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <span style="font-size:16px;font-weight:600;">Ошибка или идея</span>
+                <button id="feedback-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="pills-wrap">
+                <button type="button" class="pill-btn fb-type-pill active" data-fbtype="bug">#баг (ошибка)</button>
+                <button type="button" class="pill-btn fb-type-pill" data-fbtype="idea">#идея (улучшение)</button>
+            </div>
+            <textarea id="feedback-text" class="text-input" rows="3" style="resize:none;" placeholder="Опишите коротко, что произошло или что добавить..."></textarea>
+            <div id="feedback-device-info" class="device-chip"></div>
+            <div style="display:flex;gap:8px;">
+                <button id="feedback-send-btn" class="btn-primary" type="button" style="padding:11px 12px;font-size:13px;">Отправить Денису</button>
+                <button id="feedback-copy-btn" class="btn-secondary" type="button" style="width:auto;padding:11px 14px;font-size:13px;">Скопировать</button>
+            </div>
         </div>
     </div>
 
@@ -2437,18 +2097,24 @@
                ========================================================= */
             const PSY_USERNAME = 'DenDeryabkin';
             const BOT_URL = 'https://t.me/DeryabkinVaultBot';
-            const LS_THOUGHTS = 'night_vault_thoughts_v8';
-            const LS_UNLOCK_HOUR = 'night_vault_unlock_hour_v8';
-            const LS_ONBOARDING = 'night_vault_onboarding_v8';
-            const LS_TWILIGHT = 'night_vault_twilight_v8';
-            const LS_ANCHOR_IDX = 'night_vault_anchor_idx_v8';
-            const LS_ANCHOR_CUSTOM = 'night_vault_anchor_custom_v8';
-            const LS_PIN = 'night_vault_pin_v8';
-            const LS_SELF_LETTER = 'night_vault_self_letter_v8';
-            const LS_SHREDDED_STATS = 'night_vault_shredded_v8';
-            const LS_CALM_NIGHTS = 'night_vault_calm_nights_v8';
+            const BOOKING_TEXT = 'Здравствуйте, Денис! Я пользуюсь «Сейфом ночных мыслей» и хотел(а) бы записаться на консультацию.';
+
+            const LS_THOUGHTS = 'night_vault_thoughts_v9';
+            const LS_UNLOCK_HOUR = 'night_vault_unlock_hour_v9';
+            const LS_ONBOARDING = 'night_vault_onboarding_v9';
+            const LS_TWILIGHT = 'night_vault_twilight_v9';
+            const LS_ANCHOR_IDX = 'night_vault_anchor_idx_v9';
+            const LS_ANCHOR_CUSTOM = 'night_vault_anchor_custom_v9';
+            const LS_PIN = 'night_vault_pin_v9';
+            const LS_SELF_LETTER = 'night_vault_self_letter_v9';
+            const LS_SHREDDED_STATS = 'night_vault_shredded_v9';
+            const LS_CALM_NIGHTS = 'night_vault_calm_nights_v9';
             const SELF_LETTER_AUDIO_ID = 'self-letter-audio';
-                'Ты не обязан(а) решать эту задачу в темноте. При свете дня у тебя будет больше сил и ясности.',
+
+            const ANCHOR_PHRASES = [
+                'Ночью мозг всегда преувеличивает. Утром при свете дня разберёмся спокойно.',
+                'Мысль уже в сейфе — она никуда не денется. Сейчас твоя единственная задача — отдых.',
+                'Ты не обязан(а) решать эту задачу в темноте. Утром будет больше сил и ясности.',
                 'Прямо сейчас ничего не горит. Можно выдохнуть и отложить переживания до утра.'
             ];
 
@@ -2459,25 +2125,25 @@
                     try {
                         const v = localStorage.getItem(key);
                         return v !== null ? v : fallback;
-                    } catch (e) {
-                        return fallback;
-                    }
+                    } catch (e) { return fallback; }
                 },
                 set(key, val) {
-                    try {
-                        localStorage.setItem(key, val);
-                        return true;
-                    } catch (e) {
-                        return false;
-                    }
+                    try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
                 },
                 del(key) {
                     try { localStorage.removeItem(key); } catch (e) {}
                 }
             };
 
+            function loadJSON(key, fallback) {
+                try {
+                    const raw = safeLS.get(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) { return fallback; }
+            }
+
             /* =========================================================
-               1. TELEGRAM SDK + HAPTICS + ЛОКАЛЬНОЕ 24Ч ВРЕМЯ
+               1. TELEGRAM SDK, HAPTICS И ВРЕМЯ (24Ч)
                ========================================================= */
             let tg = null;
             try {
@@ -2491,7 +2157,7 @@
             function syncTgColors(isTwilight) {
                 try {
                     if (tg) {
-                        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(isTwilight ? '#130b08' : '#0b1020');
+                        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(isTwilight ? '#130b08' : '#0b1021');
                         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(isTwilight ? '#0c0705' : '#070b17');
                     }
                 } catch (e) {}
@@ -2533,15 +2199,20 @@
             const formatSec = (s) => `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
             const escapeHTML = (str) => String(str || '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
 
-            /** Строго локальное 24-часовое время ЧЧ:ММ через getHours/getMinutes */
             function formatHHMM(date) {
                 return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
             }
 
-            /** Локальная дата YYYY-MM-DD */
             function getDateKey(d = new Date()) {
                 return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
             }
+
+            function getUnlockTimestamp(hour) {
+                const now = new Date();
+                const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, 0, 0, 0);
+                if (target.getTime() <= now.getTime()) {
+                    target.setDate(target.getDate() + 1);
+                }
                 return target.getTime();
             }
 
@@ -2551,14 +2222,12 @@
                 const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
                 const yesterdayStart = todayStart - 24 * 3600 * 1000;
                 const hhmm = formatHHMM(d);
-
                 if (d.getTime() >= todayStart) return `Сегодня, ${hhmm}`;
                 if (d.getTime() >= yesterdayStart) return `Вчера, ${hhmm}`;
                 const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
                 return `${d.getDate()} ${months[d.getMonth()]}, ${hhmm}`;
             }
 
-            /** Формат: «Откроется сегодня/завтра в 08:00 (через X ч Y мин)» */
             function formatUnlockCountdown(unlockAt) {
                 const now = new Date();
                 const target = new Date(unlockAt);
@@ -2568,12 +2237,7 @@
                 const totalMin = Math.ceil(diffMs / 60000);
                 const hours = Math.floor(totalMin / 60);
                 const mins = totalMin % 60;
-
-                const isSameDay =
-                    target.getFullYear() === now.getFullYear() &&
-                    target.getMonth() === now.getMonth() &&
-                    target.getDate() === now.getDate();
-
+                const isSameDay = target.getFullYear() === now.getFullYear() && target.getMonth() === now.getMonth() && target.getDate() === now.getDate();
                 const dayWord = isSameDay ? 'сегодня' : 'завтра';
                 const timeStr = formatHHMM(target);
 
@@ -2585,7 +2249,6 @@
                 return `Откроется ${dayWord} в ${timeStr} (через ${remStr})`;
             }
 
-            // Живые часы в шапке (обновление каждую секунду)
             function updateLiveClock() {
                 const el = $('live-clock');
                 if (el) el.textContent = formatHHMM(new Date());
@@ -2616,9 +2279,7 @@
                     document.execCommand('copy');
                     document.body.removeChild(ta);
                     return true;
-                } catch (e) {
-                    return false;
-                }
+                } catch (e) { return false; }
             }
 
             function openTelegramUrl(url) {
@@ -2629,6 +2290,13 @@
                     }
                 } catch (e) {}
                 window.open(url, '_blank', 'noopener,noreferrer');
+            }
+
+            function openBookingChat() {
+                haptic.medium();
+                copyText(BOOKING_TEXT);
+                showToast('Открываю чат с Денисом');
+                openTelegramUrl(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(BOOKING_TEXT)}`);
             }
 
             function detectDevice() {
@@ -2643,7 +2311,7 @@
             }
 
             /* =========================================================
-               2. INDEXEDDB ДЛЯ АУДИОЗАМЕТОК
+               2. INDEXEDDB И КАСТОМНЫЙ АУДИОПЛЕЕР
                ========================================================= */
             const audioDB = {
                 db: null,
@@ -2697,20 +2365,16 @@
             };
 
             const audioUrlCache = {};
-            async function getAudioUrl(thoughtId) {
-                if (audioUrlCache[thoughtId]) return audioUrlCache[thoughtId];
-                const blob = await audioDB.get(thoughtId);
+            async function getAudioUrl(id) {
+                if (audioUrlCache[id]) return audioUrlCache[id];
+                const blob = await audioDB.get(id);
                 if (!blob) return null;
                 const url = URL.createObjectURL(blob);
-                audioUrlCache[thoughtId] = url;
+                audioUrlCache[id] = url;
                 return url;
             }
 
-            /* =========================================================
-               2.1 КАСТОМНЫЙ МИНИ-ПЛЕЕР С ТОЧНЫМ ВРЕМЕНЕМ (БЕЗ Infinity/NaN)
-               ========================================================= */
             let activeCustomAudio = null;
-
             function stopActiveCustomAudio() {
                 if (activeCustomAudio) {
                     try { activeCustomAudio.pause(); } catch (e) {}
@@ -2721,8 +2385,7 @@
             function mountCustomAudioPlayer(container, srcUrl, savedDurationSec) {
                 if (!container) return;
                 container.innerHTML = '';
-                const knownDuration = Math.round(Number(savedDurationSec) || 0);
-                const initialTotal = knownDuration > 0 ? knownDuration : 1;
+                const knownDuration = Math.max(1, Math.round(Number(savedDurationSec) || 1));
 
                 const wrap = document.createElement('div');
                 wrap.className = 'custom-audio-player';
@@ -2748,7 +2411,7 @@
                 const curEl = document.createElement('span');
                 const totEl = document.createElement('span');
                 curEl.textContent = '00:00';
-                totEl.textContent = formatSec(initialTotal);
+                totEl.textContent = formatSec(knownDuration);
                 timeRow.appendChild(curEl);
                 timeRow.appendChild(totEl);
 
@@ -2762,31 +2425,17 @@
                 audio.preload = 'metadata';
                 audio.src = srcUrl;
 
-                const getTotal = () => {
-                    if (knownDuration > 0) return knownDuration;
-                    if (Number.isFinite(audio.duration) && audio.duration > 0 && audio.duration < 600) {
-                        return audio.duration;
-                    }
-                    return 1;
-                };
-
                 const syncUI = () => {
-                    const totalDur = getTotal();
-                    const cur = Math.min(audio.currentTime || 0, totalDur);
-                    const pct = totalDur > 0 ? Math.min(100, (cur / totalDur) * 100) : 0;
+                    const cur = Math.min(audio.currentTime || 0, knownDuration);
+                    const pct = Math.min(100, (cur / knownDuration) * 100);
                     fill.style.width = `${pct}%`;
                     curEl.textContent = formatSec(Math.floor(cur));
-                    totEl.textContent = formatSec(Math.round(totalDur));
+                    totEl.textContent = formatSec(knownDuration);
                 };
 
-                audio.addEventListener('loadedmetadata', syncUI);
                 audio.addEventListener('timeupdate', syncUI);
-                audio.addEventListener('pause', () => {
-                    playBtn.textContent = '▶';
-                });
-                audio.addEventListener('play', () => {
-                    playBtn.textContent = '⏸';
-                });
+                audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+                audio.addEventListener('play', () => { playBtn.textContent = '⏸'; });
                 audio.addEventListener('ended', () => {
                     playBtn.textContent = '▶';
                     fill.style.width = '0%';
@@ -2810,9 +2459,8 @@
                 bar.addEventListener('click', (e) => {
                     const rect = bar.getBoundingClientRect();
                     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                    const total = getTotal();
                     try {
-                        audio.currentTime = ratio * total;
+                        audio.currentTime = ratio * knownDuration;
                         syncUI();
                     } catch (err) {}
                 });
@@ -2882,15 +2530,10 @@
             }
 
             function loadThoughts() {
-                try {
-                    const raw = safeLS.get(LS_THOUGHTS);
-                    if (raw) {
-                        const arr = JSON.parse(raw);
-                        if (Array.isArray(arr)) return arr;
-                    }
-                } catch (e) {}
+                const saved = loadJSON(LS_THOUGHTS, null);
+                if (Array.isArray(saved)) return saved;
                 const demos = getDemoThoughts();
-                saveThoughts(demos);
+                safeLS.set(LS_THOUGHTS, JSON.stringify(demos));
                 return demos;
             }
 
@@ -2898,28 +2541,11 @@
                 return safeLS.set(LS_THOUGHTS, JSON.stringify(list));
             }
 
-            function loadJSON(key, fallback) {
-                try {
-                    const raw = safeLS.get(key);
-                    return raw ? JSON.parse(raw) : fallback;
-                } catch (e) {
-                    return fallback;
-                }
-            }
-
             const state = {
                 thoughts: loadThoughts(),
                 selfLetter: loadJSON(LS_SELF_LETTER, { text: '', hasAudio: false, audioDuration: 0 }),
                 shreddedStats: loadJSON(LS_SHREDDED_STATS, { total: 0, deflated: 0, dropSum: 0, dropCount: 0 }),
                 calmNights: loadJSON(LS_CALM_NIGHTS, []),
-                selfRecActive: false,
-                selfMediaRecorder: null,
-                selfAudioChunks: [],
-                selfDraftBlob: null,
-                selfDraftUrl: null,
-                selfDraftDuration: 0,
-                selfRecStart: 0,
-                selfRecTimer: null,
                 activeTab: 'unload',
                 category: 'control',
                 unlockHour: (() => {
@@ -2937,13 +2563,20 @@
                 pendingEarlyId: null,
                 isRecording: false,
                 mediaRecorder: null,
-                mediaStream: null,
                 audioChunks: [],
                 recordedBlob: null,
                 recordedUrl: null,
                 recordedDuration: 0,
                 recStartTime: 0,
                 recordTimer: null,
+                selfRecActive: false,
+                selfMediaRecorder: null,
+                selfAudioChunks: [],
+                selfDraftBlob: null,
+                selfDraftUrl: null,
+                selfDraftDuration: 0,
+                selfRecStart: 0,
+                selfRecTimer: null,
                 breathRhythm: '4-7-8',
                 breathVibe: true,
                 breathActive: false,
@@ -2977,9 +2610,9 @@
             }
 
             /* =========================================================
-               5. НАВИГАЦИЯ ПО 3 ВКЛАДКАМ
+               5. НАВИГАЦИЯ ПО 3 ВКЛАДКАМ И КНОПКА ЗАПИСИ
                ========================================================= */
-            function switchTab(tab, scrollToBooking = false) {
+            function switchTab(tab) {
                 haptic.select();
                 state.activeTab = tab;
                 const views = { unload: $('view-unload'), vault: $('view-vault'), psy: $('view-psy') };
@@ -3003,20 +2636,22 @@
                         renderVault();
                     }
                 }
-
-                if (scrollToBooking && tab === 'psy') {
-                    $('app-main-scroll').scrollTo({ top: 0, behavior: 'smooth' });
-                }
             }
 
             $('tab-unload').addEventListener('click', () => switchTab('unload'));
             $('tab-vault').addEventListener('click', () => switchTab('vault'));
             $('tab-psy').addEventListener('click', () => switchTab('psy'));
-            $('header-psy-link').addEventListener('click', () => switchTab('psy', true));
-            $('header-book-btn').addEventListener('click', () => switchTab('psy', true));
+            $('header-psy-link').addEventListener('click', () => switchTab('psy'));
+            $('header-book-btn').addEventListener('click', openBookingChat);
+            $('psy-book-btn').addEventListener('click', openBookingChat);
+            $('psy-book-copy-btn').addEventListener('click', () => {
+                copyText(BOOKING_TEXT);
+                haptic.success();
+                showToast('Текст сообщения скопирован');
+            });
 
             /* =========================================================
-               6. PIN-КЛАВИАТУРА ДЛЯ «СЕЙФА»
+               6. PIN-КЛАВИАТУРА
                ========================================================= */
             function updatePinDots() {
                 document.querySelectorAll('#pin-dots .pin-dot').forEach((dot, i) => {
@@ -3035,12 +2670,10 @@
                     updatePinDots();
                     return;
                 }
-
                 if (state.pinBuffer.length < 4) {
                     state.pinBuffer += key;
                     updatePinDots();
                 }
-
                 if (state.pinBuffer.length === 4) {
                     if (state.pinBuffer === state.pinCode) {
                         haptic.success();
@@ -3093,6 +2726,23 @@
                 });
             });
 
+            let cachedMicStream = null;
+            function releaseMicStream() {
+                try {
+                    if (cachedMicStream) {
+                        cachedMicStream.getTracks().forEach(t => t.stop());
+                        cachedMicStream = null;
+                    }
+                } catch (e) {}
+            }
+            window.addEventListener('pagehide', releaseMicStream);
+            window.addEventListener('beforeunload', releaseMicStream);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && !state.isRecording && !state.selfRecActive) {
+                    releaseMicStream();
+                }
+            });
+
             function setVoiceStatus(text, isError = false) {
                 const el = $('voice-status');
                 el.textContent = text;
@@ -3112,21 +2762,101 @@
                 setVoiceStatus('Голосовая заметка до 3 минут (хранится локально)');
             }
 
-            let cachedMicStream = null;
-
-            function releaseMicStream() {
+            function stopMainRecording() {
+                clearInterval(state.recordTimer);
+                state.isRecording = false;
+                $('voice-btn').classList.remove('recording');
+                $('voice-rec-dot').classList.add('hidden');
+                $('voice-timer').classList.add('hidden');
+                $('voice-btn-label').textContent = 'Записать голос';
                 try {
-                    if (cachedMicStream) {
-                        cachedMicStream.getTracks().forEach(t => t.stop());
-                        cachedMicStream = null;
+                    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+                        state.mediaRecorder.stop();
                     }
                 } catch (e) {}
+                try {
+                    if (cachedMicStream) cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
+                } catch (e) {}
             }
-            window.addEventListener('pagehide', releaseMicStream);
-            window.addEventListener('beforeunload', releaseMicStream);
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden && !state.isRecording && !state.selfRecActive) {
-                    releaseMicStream();
+
+            $('voice-btn').addEventListener('click', async () => {
+                if (state.isRecording) {
+                    haptic.medium();
+                    setVoiceStatus('Сохраняю запись...');
+                    stopMainRecording();
+                    return;
+                }
+                haptic.light();
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    setVoiceStatus('Браузер не поддерживает запись голоса. Напиши мысль текстом.', true);
+                    return;
+                }
+                try {
+                    let stream = null;
+                    if (cachedMicStream && cachedMicStream.getAudioTracks().some(t => t.readyState === 'live')) {
+                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = true; });
+                        stream = cachedMicStream;
+                    } else {
+                        setVoiceStatus('Запрашиваю доступ к микрофону...');
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        cachedMicStream = stream;
+                    }
+
+                    state.audioChunks = [];
+                    state.recStartTime = Date.now();
+                    const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+                    let opts;
+                    if (typeof MediaRecorder.isTypeSupported === 'function') {
+                        const found = mimes.find(m => MediaRecorder.isTypeSupported(m));
+                        if (found) opts = { mimeType: found };
+                    }
+                    const rec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+                    state.mediaRecorder = rec;
+
+                    rec.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
+                    };
+
+                    rec.onstop = () => {
+                        if (!state.audioChunks.length) {
+                            setVoiceStatus('Запись пустая. Попробуй сказать чуть дольше.', true);
+                            return;
+                        }
+                        const exactSec = Math.max(1, Math.round((Date.now() - state.recStartTime) / 1000));
+                        const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' });
+                        if (state.recordedUrl) {
+                            try { URL.revokeObjectURL(state.recordedUrl); } catch (e) {}
+                        }
+                        state.recordedBlob = blob;
+                        state.recordedUrl = URL.createObjectURL(blob);
+                        state.recordedDuration = exactSec;
+                        mountCustomAudioPlayer($('voice-preview-player'), state.recordedUrl, exactSec);
+                        $('voice-preview').classList.remove('hidden');
+                        setVoiceStatus(`Записано (${formatSec(exactSec)}). Можно переслушать и запереть.`);
+                        haptic.success();
+                    };
+
+                    rec.start();
+                    state.isRecording = true;
+                    $('voice-btn').classList.add('recording');
+                    $('voice-rec-dot').classList.remove('hidden');
+                    $('voice-timer').classList.remove('hidden');
+                    $('voice-timer').textContent = '00:00';
+                    $('voice-btn-label').textContent = 'Остановить запись';
+                    setVoiceStatus('Идёт запись — говори спокойно...');
+
+                    state.recordTimer = setInterval(() => {
+                        const elapsed = Math.floor((Date.now() - state.recStartTime) / 1000);
+                        $('voice-timer').textContent = formatSec(elapsed);
+                        if (elapsed >= 180) {
+                            showToast('Лимит записи — 3 минуты');
+                            stopMainRecording();
+                        }
+                    }, 250);
+                } catch (err) {
+                    stopMainRecording();
+                    setVoiceStatus('Нет доступа к микрофону. Можно написать мысль текстом.', true);
+                    haptic.error();
                 }
             });
 
@@ -3135,7 +2865,6 @@
                 clearVoiceDraft();
             });
 
-            // Категории мыслей
             document.querySelectorAll('.category-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
                     haptic.select();
@@ -3144,7 +2873,6 @@
                 });
             });
 
-            // Ползунок тревоги с адаптивной подсказкой и SOS-кнопкой
             function hasSelfLetter() {
                 return Boolean((state.selfLetter.text && state.selfLetter.text.trim()) || state.selfLetter.hasAudio);
             }
@@ -3228,7 +2956,6 @@
                 } else {
                     audWrap.classList.add('hidden');
                 }
-
                 $('self-letter-modal').classList.remove('hidden');
             }
 
@@ -3236,16 +2963,11 @@
                 stopActiveCustomAudio();
                 $('self-letter-modal').classList.add('hidden');
             }
-
             $('self-letter-trigger-btn').addEventListener('click', openSelfLetterModal);
             $('sos-self-letter-btn').addEventListener('click', openSelfLetterModal);
             $('self-letter-close-btn').addEventListener('click', closeSelfLetterModal);
-            $('self-letter-ok-btn').addEventListener('click', () => {
-                haptic.success();
-                closeSelfLetterModal();
-            });
+            $('self-letter-ok-btn').addEventListener('click', () => { haptic.success(); closeSelfLetterModal(); });
 
-            // Время открытия
             function applyUnlockHour(hour) {
                 state.unlockHour = hour;
                 safeLS.set(LS_UNLOCK_HOUR, String(hour));
@@ -3262,7 +2984,6 @@
             });
             applyUnlockHour(state.unlockHour);
 
-            // Запереть мысль
             $('lock-thought-btn').addEventListener('click', async () => {
                 if (state.isRecording) {
                     showToast('Сначала останови запись голоса');
@@ -3279,7 +3000,6 @@
                 const nowTs = Date.now();
                 const id = 'th-' + nowTs;
                 const unlockAt = getUnlockTimestamp(state.unlockHour);
-
                 let hasAudio = false;
                 if (state.recordedBlob) {
                     hasAudio = await audioDB.put(id, state.recordedBlob);
@@ -3314,16 +3034,10 @@
 
                 const anx = newThought.nightAnxiety;
                 const cd = formatUnlockCountdown(unlockAt);
-                if (anx <= 3) {
-                    openPostLockModal('calm', cd, true);
-                } else if (anx <= 6) {
-                    selectBreathRhythm('4-7-8');
-                    openPostLockModal('breath', cd, true);
-                } else if (anx <= 8) {
-                    openPostLockModal('grounding', cd, true);
-                } else {
-                    openPostLockModal('sos', cd, true);
-                }
+                if (anx <= 3) openPostLockModal('calm', cd, true);
+                else if (anx <= 6) { selectBreathRhythm('4-7-8'); openPostLockModal('breath', cd, true); }
+                else if (anx <= 8) openPostLockModal('grounding', cd, true);
+                else openPostLockModal('sos', cd, true);
             });
 
             $('open-sleep-tools-btn').addEventListener('click', () => {
@@ -3353,14 +3067,10 @@
                 $('sleep-sos-block').classList.toggle('hidden', mode !== 'sos');
                 $('sleep-sound-block').classList.toggle('hidden', mode !== 'sound');
 
-                if (mode === 'calm') {
-                    $('postlock-modal-title').textContent = 'Мысль в сейфе';
-                } else if (mode === 'breath') {
-                    $('postlock-modal-title').textContent = showAnchor ? 'Снижаем обороты' : 'Дыхание перед сном';
-                } else if (mode === 'grounding') {
-                    $('postlock-modal-title').textContent = 'Заземление «5-4-3-2-1»';
-                    resetGrounding();
-                } else if (mode === 'sos') {
+                if (mode === 'calm') $('postlock-modal-title').textContent = 'Мысль в сейфе';
+                else if (mode === 'breath') $('postlock-modal-title').textContent = showAnchor ? 'Снижаем обороты' : 'Дыхание перед сном';
+                else if (mode === 'grounding') { $('postlock-modal-title').textContent = 'Заземление «5-4-3-2-1»'; resetGrounding(); }
+                else if (mode === 'sos') {
                     $('postlock-modal-title').textContent = 'SOS-протокол «Стоп-кран»';
                     const sosLetterBtn = $('sos-self-letter-btn');
                     if (hasSelfLetter()) {
@@ -3370,9 +3080,8 @@
                         sosLetterBtn.classList.add('hidden');
                     }
                     showSosStep(1);
-                } else {
-                    $('postlock-modal-title').textContent = 'Звук для сна';
-                }
+                } else $('postlock-modal-title').textContent = 'Звук для сна';
+
                 $('postlock-modal').classList.remove('hidden');
             }
 
@@ -3383,28 +3092,17 @@
             }
 
             $('postlock-close-btn').addEventListener('click', closePostLockModal);
-            $('postlock-done-btn').addEventListener('click', () => {
-                haptic.light();
-                closePostLockModal();
-                showToast('Спокойной ночи');
-            });
-
-            $('calm-rain-btn').addEventListener('click', () => {
-                startAmbient('rain');
-                closePostLockModal();
-                showToast('Тихий дождь включён на 10 минут');
-            });
+            $('postlock-done-btn').addEventListener('click', () => { haptic.light(); closePostLockModal(); showToast('Спокойной ночи'); });
+            $('calm-rain-btn').addEventListener('click', () => { startAmbient('rain'); closePostLockModal(); showToast('Тихий дождь включён на 10 минут'); });
             $('calm-show-breath').addEventListener('click', () => { haptic.select(); openPostLockModal('breath', '', false); });
             $('calm-show-ground').addEventListener('click', () => { haptic.select(); openPostLockModal('grounding', '', false); });
             $('switch-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound', '', false); });
             $('switch-to-ground-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('grounding', '', false); });
             $('switch-to-breath-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('breath', '', false); });
 
-            // Дыхание (4 ритма, включая Физиологический вздох)
             const RHYTHMS = {
                 '4-7-8': {
-                    label: '4–7–8 · 4 цикла',
-                    cycles: 4,
+                    label: '4–7–8 · 4 цикла', cycles: 4,
                     phases: [
                         { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Спокойный вдох носом', vibe: 'light' },
                         { name: 'Задержка', sec: 7, scale: 1.38, hint: 'Мягко удерживай воздух', vibe: 'select' },
@@ -3412,16 +3110,14 @@
                     ]
                 },
                 '3-exhale': {
-                    label: '4–6 · 3 цикла',
-                    cycles: 3,
+                    label: '4–6 · 3 цикла', cycles: 3,
                     phases: [
                         { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Мягкий вдох через нос', vibe: 'light' },
                         { name: 'Выдох', sec: 6, scale: 0.86, hint: 'Длинный выдох — отпускай напряжение', vibe: 'double' }
                     ]
                 },
                 'box': {
-                    label: '4–4–4–4 · 4 цикла',
-                    cycles: 4,
+                    label: '4–4–4–4 · 4 цикла', cycles: 4,
                     phases: [
                         { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Ровный вдох', vibe: 'light' },
                         { name: 'Пауза', sec: 4, scale: 1.38, hint: 'Спокойная задержка', vibe: 'select' },
@@ -3430,8 +3126,7 @@
                     ]
                 },
                 'physio': {
-                    label: '2+1–6 · 5 циклов',
-                    cycles: 5,
+                    label: '2+1–6 · 5 циклов', cycles: 5,
                     phases: [
                         { name: 'Вдох', sec: 2, scale: 1.25, hint: 'Вдох носом', vibe: 'light' },
                         { name: 'Довдох', sec: 1, scale: 1.44, hint: 'Короткий дополнительный вдох', vibe: 'medium' },
@@ -3467,178 +3162,7 @@
             }
 
             document.querySelectorAll('.rhythm-pill[data-rhythm]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    haptic.select();
-                    selectBreathRhythm(btn.dataset.rhythm);
-                });
-            });
-
-            // Интерактивное заземление «5-4-3-2-1»
-            const GROUNDING_STEPS = [
-                { count: 5, title: 'Назови 5 вещей, которые видишь вокруг', hint: 'Просто замечай предметы в комнате и нажимай на кружки' },
-                { count: 4, title: 'Отметь 4 ощущения в теле', hint: 'Одеяло, опора под спиной, прохлада воздуха, положение рук' },
-                { count: 3, title: 'Услышь 3 звука вокруг', hint: 'Тиканье, шум за окном, собственное дыхание' },
-                { count: 2, title: 'Заметь 2 запаха', hint: 'Свежесть белья, воздух в комнате или просто вдохни носом' },
-                { count: 1, title: '1 вкус или точка опоры', hint: 'Сделай глоток воды или почувствуй, как тело лежит спокойно' }
-            ];
-
-            function renderGroundingStep() {
-                const step = GROUNDING_STEPS[state.groundStepIdx];
-                if (!step) {
-                    $('g-step-badge').textContent = 'Готово';
-                    $('g-step-title').textContent = 'Ты здесь и сейчас';
-                    $('g-step-hint').textContent = 'Голова немного разгрузилась. Можно включить тихий дождь или лечь спать.';
-                    $('g-circles').innerHTML = '';
-                    return;
-                }
-                $('g-step-badge').textContent = `Шаг ${state.groundStepIdx + 1} из 5`;
-                $('g-step-title').textContent = step.title;
-                $('g-step-hint').textContent = step.hint;
-                const btns = [];
-                for (let i = 1; i <= step.count; i++) {
-                    const done = i <= state.groundTapped;
-                    btns.push(`<button type="button" class="g-circle ${done ? 'done' : ''}" data-gidx="${i}">${done ? '✓' : i}</button>`);
-                }
-                $('g-circles').innerHTML = btns.join('');
-                $('g-circles').querySelectorAll('.g-circle').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        if (btn.classList.contains('done')) return;
-                        haptic.light();
-                        state.groundTapped++;
-                        if (state.groundTapped >= step.count) {
-                            haptic.success();
-                            state.groundStepIdx++;
-                            state.groundTapped = 0;
-                        }
-                        renderGroundingStep();
-                    });
-                });
-            }
-
-            function resetGrounding() {
-                state.groundStepIdx = 0;
-                state.groundTapped = 0;
-                renderGroundingStep();
-            }
-
-            $('g-reset-btn').addEventListener('click', () => { haptic.select(); resetGrounding(); });
-            $('g-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound', '', false); });
-            $('g-tab-physio').addEventListener('click', () => {
-                haptic.select();
-                selectBreathRhythm('physio');
-                openPostLockModal('breath', '', false);
-            });
-
-            // SOS-протокол «Стоп-кран» (3 шага)
-            function stopSosTimers() {
-                state.sosTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
-                state.sosTimers = [];
-                state.sosRunning = false;
-            }
-
-            function showSosStep(stepNum) {
-                stopSosTimers();
-                $('sos-step-1').classList.toggle('hidden', stepNum !== 1);
-                $('sos-step-2').classList.toggle('hidden', stepNum !== 2);
-                $('sos-step-3').classList.toggle('hidden', stepNum !== 3);
-
-                if (stepNum === 1) {
-                    $('sos-cold-timer').textContent = '00:30';
-                    $('sos-cold-start-btn').textContent = 'Старт 30 сек';
-                } else if (stepNum === 2) {
-                    $('sos-tense-badge').textContent = 'Готовность';
-                    $('sos-tense-badge').className = 'sos-phase-badge';
-                    $('sos-tense-timer').textContent = '5';
-                    $('sos-tense-cycle').textContent = 'Цикл 0 / 3';
-                    $('sos-tense-start-btn').textContent = 'Старт (3 цикла)';
-                }
-            }
-
-            $('sos-cold-start-btn').addEventListener('click', () => {
-                if (state.sosRunning) { showSosStep(1); return; }
-                haptic.light();
-                state.sosRunning = true;
-                $('sos-cold-start-btn').textContent = 'Сбросить';
-                let sec = 30;
-                $('sos-cold-timer').textContent = formatSec(sec);
-                const iv = setInterval(() => {
-                    sec--;
-                    $('sos-cold-timer').textContent = formatSec(Math.max(0, sec));
-                    if (sec <= 0) {
-                        clearInterval(iv);
-                        state.sosRunning = false;
-                        haptic.success();
-                        $('sos-cold-start-btn').textContent = 'Готово ✓';
-                    }
-                }, 1000);
-                state.sosTimers.push(iv);
-            });
-
-            $('sos-to-step2-btn').addEventListener('click', () => { haptic.select(); showSosStep(2); });
-            $('sos-to-step3-btn').addEventListener('click', () => { haptic.select(); showSosStep(3); });
-
-            $('sos-tense-start-btn').addEventListener('click', () => {
-                if (state.sosRunning) { showSosStep(2); return; }
-                state.sosRunning = true;
-                $('sos-tense-start-btn').textContent = 'Остановить';
-
-                let cycle = 1;
-                let isTense = true;
-
-                function runTensePhase() {
-                    if (!state.sosRunning) return;
-                    if (cycle > 3) {
-                        state.sosRunning = false;
-                        haptic.success();
-                        showSosStep(3);
-                        return;
-                    }
-                    $('sos-tense-cycle').textContent = `Цикл ${cycle} / 3`;
-                    const badge = $('sos-tense-badge');
-                    if (isTense) {
-                        badge.textContent = 'СОЖМИ';
-                        badge.className = 'sos-phase-badge tense';
-                        haptic.medium();
-                    } else {
-                        badge.textContent = 'СБРОСЬ';
-                        badge.className = 'sos-phase-badge release';
-                        haptic.double();
-                    }
-
-                    let sec = 5;
-                    $('sos-tense-timer').textContent = String(sec);
-                    const iv = setInterval(() => {
-                        sec--;
-                        if (sec > 0) $('sos-tense-timer').textContent = String(sec);
-                    }, 1000);
-                    state.sosTimers.push(iv);
-
-                    const to = setTimeout(() => {
-                        clearInterval(iv);
-                        if (isTense) {
-                            isTense = false;
-                        } else {
-                            isTense = true;
-                            cycle++;
-                        }
-                        runTensePhase();
-                    }, 5000);
-                    state.sosTimers.push(to);
-                }
-                runTensePhase();
-            });
-
-            $('sos-easier-btn').addEventListener('click', () => {
-                haptic.success();
-                startAmbient('rain');
-                closePostLockModal();
-                showToast('Тихий дождь включён. Спокойной ночи');
-            });
-            $('sos-repeat-btn').addEventListener('click', () => { haptic.select(); showSosStep(1); });
-            $('sos-write-psy-btn').addEventListener('click', () => {
-                haptic.light();
-                closePostLockModal();
-                switchTab('psy', true);
+                btn.addEventListener('click', () => { haptic.select(); selectBreathRhythm(btn.dataset.rhythm); });
             });
 
             $('breath-vibe-toggle').addEventListener('click', () => {
@@ -3699,7 +3223,160 @@
                 runPhase();
             });
 
-            // Фоновый звук (Web Audio API, офлайн)
+            // Заземление 5-4-3-2-1
+            const GROUNDING_STEPS = [
+                { count: 5, title: 'Назови 5 вещей, которые видишь вокруг', hint: 'Просто замечай предметы в комнате и нажимай на кружки' },
+                { count: 4, title: 'Отметь 4 ощущения в теле', hint: 'Одеяло, опора под спиной, прохлада воздуха, положение рук' },
+                { count: 3, title: 'Услышь 3 звука вокруг', hint: 'Тиканье, шум за окном, собственное дыхание' },
+                { count: 2, title: 'Заметь 2 запаха', hint: 'Свежесть белья, воздух в комнате или просто вдохни носом' },
+                { count: 1, title: '1 вкус или точка опоры', hint: 'Сделай глоток воды или почувствуй, как тело лежит спокойно' }
+            ];
+
+            function renderGroundingStep() {
+                const step = GROUNDING_STEPS[state.groundStepIdx];
+                if (!step) {
+                    $('g-step-badge').textContent = 'Готово';
+                    $('g-step-title').textContent = 'Ты здесь и сейчас';
+                    $('g-step-hint').textContent = 'Голова немного разгрузилась. Можно включить тихий дождь или лечь спать.';
+                    $('g-circles').innerHTML = '';
+                    return;
+                }
+                $('g-step-badge').textContent = `Шаг ${state.groundStepIdx + 1} из 5`;
+                $('g-step-title').textContent = step.title;
+                $('g-step-hint').textContent = step.hint;
+                const btns = [];
+                for (let i = 1; i <= step.count; i++) {
+                    const done = i <= state.groundTapped;
+                    btns.push(`<button type="button" class="g-circle ${done ? 'done' : ''}">${done ? '✓' : i}</button>`);
+                }
+                $('g-circles').innerHTML = btns.join('');
+                $('g-circles').querySelectorAll('.g-circle').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('done')) return;
+                        haptic.light();
+                        state.groundTapped++;
+                        if (state.groundTapped >= step.count) {
+                            haptic.success();
+                            state.groundStepIdx++;
+                            state.groundTapped = 0;
+                        }
+                        renderGroundingStep();
+                    });
+                });
+            }
+
+            function resetGrounding() {
+                state.groundStepIdx = 0;
+                state.groundTapped = 0;
+                renderGroundingStep();
+            }
+
+            $('g-reset-btn').addEventListener('click', () => { haptic.select(); resetGrounding(); });
+            $('g-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound', '', false); });
+            $('g-tab-physio').addEventListener('click', () => { haptic.select(); selectBreathRhythm('physio'); openPostLockModal('breath', '', false); });
+
+            // SOS-протокол «Стоп-кран»
+            function stopSosTimers() {
+                state.sosTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+                state.sosTimers = [];
+                state.sosRunning = false;
+            }
+
+            function showSosStep(stepNum) {
+                stopSosTimers();
+                $('sos-step-1').classList.toggle('hidden', stepNum !== 1);
+                $('sos-step-2').classList.toggle('hidden', stepNum !== 2);
+                $('sos-step-3').classList.toggle('hidden', stepNum !== 3);
+                if (stepNum === 1) {
+                    $('sos-cold-timer').textContent = '00:30';
+                    $('sos-cold-start-btn').textContent = 'Старт 30 сек';
+                } else if (stepNum === 2) {
+                    $('sos-tense-badge').textContent = 'Готовность';
+                    $('sos-tense-badge').className = 'sos-phase-badge';
+                    $('sos-tense-timer').textContent = '5';
+                    $('sos-tense-cycle').textContent = 'Цикл 0 / 3';
+                    $('sos-tense-start-btn').textContent = 'Старт (3 цикла)';
+                }
+            }
+
+            $('sos-cold-start-btn').addEventListener('click', () => {
+                if (state.sosRunning) { showSosStep(1); return; }
+                haptic.light();
+                state.sosRunning = true;
+                $('sos-cold-start-btn').textContent = 'Сбросить';
+                let sec = 30;
+                $('sos-cold-timer').textContent = formatSec(sec);
+                const iv = setInterval(() => {
+                    sec--;
+                    $('sos-cold-timer').textContent = formatSec(Math.max(0, sec));
+                    if (sec <= 0) {
+                        clearInterval(iv);
+                        state.sosRunning = false;
+                        haptic.success();
+                        $('sos-cold-start-btn').textContent = 'Готово ✓';
+                    }
+                }, 1000);
+                state.sosTimers.push(iv);
+            });
+
+            $('sos-to-step2-btn').addEventListener('click', () => { haptic.select(); showSosStep(2); });
+            $('sos-to-step3-btn').addEventListener('click', () => { haptic.select(); showSosStep(3); });
+
+            $('sos-tense-start-btn').addEventListener('click', () => {
+                if (state.sosRunning) { showSosStep(2); return; }
+                state.sosRunning = true;
+                $('sos-tense-start-btn').textContent = 'Остановить';
+                let cycle = 1;
+                let isTense = true;
+
+                function runTensePhase() {
+                    if (!state.sosRunning) return;
+                    if (cycle > 3) {
+                        state.sosRunning = false;
+                        haptic.success();
+                        showSosStep(3);
+                        return;
+                    }
+                    $('sos-tense-cycle').textContent = `Цикл ${cycle} / 3`;
+                    const badge = $('sos-tense-badge');
+                    if (isTense) {
+                        badge.textContent = 'СОЖМИ';
+                        badge.className = 'sos-phase-badge tense';
+                        haptic.medium();
+                    } else {
+                        badge.textContent = 'СБРОСЬ';
+                        badge.className = 'sos-phase-badge release';
+                        haptic.double();
+                    }
+                    let sec = 5;
+                    $('sos-tense-timer').textContent = String(sec);
+                    const iv = setInterval(() => {
+                        sec--;
+                        if (sec > 0) $('sos-tense-timer').textContent = String(sec);
+                    }, 1000);
+                    state.sosTimers.push(iv);
+
+                    const to = setTimeout(() => {
+                        clearInterval(iv);
+                        if (isTense) isTense = false;
+                        else { isTense = true; cycle++; }
+                        runTensePhase();
+                    }, 5000);
+                    state.sosTimers.push(to);
+                }
+                runTensePhase();
+            });
+
+            $('sos-easier-btn').addEventListener('click', () => {
+                haptic.success();
+                startAmbient('rain');
+                closePostLockModal();
+                showToast('Тихий дождь включён. Спокойной ночи');
+            });
+            $('sos-repeat-btn').addEventListener('click', () => { haptic.select(); showSosStep(1); });
+            $('sos-write-psy-btn').addEventListener('click', () => { haptic.light(); closePostLockModal(); switchTab('psy'); });
+
+            // Фоновый звук (Web Audio API)
             const ambient = { ctx: null, source: null, gain: null, mode: null, remSec: 0, iv: null, vol: 0.35 };
 
             function createPinkBuffer(ctx) {
@@ -3810,7 +3487,7 @@
             });
 
             /* =========================================================
-               9. ВКЛАДКА 2: 14 НОЧЕЙ, СВОДКА, СТАТИСТИКА, СПИСОК, ЭКСПОРТ
+               9. ВКЛАДКА 2: 14 НОЧЕЙ, СВОДКА, СТАТИСТИКА, СПИСОК, РАЗБОР
                ========================================================= */
             const CAT_META = {
                 'control': { label: 'Могу повлиять завтра', cls: 'badge-gold', color: 'var(--gold)' },
@@ -3843,8 +3520,7 @@
                     let title = `${d.getDate()} ${months[d.getMonth()]}: нет отметок`;
                     if (dayThoughts.length > 0) {
                         const maxAnx = Math.max(...dayThoughts.map(t => t.nightAnxiety));
-                        if (maxAnx >= 7) cls = 'high';
-                        else cls = 'med';
+                        cls = maxAnx >= 7 ? 'high' : 'med';
                         title = `${d.getDate()} ${months[d.getMonth()]}: макс. тревога ${maxAnx}/10`;
                     } else if (isCalm) {
                         cls = 'low';
@@ -3855,7 +3531,6 @@
                 grid.innerHTML = cells.join('');
                 $('strip-range-label').textContent = `${firstLabel} — сегодня`;
 
-                // Обновляем кнопку «Сегодня спал(а) спокойно»
                 const todayKey = getDateKey();
                 const calmBtn = $('calm-night-btn');
                 const todayCalm = state.calmNights.includes(todayKey);
@@ -3883,7 +3558,6 @@
                 const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
                 const weekItems = state.thoughts.filter(t => t.createdAt >= cutoff);
 
-                // Считаем спокойные ночи за последние 7 дней
                 let calmCount7 = 0;
                 const now = new Date();
                 for (let i = 0; i < 7; i++) {
@@ -3894,25 +3568,8 @@
                 if (weekItems.length === 0) {
                     return `Денис, привет! Сводка из «Сейфа ночных мыслей» за последние 7 дней:\n\n• Спокойных ночей отмечено: ${calmCount7} из 7\n• Ночных тревожных записей за неделю не было.`;
                 }
-                    cells.push(`<div class="night-pill ${cls}" title="${title}"></div>`);
-                }
-                grid.innerHTML = cells.join('');
-                $('strip-range-label').textContent = `${firstLabel} — сегодня`;
-            }
 
-            function buildWeeklySummaryText() {
-                const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
-                const weekItems = state.thoughts.filter(t => t.createdAt >= cutoff);
-
-                if (weekItems.length === 0) {
-                    return 'Денис, привет! Сводка из «Сейфа ночных мыслей» за последние 7 дней:\n\nЗа эту неделю ночных записей не было — ночи прошли спокойно.';
-                }
-
-                const uniqueDays = new Set(weekItems.map(t => {
-                    const d = new Date(t.createdAt);
-                    return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-                })).size;
-
+                const uniqueDays = new Set(weekItems.map(t => getDateKey(new Date(t.createdAt)))).size;
                 const avgNight = (weekItems.reduce((a, t) => a + t.nightAnxiety, 0) / weekItems.length).toFixed(1);
                 const withMorning = weekItems.filter(t => typeof t.morningAnxiety === 'number');
                 const avgMorning = withMorning.length
@@ -3947,7 +3604,6 @@
                         lines.push(`${idx + 1}. ${body} (${t.nightAnxiety}/10 → ${typeof t.morningAnxiety === 'number' ? t.morningAnxiety : '—'}/10)`);
                     });
                 }
-
                 return lines.join('\n');
             }
 
@@ -4027,7 +3683,6 @@
                         </div>
                     `).join('');
                 }
-
                 $('demo-clear-wrap').classList.toggle('hidden', !state.thoughts.some(t => t.isDemo));
             }
 
@@ -4098,8 +3753,7 @@
                     else if (t.status === 'session') statusBadge = '<span class="badge badge-gold">На сессию</span>';
 
                     const sessionBadge = t.forSession && t.status !== 'session'
-                        ? '<span class="badge badge-gold">На сессию с Денисом</span>'
-                        : '';
+                        ? '<span class="badge badge-gold">На сессию с Денисом</span>' : '';
 
                     if (locked) {
                         return `
@@ -4108,17 +3762,11 @@
                                     <span>${formatCreatedLabel(t.createdAt)}</span>
                                     <div style="display:flex;align-items:center;gap:6px;">
                                         <span class="badge ${cat.cls}">${cat.label}</span>
-                                        <button type="button" data-del="${t.id}" style="color:var(--muted);padding:4px 6px;" title="Удалить">✕</button>
+                                        <button type="button" data-del="${t.id}" style="color:var(--muted);padding:4px 6px;">✕</button>
                                     </div>
                                 </div>
                                 <div class="locked-box">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                    </svg>
-                                    <div style="font-size:13px;font-weight:600;color:var(--gold);" data-countdown="${t.id}">
-                                        ${formatUnlockCountdown(t.unlockAt)}
-                                    </div>
+                                    <div style="font-size:13px;font-weight:600;color:var(--gold);">${formatUnlockCountdown(t.unlockAt)}</div>
                                     <div style="font-size:12px;color:var(--muted);">Мысль в сейфе. Сейчас можно спокойно спать.</div>
                                     <button type="button" class="early-btn" data-early="${t.id}">Открыть досрочно</button>
                                 </div>
@@ -4135,7 +3783,7 @@
                                 <span>${formatCreatedLabel(t.createdAt)}${t.isDemo ? ' · демо' : ''}</span>
                                 <div style="display:flex;align-items:center;gap:6px;">
                                     <span class="badge ${cat.cls}">${cat.label}</span>
-                                    <button type="button" data-del="${t.id}" style="color:var(--muted);padding:4px 6px;" title="Удалить">✕</button>
+                                    <button type="button" data-del="${t.id}" style="color:var(--muted);padding:4px 6px;">✕</button>
                                 </div>
                             </div>
                             ${(statusBadge || sessionBadge) ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">${statusBadge}${sessionBadge}</div>` : ''}
@@ -4161,11 +3809,11 @@
                                     ${t.status ? `
                                         <button type="button" class="shred-btn" data-shred="${t.id}">
                                             <span class="shred-fill"></span>
-                                            <span class="shred-label">Удерживай, чтобы уничтожить</span>
+                                            <span class="shred-label">Удерживай (Шредер)</span>
                                         </button>
                                     ` : ''}
                                     <button type="button" class="review-btn" data-review="${t.id}">
-                                        ${t.status ? 'Изменить разбор' : 'Разобрать при свете дня'}
+                                        ${t.status ? 'Изменить разбор' : 'Разобрать утром'}
                                     </button>
                                 </div>
                             </div>
@@ -4173,14 +3821,10 @@
                     `;
                 }).join('');
 
-                // Подгружаем аудио из IndexedDB в кастомные плееры
                 listEl.querySelectorAll('[data-audio-mount]').forEach(async (el) => {
                     const url = await getAudioUrl(el.dataset.audioMount);
-                    if (url) {
-                        mountCustomAudioPlayer(el, url, Number(el.dataset.audioDur) || 1);
-                    } else {
-                        el.innerHTML = '<div style="font-size:11.5px;color:var(--muted);">Аудиозапись недоступна</div>';
-                    }
+                    if (url) mountCustomAudioPlayer(el, url, Number(el.dataset.audioDur) || 1);
+                    else el.innerHTML = '<div style="font-size:11.5px;color:var(--muted);">Аудиозапись недоступна</div>';
                 });
 
                 listEl.querySelectorAll('[data-del]').forEach(btn => {
@@ -4211,7 +3855,6 @@
                     });
                 });
 
-                // Шредер с удержанием 1.5 сек
                 listEl.querySelectorAll('[data-shred]').forEach(btn => {
                     let holdTimer = null;
                     let vibeIv = null;
@@ -4224,23 +3867,15 @@
                         clearInterval(vibeIv);
                         holdTimer = null;
                         vibeIv = null;
-                        if (fill) {
-                            fill.style.transition = 'width 0.15s ease';
-                            fill.style.width = '0%';
-                        }
+                        if (fill) { fill.style.transition = 'width 0.15s ease'; fill.style.width = '0%'; }
                     };
 
                     const startHold = (e) => {
                         e.preventDefault();
                         if (holdTimer) return;
                         haptic.light();
-                        if (fill) {
-                            fill.style.transition = 'width 1.5s linear';
-                            fill.style.width = '100%';
-                        }
-                        vibeIv = setInterval(() => {
-                            try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
-                        }, 300);
+                        if (fill) { fill.style.transition = 'width 1.5s linear'; fill.style.width = '100%'; }
+                        vibeIv = setInterval(() => { try { navigator.vibrate && navigator.vibrate(15); } catch (err) {} }, 300);
 
                         holdTimer = setTimeout(() => {
                             clearInterval(vibeIv);
@@ -4276,6 +3911,161 @@
                 });
             }
 
+            // Досрочное открытие
+            const closeEarly = () => { state.pendingEarlyId = null; $('early-confirm-modal').classList.add('hidden'); };
+            $('early-cancel-x').addEventListener('click', closeEarly);
+            $('early-confirm-no').addEventListener('click', closeEarly);
+            $('early-confirm-yes').addEventListener('click', () => {
+                const t = state.thoughts.find(x => x.id === state.pendingEarlyId);
+                if (t) {
+                    t.unlockedEarly = true;
+                    saveThoughts(state.thoughts);
+                    haptic.medium();
+                    renderVault();
+                }
+                closeEarly();
+            });
+
+            // 4-шаговый утренний разбор
+            async function openReviewModal(id) {
+                const t = state.thoughts.find(x => x.id === id);
+                if (!t) return;
+                stopActiveCustomAudio();
+                state.reviewId = id;
+                state.reviewDraft = {
+                    status: t.status || 'deflated',
+                    cbtFact: t.cbtFact || '',
+                    cbtAction: t.cbtAction || '',
+                    morningAnxiety: typeof t.morningAnxiety === 'number' ? t.morningAnxiety : Math.max(1, Math.min(4, t.nightAnxiety - 3)),
+                    forSession: Boolean(t.forSession)
+                };
+
+                $('review-quote').textContent = t.text ? `«${t.text}»` : '[Голосовая заметка]';
+                const audWrap = $('review-audio-wrap');
+                const audPlayer = $('review-audio-player');
+                audPlayer.innerHTML = '';
+                if (t.hasAudio) {
+                    const url = await getAudioUrl(t.id);
+                    if (url) {
+                        mountCustomAudioPlayer(audPlayer, url, t.audioDuration || 1);
+                        audWrap.classList.remove('hidden');
+                    } else audWrap.classList.add('hidden');
+                } else audWrap.classList.add('hidden');
+
+                $('review-morning-slider').value = String(state.reviewDraft.morningAnxiety);
+                $('review-action-input').value = state.reviewDraft.cbtAction;
+                $('review-session-checkbox').checked = state.reviewDraft.forSession;
+                syncReviewUI(t.nightAnxiety);
+                $('review-modal').classList.remove('hidden');
+            }
+
+            function syncReviewUI(nightAnx) {
+                const m = state.reviewDraft.morningAnxiety;
+                $('review-morning-val').textContent = String(m);
+                const diff = nightAnx - m;
+                $('review-compare-hint').textContent = diff > 0
+                    ? `Ночью было ${nightAnx}/10 — тревога снизилась на ${diff} б.`
+                    : `Ночью было ${nightAnx}/10`;
+
+                document.querySelectorAll('#review-modal .status-btn').forEach(btn => {
+                    btn.className = 'status-btn';
+                    if (btn.dataset.status === state.reviewDraft.status) {
+                        if (btn.dataset.status === 'deflated') btn.classList.add('active-sage');
+                        else if (btn.dataset.status === 'worries') btn.classList.add('active-rose');
+                        else btn.classList.add('active-gold');
+                    }
+                });
+
+                document.querySelectorAll('#review-modal .fact-chip').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.fact === state.reviewDraft.cbtFact);
+                });
+            }
+
+            $('review-morning-slider').addEventListener('input', (e) => {
+                state.reviewDraft.morningAnxiety = Number(e.target.value);
+                const t = state.thoughts.find(x => x.id === state.reviewId);
+                syncReviewUI(t ? t.nightAnxiety : 7);
+            });
+
+            document.querySelectorAll('#review-modal .status-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.select();
+                    state.reviewDraft.status = btn.dataset.status;
+                    if (btn.dataset.status === 'session') {
+                        state.reviewDraft.forSession = true;
+                        $('review-session-checkbox').checked = true;
+                    }
+                    const t = state.thoughts.find(x => x.id === state.reviewId);
+                    syncReviewUI(t ? t.nightAnxiety : 7);
+                });
+            });
+
+            document.querySelectorAll('#review-modal .fact-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    haptic.select();
+                    state.reviewDraft.cbtFact = btn.dataset.fact;
+                    const t = state.thoughts.find(x => x.id === state.reviewId);
+                    syncReviewUI(t ? t.nightAnxiety : 7);
+                });
+            });
+
+            $('review-close-btn').addEventListener('click', () => {
+                stopActiveCustomAudio();
+                $('review-modal').classList.add('hidden');
+            });
+
+            $('review-save-btn').addEventListener('click', () => {
+                const t = state.thoughts.find(x => x.id === state.reviewId);
+                if (t) {
+                    t.morningAnxiety = state.reviewDraft.morningAnxiety;
+                    t.status = state.reviewDraft.status;
+                    t.cbtFact = state.reviewDraft.cbtFact;
+                    t.cbtAction = $('review-action-input').value.trim();
+                    t.forSession = $('review-session-checkbox').checked;
+                    saveThoughts(state.thoughts);
+                    haptic.success();
+                    renderVault();
+                    showToast('Разбор сохранён');
+                }
+                stopActiveCustomAudio();
+                $('review-modal').classList.add('hidden');
+            });
+
+            /* =========================================================
+               10. ВКЛАДКА 3: ЯКОРЯ, PIN, ПИСЬМО СЕБЕ, ШЕРИНГ, ФИДБЭК
+               ========================================================= */
+            function renderAnchorOptions() {
+                const list = $('anchor-options-list');
+                const items = ANCHOR_PHRASES.map((phrase, idx) => `
+                    <button type="button" class="anchor-option ${state.anchorIdx === idx ? 'active' : ''}" data-aidx="${idx}">
+                        «${phrase}»
+                    </button>
+                `);
+                items.push(`
+                    <button type="button" class="anchor-option ${state.anchorIdx === 'custom' ? 'active' : ''}" data-aidx="custom">
+                        ${state.anchorCustom ? `Своя фраза: «${escapeHTML(state.anchorCustom)}»` : 'Написать свою фразу...'}
+                    </button>
+                `);
+                list.innerHTML = items.join('');
+                $('custom-anchor-wrap').classList.toggle('hidden', state.anchorIdx !== 'custom');
+
+                list.querySelectorAll('.anchor-option').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        haptic.select();
+                        const v = btn.dataset.aidx;
+                        state.anchorIdx = v === 'custom' ? 'custom' : Number(v);
+                        safeLS.set(LS_ANCHOR_IDX, String(state.anchorIdx));
+                        renderAnchorOptions();
+                        if (state.anchorIdx === 'custom') {
+                            $('custom-anchor-input').value = state.anchorCustom;
+                            $('custom-anchor-input').focus();
+                        } else {
+                            showToast('Фраза-якорь обновлена');
+                        }
+                    });
+                });
+            }
+
             $('save-custom-anchor-btn').addEventListener('click', () => {
                 const txt = $('custom-anchor-input').value.trim();
                 if (!txt) { showToast('Напиши фразу'); return; }
@@ -4289,7 +4079,6 @@
             });
             renderAnchorOptions();
 
-            // Настройка PIN-кода
             function syncPinSettingsUI() {
                 const hasPin = Boolean(state.pinCode);
                 $('pin-setting-switch').classList.toggle('on', hasPin);
@@ -4322,11 +4111,7 @@
 
             $('pin-setup-save').addEventListener('click', () => {
                 const val = $('pin-setup-input').value.replace(/\D/g, '');
-                if (val.length !== 4) {
-                    haptic.error();
-                    showToast('Нужно ровно 4 цифры');
-                    return;
-                }
+                if (val.length !== 4) { haptic.error(); showToast('Нужно ровно 4 цифры'); return; }
                 state.pinCode = val;
                 state.vaultUnlockedSession = false;
                 safeLS.set(LS_PIN, val);
@@ -4335,10 +4120,7 @@
                 showToast('PIN-код сохранён');
             });
 
-            // Поделиться с другом
-            // =========================================================
-            // ПИСЬМО СЕБЕ НА НОЧЬ (НА ВКЛАДКЕ «ПСИХОЛОГ»)
-            // =========================================================
+            // Письмо себе на ночь
             function setSelfVoiceStatus(msg, isErr = false) {
                 const el = $('self-voice-status');
                 el.textContent = msg;
@@ -4347,9 +4129,7 @@
 
             async function syncSelfLetterUI() {
                 $('self-letter-text').value = state.selfLetter.text || '';
-                const hasAny = hasSelfLetter();
-                $('self-letter-clear-btn').classList.toggle('hidden', !hasAny);
-
+                $('self-letter-clear-btn').classList.toggle('hidden', !hasSelfLetter());
                 const preview = $('self-voice-preview');
                 const player = $('self-voice-player');
                 if (state.selfDraftUrl) {
@@ -4360,9 +4140,7 @@
                     if (url) {
                         mountCustomAudioPlayer(player, url, state.selfLetter.audioDuration || 1);
                         preview.classList.remove('hidden');
-                    } else {
-                        preview.classList.add('hidden');
-                    }
+                    } else preview.classList.add('hidden');
                 } else {
                     player.innerHTML = '';
                     preview.classList.add('hidden');
@@ -4383,9 +4161,7 @@
                     }
                 } catch (e) {}
                 try {
-                    if (cachedMicStream) {
-                        cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
-                    }
+                    if (cachedMicStream) cachedMicStream.getAudioTracks().forEach(t => { t.enabled = false; });
                 } catch (e) {}
             }
 
@@ -4401,7 +4177,6 @@
                     setSelfVoiceStatus('Браузер не поддерживает запись голоса. Напиши письмо текстом.', true);
                     return;
                 }
-
                 try {
                     let stream = null;
                     if (cachedMicStream && cachedMicStream.getAudioTracks().some(t => t.readyState === 'live')) {
@@ -4424,10 +4199,7 @@
                     const rec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
                     state.selfMediaRecorder = rec;
 
-                    rec.ondataavailable = (e) => {
-                        if (e.data && e.data.size > 0) state.selfAudioChunks.push(e.data);
-                    };
-
+                    rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) state.selfAudioChunks.push(e.data); };
                     rec.onstop = () => {
                         if (!state.selfAudioChunks.length) {
                             setSelfVoiceStatus('Запись пустая. Попробуй чуть дольше.', true);
@@ -4435,9 +4207,7 @@
                         }
                         const exactSec = Math.max(1, Math.round((Date.now() - state.selfRecStart) / 1000));
                         const blob = new Blob(state.selfAudioChunks, { type: rec.mimeType || 'audio/webm' });
-                        if (state.selfDraftUrl) {
-                            try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {}
-                        }
+                        if (state.selfDraftUrl) { try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {} }
                         state.selfDraftBlob = blob;
                         state.selfDraftUrl = URL.createObjectURL(blob);
                         state.selfDraftDuration = exactSec;
@@ -4458,10 +4228,7 @@
                     state.selfRecTimer = setInterval(() => {
                         const elapsed = Math.floor((Date.now() - state.selfRecStart) / 1000);
                         $('self-voice-timer').textContent = formatSec(elapsed);
-                        if (elapsed >= 30) {
-                            showToast('Лимит 30 секунд');
-                            stopSelfRecording();
-                        }
+                        if (elapsed >= 30) { showToast('Лимит 30 секунд'); stopSelfRecording(); }
                     }, 250);
                 } catch (err) {
                     stopSelfRecording();
@@ -4473,9 +4240,7 @@
             $('self-voice-del-btn').addEventListener('click', () => {
                 haptic.light();
                 stopActiveCustomAudio();
-                if (state.selfDraftUrl) {
-                    try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {}
-                }
+                if (state.selfDraftUrl) { try { URL.revokeObjectURL(state.selfDraftUrl); } catch (e) {} }
                 state.selfDraftBlob = null;
                 state.selfDraftUrl = null;
                 state.selfDraftDuration = 0;
@@ -4489,10 +4254,7 @@
             });
 
             $('self-letter-save-btn').addEventListener('click', async () => {
-                if (state.selfRecActive) {
-                    showToast('Сначала останови запись');
-                    return;
-                }
+                if (state.selfRecActive) { showToast('Сначала останови запись'); return; }
                 const txt = $('self-letter-text').value.trim();
                 let hasAudio = state.selfLetter.hasAudio;
                 let dur = state.selfLetter.audioDuration || 0;
@@ -4509,11 +4271,7 @@
                     state.selfDraftDuration = 0;
                 }
 
-                if (!txt && !hasAudio) {
-                    showToast('Напиши текст или запиши голос');
-                    return;
-                }
-
+                if (!txt && !hasAudio) { showToast('Напиши текст или запиши голос'); return; }
                 state.selfLetter = { text: txt, hasAudio, audioDuration: dur };
                 safeLS.set(LS_SELF_LETTER, JSON.stringify(state.selfLetter));
                 haptic.success();
@@ -4536,9 +4294,9 @@
                 syncSelfLetterUI();
                 showToast('Письмо удалено');
             });
-
             syncSelfLetterUI();
 
+            // Поделиться сейфом
             $('share-bot-btn').addEventListener('click', () => {
                 haptic.light();
                 const text = 'Держи «Сейф ночных мыслей» — помогает выгрузить тревожные мысли перед сном и спокойно уснуть';
@@ -4547,8 +4305,13 @@
                 showToast('Ссылка скопирована');
             });
 
-            // Обратная связь
+            // Модалка обратной связи (#баг / #идея)
             $('feedback-device-info').textContent = `Устройство: ${detectDevice()}`;
+            $('open-feedback-modal-btn').addEventListener('click', () => {
+                haptic.light();
+                $('feedback-modal').classList.remove('hidden');
+            });
+            $('feedback-close-btn').addEventListener('click', () => $('feedback-modal').classList.add('hidden'));
 
             document.querySelectorAll('.fb-type-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -4565,15 +4328,12 @@
             }
 
             $('feedback-send-btn').addEventListener('click', () => {
-                if (!$('feedback-text').value.trim()) {
-                    showToast('Напиши пару слов об ошибке или идее');
-                    $('feedback-text').focus();
-                    return;
-                }
+                if (!$('feedback-text').value.trim()) { showToast('Напиши пару слов об ошибке или идее'); $('feedback-text').focus(); return; }
                 const msg = buildFeedbackMsg();
                 copyText(msg);
                 haptic.success();
                 $('feedback-text').value = '';
+                $('feedback-modal').classList.add('hidden');
                 showToast('Открываю чат для отправки');
                 openTelegramUrl(`https://t.me/${PSY_USERNAME}?text=${encodeURIComponent(msg)}`);
             });
@@ -4586,7 +4346,7 @@
             });
 
             /* =========================================================
-               12. ОНБОРДИНГ (3 СЛАЙДА)
+               11. ОНБОРДИНГ (3 СЛАЙДА)
                ========================================================= */
             const onbSlides = [
                 {
@@ -4641,7 +4401,6 @@
 
             if (!safeLS.get(LS_ONBOARDING)) openOnboarding();
 
-            // Инициализация
             updateVaultBadge();
         });
     </script>
