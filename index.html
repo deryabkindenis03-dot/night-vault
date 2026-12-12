@@ -499,11 +499,182 @@
             font-size: 11.5px;
         }
 
-        audio {
+        /* Кастомный аудиоплеер с точным временем */
+        .custom-audio-player {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .cap-play-btn {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--btn-text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 0.12s;
+        }
+
+        .cap-play-btn:active {
+            transform: scale(0.92);
+        }
+
+        .cap-track-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .cap-progress-bar {
             width: 100%;
-            height: 36px;
-            border-radius: 8px;
-            color-scheme: dark;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cap-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: var(--gold);
+            transition: width 0.1s linear;
+        }
+
+        .cap-time {
+            font-size: 11px;
+            color: var(--slate);
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Адаптивная подсказка тревоги и SOS-плашка */
+        .anxiety-hint-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: var(--slate);
+            transition: all 0.2s;
+        }
+
+        .anxiety-hint-box.sos-alert {
+            background: var(--rose-soft);
+            border-color: rgba(227, 130, 122, 0.45);
+            color: var(--text);
+        }
+
+        .btn-sos-now {
+            margin-top: 9px;
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--rose);
+            color: var(--btn-text-dark);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-sos-now:active {
+            transform: scale(0.98);
+        }
+
+        /* Заземление 5-4-3-2-1 и SOS-протокол */
+        .grounding-circles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .g-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            color: var(--slate);
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+        }
+
+        .g-circle.done {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--btn-text-dark);
+            transform: scale(0.94);
+        }
+
+        .sos-big-card {
+            background: var(--bg-input);
+            border: 1px solid var(--gold-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sos-timer-num {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--gold);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .sos-phase-badge {
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            background: var(--gold-soft);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+        }
+
+        .sos-phase-badge.tense {
+            background: var(--rose-soft);
+            color: var(--rose);
+            border-color: var(--rose);
+        }
+
+        .sos-phase-badge.release {
+            background: var(--sage-soft);
+            color: var(--sage);
+            border-color: var(--sage);
         }
 
         /* Чипсы и время */
@@ -683,7 +854,7 @@
 
         .rhythm-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 6px;
             width: 100%;
         }
@@ -1581,7 +1752,7 @@
                                     <span style="color:var(--gold);font-weight:500;">Голосовая заметка готова</span>
                                     <button id="voice-delete-btn" type="button" style="color:var(--rose);font-size:12px;font-weight:500;">Удалить</button>
                                 </div>
-                                <audio id="voice-preview-audio" controls playsinline></audio>
+                                <div id="voice-preview-player"></div>
                             </div>
                         </div>
                     </div>
@@ -1608,6 +1779,10 @@
                             <span id="night-anxiety-desc" style="color:var(--gold);font-weight:500;">Сильная тревога</span>
                             <span>Очень тяжело</span>
                         </div>
+                        <div id="night-anxiety-hint" class="anxiety-hint-box"></div>
+                        <button id="sos-immediate-btn" class="btn-sos-now hidden" type="button">
+                            Помочь себе прямо сейчас
+                        </button>
                     </div>
 
                     <!-- Время открытия -->
@@ -1844,7 +2019,7 @@
     </div>
 
     <!-- =========================================================
-         МОДАЛКА 1: ЭКРАН ПОСЛЕ ЗАПИРАНИЯ + ИНСТРУМЕНТЫ СНА
+         МОДАЛКА 1: ЭКРАН ПОСЛЕ ЗАПИРАНИЯ + АДАПТИВНАЯ САМОПОМОЩЬ
          ========================================================= -->
     <div id="postlock-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
@@ -1853,34 +2028,32 @@
                 <button id="postlock-close-btn" class="icon-btn" type="button" aria-label="Закрыть">✕</button>
             </div>
 
-            <!-- Блок подтверждения с фразой-якорем -->
-            <div id="postlock-confirm-block" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;">
-                <div class="logo-box" style="width:52px;height:52px;border-radius:16px;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                </div>
-                <div id="postlock-countdown" style="font-size:13px;color:var(--slate);"></div>
+            <!-- Верхняя строка: обратный отсчёт + фраза-якорь (показывается после запирания) -->
+            <div id="postlock-anchor-wrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+                <div id="postlock-countdown" style="font-size:12.5px;color:var(--slate);"></div>
                 <div id="postlock-anchor-quote" class="anchor-quote"></div>
-
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
-                    <button id="postlock-show-breath" class="btn-secondary" type="button">Подышать</button>
-                    <button id="postlock-show-sound" class="btn-secondary" type="button">Дождь / шум</button>
-                </div>
-                <button id="postlock-done-btn" class="btn-primary" type="button">Готово, иду спать</button>
             </div>
 
-            <!-- Блок дыхания -->
+            <!-- Блок 1 (уровень 1–3): Мягкое завершение -->
+            <div id="postlock-calm-block" class="hidden" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;">
+                <button id="calm-rain-btn" class="btn-primary" type="button">Включить тихий дождь (10 мин) и спать</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+                    <button id="calm-show-breath" class="btn-secondary" type="button">Подышать</button>
+                    <button id="calm-show-ground" class="btn-secondary" type="button">Заземление</button>
+                </div>
+            </div>
+
+            <!-- Блок 2 (уровень 4–6 и общий): Дыхание -->
             <div id="sleep-breath-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span style="font-size:14px;font-weight:600;">Дыхание с закрытыми глазами</span>
-                    <span id="breath-counter" style="font-size:12px;color:var(--gold);">4–6 · 3 цикла</span>
+                    <span id="breath-counter" style="font-size:12px;color:var(--gold);">4–7–8 · 4 цикла</span>
                 </div>
                 <div class="rhythm-grid">
-                    <button type="button" class="rhythm-pill active" data-rhythm="3-exhale">3 спокойных выдоха</button>
-                    <button type="button" class="rhythm-pill" data-rhythm="4-7-8">4-7-8 для сна</button>
+                    <button type="button" class="rhythm-pill active" data-rhythm="4-7-8">4-7-8 для сна</button>
+                    <button type="button" class="rhythm-pill" data-rhythm="3-exhale">3 спокойных выдоха</button>
                     <button type="button" class="rhythm-pill" data-rhythm="box">Квадрат 4-4-4-4</button>
+                    <button type="button" class="rhythm-pill" data-rhythm="physio">Физиол. вздох</button>
                 </div>
                 <button id="breath-vibe-toggle" class="toggle-row" type="button" aria-pressed="true">
                     <span>Вибрация в ритм</span>
@@ -1890,15 +2063,83 @@
                     <div class="breath-ring"></div>
                     <div id="breath-circle" class="breath-circle">
                         <span id="breath-word" class="breath-word">Начать</span>
-                        <span id="breath-sec" class="breath-sec">3 цикла</span>
+                        <span id="breath-sec" class="breath-sec">4 цикла</span>
                     </div>
                 </div>
                 <p id="breath-subtext" style="font-size:12px;color:var(--slate);text-align:center;">Опусти плечи и расслабь челюсть</p>
                 <button id="breath-start-btn" class="btn-primary" type="button">Запустить дыхание</button>
-                <button id="switch-to-sound-btn" class="btn-secondary" type="button">Перейти к звуку дождя</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button id="switch-to-sound-btn" class="btn-secondary" type="button" style="font-size:12.5px;">Дождь / шум</button>
+                    <button id="switch-to-ground-btn" class="btn-secondary" type="button" style="font-size:12.5px;">5-4-3-2-1</button>
+                </div>
             </div>
 
-            <!-- Блок фонового звука -->
+            <!-- Блок 3 (уровень 7–8): Заземление «5-4-3-2-1» -->
+            <div id="sleep-grounding-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <button id="g-tab-54321" class="rhythm-pill active" type="button">Техника 5-4-3-2-1</button>
+                    <button id="g-tab-physio" class="rhythm-pill" type="button">Физиол. вздох</button>
+                </div>
+                <div class="sos-big-card">
+                    <span id="g-step-badge" class="badge badge-gold">Шаг 1 из 5</span>
+                    <div id="g-step-title" style="font-size:16px;font-weight:600;">Назови 5 вещей, которые видишь вокруг</div>
+                    <div id="g-step-hint" style="font-size:12.5px;color:var(--muted);">Нажимай на кружки по очереди, просто замечая предметы</div>
+                    <div id="g-circles" class="grounding-circles"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button id="g-reset-btn" class="btn-secondary" type="button" style="font-size:12.5px;">Сначала</button>
+                    <button id="g-to-sound-btn" class="btn-secondary" type="button" style="font-size:12.5px;">Дождь / шум</button>
+                </div>
+            </div>
+
+            <!-- Блок 4 (уровень 9–10): SOS-протокол «Стоп-кран» -->
+            <div id="sleep-sos-block" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <!-- Шаг 1: Холод -->
+                <div id="sos-step-1" class="sos-big-card">
+                    <span class="badge badge-rose">SOS · Шаг 1 из 3</span>
+                    <div style="font-size:18px;font-weight:700;">Холод</div>
+                    <p style="font-size:13.5px;color:var(--slate);line-height:1.5;">
+                        Умойся прохладной водой или приложи что-то холодное к щекам и запястьям на 30 секунд. Это физически тормозит пульс.
+                    </p>
+                    <div id="sos-cold-timer" class="sos-timer-num">00:30</div>
+                    <div style="display:flex;gap:8px;width:100%;">
+                        <button id="sos-cold-start-btn" class="btn-secondary" type="button">Старт 30 сек</button>
+                        <button id="sos-to-step2-btn" class="btn-primary" type="button">Готово, дальше</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 2: Сброс зажима -->
+                <div id="sos-step-2" class="sos-big-card hidden">
+                    <span class="badge badge-rose">SOS · Шаг 2 из 3</span>
+                    <div style="font-size:18px;font-weight:700;">Сброс зажима</div>
+                    <p style="font-size:13.5px;color:var(--slate);line-height:1.5;">
+                        Сожми кулаки и подними плечи изо всех сил на 5 сек, затем резко брось и расслабься на 5 сек (3 цикла).
+                    </p>
+                    <div id="sos-tense-badge" class="sos-phase-badge">Готовность</div>
+                    <div id="sos-tense-timer" class="sos-timer-num">5</div>
+                    <div id="sos-tense-cycle" style="font-size:12px;color:var(--muted);">Цикл 0 / 3</div>
+                    <div style="display:flex;gap:8px;width:100%;">
+                        <button id="sos-tense-start-btn" class="btn-primary" type="button">Старт (3 цикла)</button>
+                        <button id="sos-to-step3-btn" class="btn-secondary" type="button">Дальше</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 3: Опора -->
+                <div id="sos-step-3" class="sos-big-card hidden">
+                    <span class="badge badge-sage">SOS · Шаг 3 из 3</span>
+                    <div style="font-size:18px;font-weight:700;">Опора</div>
+                    <p style="font-size:13.5px;color:var(--slate);line-height:1.5;">
+                        Сделай 3 медленных, длинных выдоха. Почувствуй опору под спиной или ногами. Стало ли чуть легче?
+                    </p>
+                    <button id="sos-easier-btn" class="btn-primary" type="button">Да, стало легче (дождь / спать)</button>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+                        <button id="sos-repeat-btn" class="btn-secondary" type="button" style="font-size:12.5px;">Ещё один круг</button>
+                        <button id="sos-write-psy-btn" class="btn-secondary" type="button" style="font-size:12.5px;">Написать Денису</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок 5: Фоновый звук -->
             <div id="sleep-sound-block" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <span style="font-size:14px;font-weight:600;">Фоновый звук на 10 минут</span>
@@ -1918,6 +2159,9 @@
                 </div>
                 <button id="switch-to-breath-btn" class="btn-secondary" type="button">Перейти к дыханию</button>
             </div>
+
+            <!-- Всегда доступная кнопка выхода -->
+            <button id="postlock-done-btn" class="btn-ghost" type="button" style="width:100%;margin-top:2px;">Пропустить и лечь спать</button>
         </div>
     </div>
 
@@ -1967,7 +2211,7 @@
 
             <div id="review-quote" class="quote-box"></div>
             <div id="review-audio-wrap" class="hidden">
-                <audio id="review-audio" controls playsinline></audio>
+                <div id="review-audio-player"></div>
             </div>
 
             <!-- Шаг 1: Утренняя тревога + статус -->
@@ -2320,6 +2564,111 @@
             }
 
             /* =========================================================
+               2.1 КАСТОМНЫЙ МИНИ-ПЛЕЕР С ТОЧНЫМ ВРЕМЕНЕМ (БЕЗ Infinity/NaN)
+               ========================================================= */
+            let activeCustomAudio = null;
+
+            function stopActiveCustomAudio() {
+                if (activeCustomAudio) {
+                    try { activeCustomAudio.pause(); } catch (e) {}
+                    activeCustomAudio = null;
+                }
+            }
+
+            function mountCustomAudioPlayer(container, srcUrl, savedDurationSec) {
+                if (!container) return;
+                container.innerHTML = '';
+                const safeSaved = Math.max(1, Math.round(Number(savedDurationSec) || 1));
+
+                const wrap = document.createElement('div');
+                wrap.className = 'custom-audio-player';
+
+                const playBtn = document.createElement('button');
+                playBtn.type = 'button';
+                playBtn.className = 'cap-play-btn';
+                playBtn.setAttribute('aria-label', 'Воспроизвести');
+                playBtn.textContent = '▶';
+
+                const trackWrap = document.createElement('div');
+                trackWrap.className = 'cap-track-wrap';
+
+                const bar = document.createElement('div');
+                bar.className = 'cap-progress-bar';
+
+                const fill = document.createElement('div');
+                fill.className = 'cap-progress-fill';
+                bar.appendChild(fill);
+
+                const timeRow = document.createElement('div');
+                timeRow.className = 'cap-time';
+                const curEl = document.createElement('span');
+                const totEl = document.createElement('span');
+                curEl.textContent = '00:00';
+                totEl.textContent = formatSec(safeSaved);
+                timeRow.appendChild(curEl);
+                timeRow.appendChild(totEl);
+
+                trackWrap.appendChild(bar);
+                trackWrap.appendChild(timeRow);
+                wrap.appendChild(playBtn);
+                wrap.appendChild(trackWrap);
+                container.appendChild(wrap);
+
+                const audio = new Audio();
+                audio.preload = 'metadata';
+                audio.src = srcUrl;
+
+                const getTotal = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : safeSaved);
+
+                const syncUI = () => {
+                    const total = getTotal();
+                    const cur = Math.min(audio.currentTime || 0, total);
+                    const pct = total > 0 ? Math.min(100, (cur / total) * 100) : 0;
+                    fill.style.width = `${pct}%`;
+                    curEl.textContent = formatSec(Math.floor(cur));
+                    totEl.textContent = formatSec(Math.round(total));
+                };
+
+                audio.addEventListener('loadedmetadata', syncUI);
+                audio.addEventListener('timeupdate', syncUI);
+                audio.addEventListener('pause', () => {
+                    playBtn.textContent = '▶';
+                });
+                audio.addEventListener('play', () => {
+                    playBtn.textContent = '⏸';
+                });
+                audio.addEventListener('ended', () => {
+                    playBtn.textContent = '▶';
+                    fill.style.width = '0%';
+                    curEl.textContent = '00:00';
+                    if (activeCustomAudio === audio) activeCustomAudio = null;
+                });
+
+                playBtn.addEventListener('click', () => {
+                    haptic.select();
+                    if (audio.paused) {
+                        if (activeCustomAudio && activeCustomAudio !== audio) {
+                            try { activeCustomAudio.pause(); } catch (e) {}
+                        }
+                        activeCustomAudio = audio;
+                        audio.play().catch(() => showToast('Не удалось воспроизвести запись'));
+                    } else {
+                        audio.pause();
+                    }
+                });
+
+                bar.addEventListener('click', (e) => {
+                    const rect = bar.getBoundingClientRect();
+                    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    const total = getTotal();
+                    try {
+                        audio.currentTime = ratio * total;
+                        syncUI();
+                    } catch (err) {}
+                });
+            }
+
+            /* =========================================================
                3. РЕЖИМ «СУМЕРКИ»
                ========================================================= */
             function applyTwilight(enabled) {
@@ -2423,12 +2772,16 @@
                 recordedBlob: null,
                 recordedUrl: null,
                 recordedDuration: 0,
-                recordSec: 0,
+                recStartTime: 0,
                 recordTimer: null,
-                breathRhythm: '3-exhale',
+                breathRhythm: '4-7-8',
                 breathVibe: true,
                 breathActive: false,
                 breathTimers: [],
+                groundStepIdx: 0,
+                groundTapped: 0,
+                sosTimers: [],
+                sosRunning: false,
                 reviewId: null,
                 reviewDraft: { status: null, cbtFact: '', cbtAction: '', morningAnxiety: 3, forSession: false },
                 feedbackType: 'bug',
@@ -2577,15 +2930,14 @@
             }
 
             function clearVoiceDraft() {
+                stopActiveCustomAudio();
                 if (state.recordedUrl) {
                     try { URL.revokeObjectURL(state.recordedUrl); } catch (e) {}
                 }
                 state.recordedBlob = null;
                 state.recordedUrl = null;
                 state.recordedDuration = 0;
-                const audio = $('voice-preview-audio');
-                audio.pause();
-                audio.removeAttribute('src');
+                $('voice-preview-player').innerHTML = '';
                 $('voice-preview').classList.add('hidden');
                 setVoiceStatus('Голосовая заметка до 3 минут (хранится локально)');
             }
@@ -2631,7 +2983,7 @@
                     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                     state.mediaStream = stream;
                     state.audioChunks = [];
-                    state.recordSec = 0;
+                    state.recStartTime = Date.now();
 
                     const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
                     let opts;
@@ -2652,13 +3004,14 @@
                             setVoiceStatus('Запись получилась пустой. Попробуй сказать чуть дольше.', true);
                             return;
                         }
+                        const exactSec = Math.max(1, Math.round((Date.now() - state.recStartTime) / 1000));
                         const blob = new Blob(state.audioChunks, { type: rec.mimeType || 'audio/webm' });
                         state.recordedBlob = blob;
                         state.recordedUrl = URL.createObjectURL(blob);
-                        state.recordedDuration = Math.max(1, state.recordSec);
-                        $('voice-preview-audio').src = state.recordedUrl;
+                        state.recordedDuration = exactSec;
+                        mountCustomAudioPlayer($('voice-preview-player'), state.recordedUrl, exactSec);
                         $('voice-preview').classList.remove('hidden');
-                        setVoiceStatus(`Записано (${formatSec(state.recordedDuration)}). Можно переслушать и запереть.`);
+                        setVoiceStatus(`Записано (${formatSec(exactSec)}). Можно переслушать и запереть.`);
                         haptic.success();
                     };
 
@@ -2673,25 +3026,33 @@
                     setVoiceStatus('Идёт запись — говори спокойно...');
 
                     state.recordTimer = setInterval(() => {
-                        state.recordSec++;
-                        $('voice-timer').textContent = formatSec(state.recordSec);
-                        if (state.recordSec >= 180) {
+                        const elapsed = Math.floor((Date.now() - state.recStartTime) / 1000);
+                        $('voice-timer').textContent = formatSec(elapsed);
+                        if (elapsed >= 180) {
                             showToast('Достигнут лимит 3 минуты');
                             stopVoiceRecording();
                         }
-                    }, 1000);
+                    }, 250);
                 } catch (err) {
-                    if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
-                        setVoiceStatus('Доступ к микрофону запрещён в настройках телефона или браузера.', true);
+                    stopVoiceRecording();
+                    const name = err && err.name ? err.name : '';
+                    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+                        setVoiceStatus('Доступ к микрофону запрещён. Разреши его в настройках или напиши текстом.', true);
+                    } else if (name === 'NotFoundError') {
+                        setVoiceStatus('Микрофон не найден. Напиши мысль текстом.', true);
                     } else {
-                        setVoiceStatus('Не удалось включить микрофон. Напиши мысль текстом.', true);
+                        setVoiceStatus('Не удалось включить микрофон. Попробуй написать текстом.', true);
                     }
+                    haptic.error();
                 }
             });
 
-            $('voice-delete-btn').addEventListener('click', () => { haptic.light(); clearVoiceDraft(); });
+            $('voice-delete-btn').addEventListener('click', () => {
+                haptic.light();
+                clearVoiceDraft();
+            });
 
-            // Категории
+            // Категории мыслей
             document.querySelectorAll('.category-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
                     haptic.select();
@@ -2700,17 +3061,47 @@
                 });
             });
 
-            // Ползунок тревоги
+            // Ползунок тревоги с адаптивной подсказкой и SOS-кнопкой
             const nightSlider = $('night-anxiety-slider');
             function updateNightAnxiety(val) {
                 $('night-anxiety-val').textContent = String(val);
                 const desc = $('night-anxiety-desc');
-                if (val <= 3) { desc.textContent = 'Спокойно'; desc.style.color = 'var(--sage)'; }
-                else if (val <= 6) { desc.textContent = 'Заметное напряжение'; desc.style.color = 'var(--slate)'; }
-                else { desc.textContent = 'Сильная тревога'; desc.style.color = val >= 9 ? 'var(--rose)' : 'var(--gold)'; }
+                const hint = $('night-anxiety-hint');
+                const sosBtn = $('sos-immediate-btn');
+
+                if (val <= 3) {
+                    desc.textContent = 'Спокойно';
+                    desc.style.color = 'var(--sage)';
+                    hint.textContent = 'Спокойное состояние. После запирания можно просто включить тихий дождь и лечь спать.';
+                    hint.classList.remove('sos-alert');
+                    sosBtn.classList.add('hidden');
+                } else if (val <= 6) {
+                    desc.textContent = 'Заметное напряжение';
+                    desc.style.color = 'var(--slate)';
+                    hint.textContent = 'Помогу снизить обороты: после запирания предложу дыхание 4-7-8.';
+                    hint.classList.remove('sos-alert');
+                    sosBtn.classList.add('hidden');
+                } else if (val <= 8) {
+                    desc.textContent = 'Сильная тревога';
+                    desc.style.color = 'var(--gold)';
+                    hint.textContent = 'В голове сейчас шумно. После запирания открою заземление «5-4-3-2-1» или физиологический вздох.';
+                    hint.classList.remove('sos-alert');
+                    sosBtn.classList.add('hidden');
+                } else {
+                    desc.textContent = 'Очень сильная тревога';
+                    desc.style.color = 'var(--rose)';
+                    hint.textContent = 'Вижу, что сейчас очень тяжело. После запирания открою быстрый SOS-сброс.';
+                    hint.classList.add('sos-alert');
+                    sosBtn.classList.remove('hidden');
+                }
             }
             nightSlider.addEventListener('input', (e) => updateNightAnxiety(Number(e.target.value)));
             updateNightAnxiety(Number(nightSlider.value));
+
+            $('sos-immediate-btn').addEventListener('click', () => {
+                haptic.medium();
+                openPostLockModal('sos', '', false);
+            });
 
             // Время открытия
             function applyUnlockHour(hour) {
@@ -2779,29 +3170,57 @@
                 input.value = '';
                 clearVoiceDraft();
 
-                openPostLockModal('confirm', formatUnlockCountdown(unlockAt));
+                const anx = newThought.nightAnxiety;
+                const cd = formatUnlockCountdown(unlockAt);
+                if (anx <= 3) {
+                    openPostLockModal('calm', cd, true);
+                } else if (anx <= 6) {
+                    selectBreathRhythm('4-7-8');
+                    openPostLockModal('breath', cd, true);
+                } else if (anx <= 8) {
+                    openPostLockModal('grounding', cd, true);
+                } else {
+                    openPostLockModal('sos', cd, true);
+                }
             });
 
             $('open-sleep-tools-btn').addEventListener('click', () => {
                 haptic.light();
-                openPostLockModal('breath');
+                openPostLockModal('breath', '', false);
             });
 
             /* =========================================================
-               8. МОДАЛКА ПОСЛЕ ЗАПИРАНИЯ + ДЫХАНИЕ + ЗВУК
+               8. МОДАЛКА АДАПТИВНОЙ САМОПОМОЩИ + ДЫХАНИЕ + 5-4-3-2-1 + SOS + ЗВУК
                ========================================================= */
-            function openPostLockModal(mode, countdownText = '') {
+            function openPostLockModal(mode, countdownText = '', showAnchor = false) {
                 stopBreathing();
-                $('postlock-confirm-block').classList.toggle('hidden', mode !== 'confirm');
-                $('sleep-breath-block').classList.toggle('hidden', mode !== 'breath');
-                $('sleep-sound-block').classList.toggle('hidden', mode !== 'sound');
+                stopSosTimers();
 
-                if (mode === 'confirm') {
-                    $('postlock-modal-title').textContent = 'Мысль заперта в сейфе';
+                const anchorWrap = $('postlock-anchor-wrap');
+                if (showAnchor) {
                     $('postlock-countdown').textContent = countdownText;
                     $('postlock-anchor-quote').textContent = `«${getActiveAnchorPhrase()}»`;
+                    anchorWrap.classList.remove('hidden');
+                } else {
+                    anchorWrap.classList.add('hidden');
+                }
+
+                $('postlock-calm-block').classList.toggle('hidden', mode !== 'calm');
+                $('sleep-breath-block').classList.toggle('hidden', mode !== 'breath');
+                $('sleep-grounding-block').classList.toggle('hidden', mode !== 'grounding');
+                $('sleep-sos-block').classList.toggle('hidden', mode !== 'sos');
+                $('sleep-sound-block').classList.toggle('hidden', mode !== 'sound');
+
+                if (mode === 'calm') {
+                    $('postlock-modal-title').textContent = 'Мысль в сейфе';
                 } else if (mode === 'breath') {
-                    $('postlock-modal-title').textContent = 'Дыхание перед сном';
+                    $('postlock-modal-title').textContent = showAnchor ? 'Снижаем обороты' : 'Дыхание перед сном';
+                } else if (mode === 'grounding') {
+                    $('postlock-modal-title').textContent = 'Заземление «5-4-3-2-1»';
+                    resetGrounding();
+                } else if (mode === 'sos') {
+                    $('postlock-modal-title').textContent = 'SOS-протокол «Стоп-кран»';
+                    showSosStep(1);
                 } else {
                     $('postlock-modal-title').textContent = 'Звук для сна';
                 }
@@ -2810,6 +3229,7 @@
 
             function closePostLockModal() {
                 stopBreathing();
+                stopSosTimers();
                 $('postlock-modal').classList.add('hidden');
             }
 
@@ -2819,21 +3239,20 @@
                 closePostLockModal();
                 showToast('Спокойной ночи');
             });
-            $('postlock-show-breath').addEventListener('click', () => { haptic.select(); openPostLockModal('breath'); });
-            $('postlock-show-sound').addEventListener('click', () => { haptic.select(); openPostLockModal('sound'); });
-            $('switch-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound'); });
-            $('switch-to-breath-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('breath'); });
 
-            // Дыхание
+            $('calm-rain-btn').addEventListener('click', () => {
+                startAmbient('rain');
+                closePostLockModal();
+                showToast('Тихий дождь включён на 10 минут');
+            });
+            $('calm-show-breath').addEventListener('click', () => { haptic.select(); openPostLockModal('breath', '', false); });
+            $('calm-show-ground').addEventListener('click', () => { haptic.select(); openPostLockModal('grounding', '', false); });
+            $('switch-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound', '', false); });
+            $('switch-to-ground-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('grounding', '', false); });
+            $('switch-to-breath-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('breath', '', false); });
+
+            // Дыхание (4 ритма, включая Физиологический вздох)
             const RHYTHMS = {
-                '3-exhale': {
-                    label: '4–6 · 3 цикла',
-                    cycles: 3,
-                    phases: [
-                        { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Мягкий вдох через нос', vibe: 'light' },
-                        { name: 'Выдох', sec: 6, scale: 0.86, hint: 'Длинный выдох — отпускай напряжение', vibe: 'double' }
-                    ]
-                },
                 '4-7-8': {
                     label: '4–7–8 · 4 цикла',
                     cycles: 4,
@@ -2841,6 +3260,14 @@
                         { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Спокойный вдох носом', vibe: 'light' },
                         { name: 'Задержка', sec: 7, scale: 1.38, hint: 'Мягко удерживай воздух', vibe: 'select' },
                         { name: 'Выдох', sec: 8, scale: 0.85, hint: 'Медленный плавный выдох', vibe: 'double' }
+                    ]
+                },
+                '3-exhale': {
+                    label: '4–6 · 3 цикла',
+                    cycles: 3,
+                    phases: [
+                        { name: 'Вдох', sec: 4, scale: 1.38, hint: 'Мягкий вдох через нос', vibe: 'light' },
+                        { name: 'Выдох', sec: 6, scale: 0.86, hint: 'Длинный выдох — отпускай напряжение', vibe: 'double' }
                     ]
                 },
                 'box': {
@@ -2852,8 +3279,25 @@
                         { name: 'Выдох', sec: 4, scale: 0.86, hint: 'Ровный выдох', vibe: 'double' },
                         { name: 'Пауза', sec: 4, scale: 0.86, hint: 'Отдых перед вдохом', vibe: 'select' }
                     ]
+                },
+                'physio': {
+                    label: '2+1–6 · 5 циклов',
+                    cycles: 5,
+                    phases: [
+                        { name: 'Вдох', sec: 2, scale: 1.25, hint: 'Вдох носом', vibe: 'light' },
+                        { name: 'Довдох', sec: 1, scale: 1.44, hint: 'Короткий дополнительный вдох', vibe: 'medium' },
+                        { name: 'Выдох', sec: 6, scale: 0.84, hint: 'Длинный плавный выдох ртом', vibe: 'double' }
+                    ]
                 }
             };
+
+            function selectBreathRhythm(key) {
+                state.breathRhythm = key;
+                document.querySelectorAll('.rhythm-pill[data-rhythm]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.rhythm === key);
+                });
+                stopBreathing();
+            }
 
             function resetBreathingUI() {
                 const cfg = RHYTHMS[state.breathRhythm];
@@ -2873,13 +3317,179 @@
                 resetBreathingUI();
             }
 
-            document.querySelectorAll('.rhythm-pill').forEach(btn => {
+            document.querySelectorAll('.rhythm-pill[data-rhythm]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     haptic.select();
-                    state.breathRhythm = btn.dataset.rhythm;
-                    document.querySelectorAll('.rhythm-pill').forEach(b => b.classList.toggle('active', b === btn));
-                    stopBreathing();
+                    selectBreathRhythm(btn.dataset.rhythm);
                 });
+            });
+
+            // Интерактивное заземление «5-4-3-2-1»
+            const GROUNDING_STEPS = [
+                { count: 5, title: 'Назови 5 вещей, которые видишь вокруг', hint: 'Просто замечай предметы в комнате и нажимай на кружки' },
+                { count: 4, title: 'Отметь 4 ощущения в теле', hint: 'Одеяло, опора под спиной, прохлада воздуха, положение рук' },
+                { count: 3, title: 'Услышь 3 звука вокруг', hint: 'Тиканье, шум за окном, собственное дыхание' },
+                { count: 2, title: 'Заметь 2 запаха', hint: 'Свежесть белья, воздух в комнате или просто вдохни носом' },
+                { count: 1, title: '1 вкус или точка опоры', hint: 'Сделай глоток воды или почувствуй, как тело лежит спокойно' }
+            ];
+
+            function renderGroundingStep() {
+                const step = GROUNDING_STEPS[state.groundStepIdx];
+                if (!step) {
+                    $('g-step-badge').textContent = 'Готово';
+                    $('g-step-title').textContent = 'Ты здесь и сейчас';
+                    $('g-step-hint').textContent = 'Голова немного разгрузилась. Можно включить тихий дождь или лечь спать.';
+                    $('g-circles').innerHTML = '';
+                    return;
+                }
+                $('g-step-badge').textContent = `Шаг ${state.groundStepIdx + 1} из 5`;
+                $('g-step-title').textContent = step.title;
+                $('g-step-hint').textContent = step.hint;
+                const btns = [];
+                for (let i = 1; i <= step.count; i++) {
+                    const done = i <= state.groundTapped;
+                    btns.push(`<button type="button" class="g-circle ${done ? 'done' : ''}" data-gidx="${i}">${done ? '✓' : i}</button>`);
+                }
+                $('g-circles').innerHTML = btns.join('');
+                $('g-circles').querySelectorAll('.g-circle').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('done')) return;
+                        haptic.light();
+                        state.groundTapped++;
+                        if (state.groundTapped >= step.count) {
+                            haptic.success();
+                            state.groundStepIdx++;
+                            state.groundTapped = 0;
+                        }
+                        renderGroundingStep();
+                    });
+                });
+            }
+
+            function resetGrounding() {
+                state.groundStepIdx = 0;
+                state.groundTapped = 0;
+                renderGroundingStep();
+            }
+
+            $('g-reset-btn').addEventListener('click', () => { haptic.select(); resetGrounding(); });
+            $('g-to-sound-btn').addEventListener('click', () => { haptic.select(); openPostLockModal('sound', '', false); });
+            $('g-tab-physio').addEventListener('click', () => {
+                haptic.select();
+                selectBreathRhythm('physio');
+                openPostLockModal('breath', '', false);
+            });
+
+            // SOS-протокол «Стоп-кран» (3 шага)
+            function stopSosTimers() {
+                state.sosTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+                state.sosTimers = [];
+                state.sosRunning = false;
+            }
+
+            function showSosStep(stepNum) {
+                stopSosTimers();
+                $('sos-step-1').classList.toggle('hidden', stepNum !== 1);
+                $('sos-step-2').classList.toggle('hidden', stepNum !== 2);
+                $('sos-step-3').classList.toggle('hidden', stepNum !== 3);
+
+                if (stepNum === 1) {
+                    $('sos-cold-timer').textContent = '00:30';
+                    $('sos-cold-start-btn').textContent = 'Старт 30 сек';
+                } else if (stepNum === 2) {
+                    $('sos-tense-badge').textContent = 'Готовность';
+                    $('sos-tense-badge').className = 'sos-phase-badge';
+                    $('sos-tense-timer').textContent = '5';
+                    $('sos-tense-cycle').textContent = 'Цикл 0 / 3';
+                    $('sos-tense-start-btn').textContent = 'Старт (3 цикла)';
+                }
+            }
+
+            $('sos-cold-start-btn').addEventListener('click', () => {
+                if (state.sosRunning) { showSosStep(1); return; }
+                haptic.light();
+                state.sosRunning = true;
+                $('sos-cold-start-btn').textContent = 'Сбросить';
+                let sec = 30;
+                $('sos-cold-timer').textContent = formatSec(sec);
+                const iv = setInterval(() => {
+                    sec--;
+                    $('sos-cold-timer').textContent = formatSec(Math.max(0, sec));
+                    if (sec <= 0) {
+                        clearInterval(iv);
+                        state.sosRunning = false;
+                        haptic.success();
+                        $('sos-cold-start-btn').textContent = 'Готово ✓';
+                    }
+                }, 1000);
+                state.sosTimers.push(iv);
+            });
+
+            $('sos-to-step2-btn').addEventListener('click', () => { haptic.select(); showSosStep(2); });
+            $('sos-to-step3-btn').addEventListener('click', () => { haptic.select(); showSosStep(3); });
+
+            $('sos-tense-start-btn').addEventListener('click', () => {
+                if (state.sosRunning) { showSosStep(2); return; }
+                state.sosRunning = true;
+                $('sos-tense-start-btn').textContent = 'Остановить';
+
+                let cycle = 1;
+                let isTense = true;
+
+                function runTensePhase() {
+                    if (!state.sosRunning) return;
+                    if (cycle > 3) {
+                        state.sosRunning = false;
+                        haptic.success();
+                        showSosStep(3);
+                        return;
+                    }
+                    $('sos-tense-cycle').textContent = `Цикл ${cycle} / 3`;
+                    const badge = $('sos-tense-badge');
+                    if (isTense) {
+                        badge.textContent = 'СОЖМИ';
+                        badge.className = 'sos-phase-badge tense';
+                        haptic.medium();
+                    } else {
+                        badge.textContent = 'СБРОСЬ';
+                        badge.className = 'sos-phase-badge release';
+                        haptic.double();
+                    }
+
+                    let sec = 5;
+                    $('sos-tense-timer').textContent = String(sec);
+                    const iv = setInterval(() => {
+                        sec--;
+                        if (sec > 0) $('sos-tense-timer').textContent = String(sec);
+                    }, 1000);
+                    state.sosTimers.push(iv);
+
+                    const to = setTimeout(() => {
+                        clearInterval(iv);
+                        if (isTense) {
+                            isTense = false;
+                        } else {
+                            isTense = true;
+                            cycle++;
+                        }
+                        runTensePhase();
+                    }, 5000);
+                    state.sosTimers.push(to);
+                }
+                runTensePhase();
+            });
+
+            $('sos-easier-btn').addEventListener('click', () => {
+                haptic.success();
+                startAmbient('rain');
+                closePostLockModal();
+                showToast('Тихий дождь включён. Спокойной ночи');
+            });
+            $('sos-repeat-btn').addEventListener('click', () => { haptic.select(); showSosStep(1); });
+            $('sos-write-psy-btn').addEventListener('click', () => {
+                haptic.light();
+                closePostLockModal();
+                switchTab('psy', true);
             });
 
             $('breath-vibe-toggle').addEventListener('click', () => {
@@ -3331,7 +3941,7 @@
                                         <span style="color:var(--gold);">Голосовая заметка</span>
                                         <span style="color:var(--slate);">${formatSec(t.audioDuration || 0)}</span>
                                     </div>
-                                    <audio controls playsinline data-audio-id="${t.id}"></audio>
+                                    <div data-audio-mount="${t.id}" data-audio-dur="${t.audioDuration || 1}"></div>
                                 </div>
                             ` : ''}
                             ${t.cbtFact ? `<div style="font-size:12px;color:var(--slate);">Факт или прогноз: <strong style="color:var(--text);">${escapeHTML(t.cbtFact)}</strong></div>` : ''}
@@ -3350,10 +3960,14 @@
                     `;
                 }).join('');
 
-                // Подгружаем аудио из IndexedDB
-                listEl.querySelectorAll('audio[data-audio-id]').forEach(async (el) => {
-                    const url = await getAudioUrl(el.dataset.audioId);
-                    if (url) el.src = url;
+                // Подгружаем аудио из IndexedDB в кастомные плееры
+                listEl.querySelectorAll('[data-audio-mount]').forEach(async (el) => {
+                    const url = await getAudioUrl(el.dataset.audioMount);
+                    if (url) {
+                        mountCustomAudioPlayer(el, url, Number(el.dataset.audioDur) || 1);
+                    } else {
+                        el.innerHTML = '<div style="font-size:11.5px;color:var(--muted);">Аудиозапись недоступна</div>';
+                    }
                 });
 
                 listEl.querySelectorAll('[data-del]').forEach(btn => {
@@ -3460,10 +4074,11 @@
                 };
 
                 $('review-quote').textContent = t.text || 'Ночная голосовая заметка';
+                $('review-audio-player').innerHTML = '';
                 if (t.hasAudio) {
                     const url = await getAudioUrl(t.id);
                     if (url) {
-                        $('review-audio').src = url;
+                        mountCustomAudioPlayer($('review-audio-player'), url, t.audioDuration || 1);
                         $('review-audio-wrap').classList.remove('hidden');
                     } else {
                         $('review-audio-wrap').classList.add('hidden');
@@ -3521,9 +4136,14 @@
                 t.forSession = $('review-session-checkbox').checked || t.status === 'session';
                 saveThoughts(state.thoughts);
                 haptic.success();
+                stopActiveCustomAudio();
                 $('review-modal').classList.add('hidden');
                 renderVault();
                 showToast('Утренний разбор сохранён');
+            });
+            $('review-close-btn').addEventListener('click', () => {
+                stopActiveCustomAudio();
+                $('review-modal').classList.add('hidden');
             });
             $('review-close-btn').addEventListener('click', () => $('review-modal').classList.add('hidden'));
 
