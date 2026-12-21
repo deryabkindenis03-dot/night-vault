@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Сейф ночных мыслей · Денис Дерябкин</title>
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+    try{ym(115109930,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});}catch(e){}
+  </script>
+  <style>
+    :root{
+      --bg:#0b1020;--card:#131a33;--input:#0e1428;--border:#243054;--gold:#f3c969;
+      --gold-soft:rgba(243,201,105,.15);--gold-b:rgba(243,201,105,.48);
+      --text:#f4efe6;--muted:#8f9bb8;--sage:#52d681;--sage-soft:rgba(82,214,129,.16);
+      --rose:#f07178;--rose-soft:rgba(240,113,120,.16);--dark:#0b1020;
+    }
+    body.twilight{
+      --bg:#120906;--card:#1e110c;--input:#160c08;--border:#3e2418;--gold:#d97b38;
+      --gold-soft:rgba(217,123,56,.16);--gold-b:rgba(217,123,56,.5);
+      --text:#ebd0bc;--muted:#9f7862;--sage:#8aa86b;--sage-soft:rgba(138,168,107,.16);
+      --rose:#c9634e;--rose-soft:rgba(201,99,78,.18);--dark:#120906;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;min-height:100vh}
+    button,input,textarea{font:inherit;color:inherit}
+    button{border:none;background:none;cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .hidden{display:none!important}
+    .twilight-veil{position:fixed;inset:0;pointer-events:none;z-index:80;background:rgba(215,90,20,.14);mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+    body.twilight .twilight-veil{opacity:1}
+
+    .app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0%,rgba(243,201,105,.08),transparent 60%),var(--bg)}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:max(10px,env(safe-area-inset-top)) 14px 10px;display:flex;flex-direction:column;gap:8px}
+    body.twilight header{background:rgba(18,9,6,.95)}
+    .h-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .h-title{font-size:15px;font-weight:700}
+    .h-sub{font-size:11.5px;color:var(--gold)}
+    .clock{padding:5px 9px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+    .chip{padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:12.5px;font-weight:600;min-height:36px}
+    .chip.on,.chip.gold{background:var(--gold-soft);border-color:var(--gold-b);color:var(--gold)}
+
+    .sound-bar{background:var(--gold-soft);border-bottom:1px solid var(--gold-b);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--gold)}
+    main{flex:1;padding:14px 14px 96px;display:flex;flex-direction:column;gap:14px}
+    .stack{display:flex;flex-direction:column;gap:13px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+    .label{font-size:12.5px;font-weight:600;color:var(--muted)}
+    .muted{font-size:12.5px;color:var(--muted)}
+    .row{display:flex;gap:8px;align-items:center}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .wrap{display:flex;flex-wrap:wrap;gap:6px}
+
+    textarea,input[type="text"],input[type="tel"]{width:100%;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none;font-size:14.5px}
+    textarea:focus,input:focus{border-color:var(--gold-b)}
+    .prompt-btn{padding:7px 10px;border-radius:999px;background:var(--input);border:1px solid var(--border);color:var(--text);font-size:12px}
+    .prompt-btn:active{background:var(--gold-soft);border-color:var(--gold-b);color:var(--gold)}
+
+    .btn{min-height:46px;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;transition:transform .12s}
+    .btn:active{transform:scale(.98)}
+    .btn-gold{background:var(--gold);color:var(--dark);font-weight:700}
+    .btn-sec{background:var(--input);border:1px solid var(--border);color:var(--text)}
+    .btn-rose{background:var(--rose);color:var(--dark);font-weight:700}
+    .btn-sm{min-height:38px;padding:8px 12px;font-size:12.5px}
+    .pill{min-height:40px;padding:8px;border-radius:11px;background:var(--input);border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:600;text-align:center}
+    .pill.on{background:var(--gold-soft);border-color:var(--gold-b);color:var(--gold)}
+
+    .sleep-cta{width:100%;min-height:54px;padding:12px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(243,201,105,.22),rgba(243,201,105,.09));border:1.5px solid var(--gold);color:var(--gold);font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 22px rgba(243,201,105,.2)}
+    .sleep-cta:active{transform:scale(.98)}
+
+    input[type="range"]{width:100%;accent-color:var(--gold);height:6px}
+    .anx-badge{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+    .rec-on{background:var(--rose)!important;color:var(--dark)!important;border-color:var(--rose)!important}
+    .audio-box{background:var(--input);border:1px solid var(--gold-b);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px}
+    .cap{display:flex;align-items:center;gap:10px}
+    .cap-btn{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--dark);font-weight:700;flex-shrink:0}
+    .cap-bar{flex:1;height:8px;border-radius:99px;background:var(--card);border:1px solid var(--border);overflow:hidden;cursor:pointer}
+    .cap-fill{height:100%;width:0%;background:var(--gold)}
+    .cap-time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+
+    .strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+    .day-cell{height:24px;border-radius:6px;background:var(--input);border:1px solid var(--border)}
+    .day-cell.calm{background:var(--sage);border-color:var(--sage)}
+    .day-cell.thought{background:var(--gold);border-color:var(--gold)}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+    .stat-box{background:var(--input);border:1px solid var(--border);border-radius:12px;padding:10px 6px}
+    .stat-num{font-size:19px;font-weight:700;color:var(--gold)}
+    .stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+    .thought-item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:9px;transition:opacity .45s,transform .45s}
+    .thought-item.dissolve{opacity:0;transform:scale(.88) translateY(-14px)}
+    .badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600}
+    .b-gold{background:var(--gold-soft);color:var(--gold)}
+    .b-sage{background:var(--sage-soft);color:var(--sage)}
+    .b-rose{background:var(--rose-soft);color:var(--rose)}
+
+    .shred-btn{position:relative;overflow:hidden;min-height:38px;padding:8px 12px;border-radius:10px;background:var(--input);border:1px solid var(--rose);color:var(--rose);font-size:12px;font-weight:600;user-select:none;touch-action:none}
+    .shred-fill{position:absolute;inset:0;width:0%;background:var(--rose-soft);pointer-events:none}
+    .shred-txt{position:relative;z-index:1}
+
+    .emerg-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--input);border:1px solid var(--border)}
+    .emerg-num{font-size:13.5px;font-weight:700;color:var(--rose);white-space:nowrap}
+
+    .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(11,16,32,.97);border-top:1px solid var(--border);padding:8px 12px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:6px;z-index:30}
+    body.twilight .nav{background:rgba(18,9,6,.97)}
+    .nav-btn{min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid transparent}
+    .nav-btn.on{background:var(--gold-soft);border-color:var(--gold-b);color:var(--gold)}
+
+    .modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.86);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+    @media(min-width:500px){.modal{align-items:center}}
+    .sheet{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+    .m-head{display:flex;justify-content:space-between;align-items:center}
+    .close-x{width:34px;height:34px;border-radius:10px;background:var(--input);border:1px solid var(--border);color:var(--muted);font-weight:700}
+
+    .quote{background:var(--gold-soft);border:1px solid var(--gold-b);border-radius:12px;padding:13px;font-style:italic;text-align:center;line-height:1.5}
+    .breath-wrap{height:164px;display:flex;align-items:center;justify-content:center}
+    .breath-circle{width:108px;height:108px;border-radius:50%;border:2px solid var(--gold);background:var(--gold-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .5s ease}
+    .g-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold-b);background:var(--input);color:var(--gold);font-weight:700}
+    .g-btn.done{background:var(--sage-soft);border-color:var(--sage);color:var(--sage)}
+
+    .pin-overlay{position:fixed;inset:0;z-index:75;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+    .pin-dots{display:flex;gap:14px}
+    .pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border)}
+    .pin-dot.on{background:var(--gold);border-color:var(--gold)}
+    .pin-pad{display:grid;grid-template-columns:repeat(3,68px);gap:12px}
+    .pin-key{height:54px;border-radius:14px;background:var(--card);border:1px solid var(--border);font-size:20px;font-weight:600}
+
+    .toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-12px);z-index:95;opacity:0;pointer-events:none;transition:all .2s;max-width:92%}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .toast-in{background:var(--card);border:1px solid var(--gold-b);padding:10px 16px;border-radius:12px;font-size:13px;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+    details summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:600}
+    ol.phrases{margin-top:8px;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115109930" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<div class="twilight-veil"></div>
+
+<!-- ЭКРАН PIN-БЛОКИРОВКИ -->
+<div id="pin-screen" class="pin-overlay hidden">
+  <div style="font-size:20px;font-weight:700;color:var(--gold)">Сейф защищён PIN-кодом</div>
+  <div class="muted">Введите 4 цифры</div>
+  <div id="pin-dots" class="pin-dots">
+    <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+  </div>
+  <div id="pin-pad" class="pin-pad">
+    <button class="pin-key" data-k="1">1</button><button class="pin-key" data-k="2">2</button><button class="pin-key" data-k="3">3</button>
+    <button class="pin-key" data-k="4">4</button><button class="pin-key" data-k="5">5</button><button class="pin-key" data-k="6">6</button>
+    <button class="pin-key" data-k="7">7</button><button class="pin-key" data-k="8">8</button><button class="pin-key" data-k="9">9</button>
+    <button class="pin-key" style="visibility:hidden"></button><button class="pin-key" data-k="0">0</button><button class="pin-key" data-k="del">⌫</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- ШАПКА -->
+  <header>
+    <div class="h-row">
+      <div>
+        <div class="h-title">Сейф ночных мыслей</div>
+        <div class="h-sub">Денис Дерябкин · vk.ru/denderyabkin</div>
+      </div>
+      <div id="live-clock" class="clock">00:00:00</div>
+    </div>
+    <div class="h-row">
+      <button id="btn-twilight" class="chip" type="button">Сумерки</button>
+      <button id="btn-header-book" class="chip gold" type="button">Записаться</button>
+    </div>
+  </header>
+
+  <!-- МИНИ-ПАНЕЛЬ ФОНОВОГО ЗВУКА -->
+  <div id="sound-bar" class="sound-bar hidden">
+    <span id="sound-bar-txt">Тихий дождь · 60:00</span>
+    <button id="sound-bar-stop" class="chip" style="min-height:30px;padding:4px 10px" type="button">Стоп</button>
+  </div>
+
+  <main>
+    <!-- ВКЛАДКА 1: НОЧЬ -->
+    <section id="tab-night" class="stack">
+      <div class="card">
+        <div class="label">Оставь тревожную мысль здесь до утра</div>
+        <div class="wrap">
+          <button type="button" class="prompt-btn" data-p="Мысли о работе">Мысли о работе</button>
+          <button type="button" class="prompt-btn" data-p="Страх будущего">Страх будущего</button>
+          <button type="button" class="prompt-btn" data-p="Неловкий разговор">Неловкий разговор</button>
+          <button type="button" class="prompt-btn" data-p="Не могу уснуть">Не могу уснуть</button>
+        </div>
+        <textarea id="thought-text" rows="4" placeholder="Напиши, что крутится в голове..."></textarea>
+        <div class="row">
+          <button id="rec-btn" class="btn btn-sec btn-sm" type="button">Записать голос</button>
+          <span id="rec-timer" class="clock hidden">00:00</span>
+        </div>
+        <div id="rec-status" class="muted">Голосовая заметка (хранится только на устройстве)</div>
+        <div id="rec-preview" class="audio-box hidden">
+          <div class="h-row"><span class="muted" style="color:var(--gold)">Голосовая заметка готова</span><button id="rec-del" type="button" style="color:var(--rose);font-size:12px">Удалить</button></div>
+          <div id="rec-player"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Когда открыть сейф утром?</div>
+        <div class="grid4" id="unlock-hours">
+          <button type="button" class="pill" data-h="7">07:00</button>
+          <button type="button" class="pill on" data-h="8">08:00</button>
+          <button type="button" class="pill" data-h="9">09:00</button>
+          <button type="button" class="pill" data-h="10">10:00</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h-row">
+          <div>
+            <div class="label">Уровень тревоги сейчас</div>
+            <div class="muted" style="font-size:11.5px">(отрегулируйте ползунок под своё состояние)</div>
+          </div>
+          <div id="anx-val" class="anx-badge" style="color:var(--gold)">6 / 10</div>
+        </div>
+        <input id="anx-slider" type="range" min="1" max="10" value="6">
+        <div class="h-row muted" style="font-size:11.5px"><span>1 · Спокойно</span><span id="anx-desc">Напряжение</span><span>10 · Очень тяжело</span></div>
+      </div>
+
+      <button id="btn-lock" class="btn btn-gold" type="button">Запереть в сейф до утра</button>
+
+      <button id="btn-sleep-tools" class="sleep-cta" type="button">
+        <span class="row" style="gap:9px"><span>🌙✨</span><span>Инструменты для сна</span></span>
+        <span style="font-size:18px">→</span>
+      </button>
+    </section>
+
+    <!-- ВКЛАДКА 2: СЕЙФ -->
+    <section id="tab-vault" class="stack hidden">
+      <div class="card">
+        <div class="h-row"><span class="label">Последние 14 ночей</span><span class="muted" style="font-size:11px">зелёный — спокойно · золото — мысли</span></div>
+        <div id="strip-14" class="strip"></div>
+        <button id="btn-calm-night" class="btn btn-sec btn-sm" style="color:var(--sage);border-color:var(--sage)" type="button">Отметить спокойную ночь</button>
+      </div>
+
+      <div class="card">
+        <div class="label">Статистика сейфа</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div id="st-total" class="stat-num">0</div><div class="stat-lbl">Всего мыслей</div></div>
+          <div class="stat-box"><div id="st-deflated" class="stat-num" style="color:var(--sage)">0</div><div class="stat-lbl">Сдулось утром</div></div>
+          <div class="stat-box"><div id="st-calm" class="stat-num">0</div><div class="stat-lbl">Спокойных ночей</div></div>
+        </div>
+        <button id="btn-weekly" class="btn btn-sec btn-sm" style="color:var(--gold);border-color:var(--gold-b)" type="button">Сводка за 7 дней (отправить в ВК)</button>
+      </div>
+
+      <div id="vault-list" class="stack"></div>
+      <div id="vault-empty" class="card hidden" style="text-align:center;padding:24px">
+        <div style="font-weight:600">В сейфе пока пусто</div>
+        <div class="muted">Выгрузите ночную мысль на вкладке «Ночь»</div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: НАСТРОЙКИ -->
+    <section id="tab-settings" class="stack hidden">
+      <div style="font-size:18px;font-weight:700">Настройки и поддержка</div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:15.5px">Психолог и поддержка</div>
+        <div class="muted">Денис Дерябкин · психолог-консультант (vk.ru/denderyabkin). Если тревожные ночи повторяются часто — приходите, разберём причины бережно.</div>
+        <button id="btn-set-book" class="btn btn-gold" type="button">Записаться в ВК</button>
+        <div class="grid2">
+          <button id="btn-share" class="btn btn-sec btn-sm" type="button">Поделиться приложением</button>
+          <button id="btn-open-fb" class="btn btn-sec btn-sm" type="button">Обратная связь (#баг / #идея)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Письмо себе на ночь</div>
+        <div class="muted">Днём сохраните поддерживающий текст и/или запишите голос до 30 сек. Ночью при тревоге 7+ появится кнопка «Послушать себя днём».</div>
+        <textarea id="self-text" rows="3" placeholder="Если ты читаешь это ночью — ты просто устал. Утром всё будет проще..."></textarea>
+        <div class="row">
+          <button id="self-rec-btn" class="btn btn-sec btn-sm" type="button">Записать голос (до 30 сек)</button>
+          <span id="self-rec-timer" class="clock hidden">00:00</span>
+        </div>
+        <div id="self-preview" class="audio-box hidden">
+          <div class="h-row"><span class="muted" style="color:var(--gold)">Голосовое письмо</span><button id="self-rec-del" type="button" style="color:var(--rose);font-size:12px">Удалить голос</button></div>
+          <div id="self-player"></div>
+        </div>
+        <button id="self-save-btn" class="btn btn-gold btn-sm" type="button">Сохранить письмо себе</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Фразы-якоря</div>
+        <div class="grid2">
+          <button id="anc-mode-rand" class="pill on" type="button">Случайная из 10 фраз</button>
+          <button id="anc-mode-cust" class="pill" type="button">Моя личная фраза</button>
+        </div>
+        <div id="anc-custom-box" class="stack hidden">
+          <input id="anc-custom-input" type="text" placeholder="Ваша спокойная фраза-якорь...">
+          <button id="anc-custom-save" class="btn btn-gold btn-sm" type="button">Сохранить фразу</button>
+        </div>
+        <details>
+          <summary>Показать все 10 встроенных фраз</summary>
+          <ol id="anc-list" class="phrases"></ol>
+        </details>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Защита PIN-кодом</div>
+        <div id="pin-status-lbl" class="muted">PIN-код сейчас выключен</div>
+        <div class="row">
+          <input id="pin-new-input" type="tel" inputmode="numeric" maxlength="4" placeholder="4 цифры (напр. 2580)" style="text-align:center;letter-spacing:.2em">
+          <button id="pin-save-btn" class="btn btn-gold btn-sm" style="width:auto" type="button">Задать</button>
+        </div>
+        <button id="pin-off-btn" class="btn btn-sec btn-sm hidden" type="button">Выключить PIN-код</button>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Резервная копия и удаление</div>
+        <div class="grid2">
+          <button id="btn-export" class="btn btn-sec btn-sm" type="button">Сохранить копию (.json)</button>
+          <button id="btn-import" class="btn btn-sec btn-sm" type="button">Восстановить (.json)</button>
+        </div>
+        <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+        <button id="btn-wipe-ask" class="btn btn-sec btn-sm" style="color:var(--rose);border-color:var(--rose)" type="button">Удалить все данные</button>
+        <div id="wipe-confirm" class="stack hidden" style="background:var(--input);padding:10px;border-radius:12px;border:1px solid var(--rose)">
+          <div class="muted" style="color:var(--text)">Точно удалить все мысли, аудио, письмо и настройки?</div>
+          <div class="grid2">
+            <button id="btn-wipe-yes" class="btn btn-rose btn-sm" type="button">Да, удалить</button>
+            <button id="btn-wipe-no" class="btn btn-sec btn-sm" type="button">Отмена</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Приватность, аналитика и границы</div>
+        <div class="muted">• Все записи и голосовые хранятся только локально на вашем устройстве и не отправляются на серверы или в зарубежные ИИ-API.</div>
+        <div class="muted">• Подключена обезличенная Яндекс.Метрика без Вебвизора — она считает только визиты и не видит ваши тексты и аудио.</div>
+        <div class="muted">• Инструмент не является медицинской услугой, диагностикой или заменой психотерапии при тяжёлых состояниях.</div>
+        <button id="btn-open-onb" class="btn btn-sec btn-sm" type="button">Открыть инструкцию</button>
+      </div>
+
+      <div class="card" style="border-color:rgba(240,113,120,.5)">
+        <div style="font-weight:700;color:var(--rose)">Экстренная помощь 24/7 (бесплатно)</div>
+        <a href="tel:+74959895050" class="emerg-item"><span class="muted">МЧС России (24/7)</span><span class="emerg-num">+7 (495) 989-50-50</span></a>
+        <a href="tel:88003334434" class="emerg-item"><span class="muted">Бесплатная кризисная линия</span><span class="emerg-num">8-800-333-44-34</span></a>
+        <a href="tel:88002000122" class="emerg-item"><span class="muted">Всероссийский телефон доверия</span><span class="emerg-num">8-800-2000-122</span></a>
+        <a href="tel:112" class="emerg-item"><span class="muted">Экстренные службы</span><span class="emerg-num">112</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- НИЖНЯЯ НАВИГАЦИЯ -->
+  <nav class="nav">
+    <button class="nav-btn on" data-tab="night" type="button">🌙 Ночь</button>
+    <button class="nav-btn" data-tab="vault" type="button">🔒 Сейф</button>
+    <button class="nav-btn" data-tab="settings" type="button">⚙️ Настройки</button>
+  </nav>
+</div>
+
+<!-- МОДАЛКА: ПОСЛЕ ЗАПИРАНИЯ -->
+<div id="modal-postlock" class="modal hidden">
+  <div class="sheet">
+    <div class="m-head"><strong style="color:var(--gold)">Мысль заперта до утра</strong><button class="close-x" data-close="modal-postlock" type="button">✕</button></div>
+    <div id="pl-quote" class="quote"></div>
+    <button id="pl-reroll" class="btn btn-sec btn-sm" type="button">↻ Другая фраза</button>
+    <div id="pl-rec" class="muted" style="text-align:center"></div>
+    <button id="pl-action" class="btn btn-gold" type="button">Открыть практику</button>
+    <button id="pl-self-btn" class="btn btn-sec hidden" style="color:var(--gold);border-color:var(--gold-b)" type="button">Послушать себя днём</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ИНСТРУМЕНТЫ ДЛЯ СНА -->
+<div id="modal-tools" class="modal hidden">
+  <div class="sheet">
+    <div class="m-head"><strong style="color:var(--gold)">Инструменты для сна</strong><button class="close-x" data-close="modal-tools" type="button">✕</button></div>
+    <div class="grid4" id="tools-tabs">
+      <button type="button" class="pill on" data-tool="sounds">Звуки</button>
+      <button type="button" class="pill" data-tool="breath">4-7-8</button>
+      <button type="button" class="pill" data-tool="ground">5-4-3-2-1</button>
+      <button type="button" class="pill" data-tool="sos">SOS</button>
+    </div>
+
+    <!-- ЗВУКИ (1 ЧАС) -->
+    <div id="tool-sounds" class="stack">
+      <div class="h-row"><span class="label">Офлайн-звуки (таймер 60:00)</span><span id="snd-timer" class="badge b-gold hidden">60:00</span></div>
+      <div class="grid2">
+        <button id="snd-rain" class="pill" type="button">Тихий дождь</button>
+        <button id="snd-pink" class="pill" type="button">Розовый шум</button>
+      </div>
+      <button id="snd-white" class="pill" type="button">Белый шум (для сна младенцев · 1 час)</button>
+      <div class="row"><span class="muted">Громкость</span><input id="snd-vol" type="range" min="0.05" max="0.9" step="0.05" value="0.35"></div>
+      <button id="snd-stop" class="btn btn-sec btn-sm hidden" type="button">Остановить звук</button>
+    </div>
+
+    <!-- ДЫХАНИЕ 4-7-8 -->
+    <div id="tool-breath" class="stack hidden">
+      <div class="h-row"><span class="label">Дыхание 4–7–8</span><span id="br-cycles" class="muted">Циклов: 0</span></div>
+      <div class="breath-wrap">
+        <div id="br-circle" class="breath-circle">
+          <strong id="br-phase" style="color:var(--gold)">Старт</strong>
+          <span id="br-sec" class="muted">4–7–8</span>
+        </div>
+      </div>
+      <button id="br-toggle" class="btn btn-gold" type="button">Запустить дыхание</button>
+    </div>
+
+    <!-- ЗАЗЕМЛЕНИЕ 5-4-3-2-1 -->
+    <div id="tool-ground" class="stack hidden">
+      <div id="gr-title" style="font-weight:700;text-align:center"></div>
+      <div id="gr-btns" class="wrap" style="justify-content:center"></div>
+      <button id="gr-reset" class="btn btn-sec btn-sm" type="button">Начать сначала</button>
+    </div>
+
+    <!-- SOS СТОП-КРАН -->
+    <div id="tool-sos" class="stack hidden">
+      <div class="card" style="background:var(--input)">
+        <strong style="color:var(--rose)">Шаг 1. Выдох и холодная пауза</strong>
+        <div class="muted">Сделайте длинный выдох и приложите прохладную воду или предмет к щекам и запястьям на 20–30 секунд.</div>
+      </div>
+      <div class="card" style="background:var(--input)">
+        <strong style="color:var(--gold)">Шаг 2. Сброс зажима (3 цикла по 5 сек)</strong>
+        <div id="sos-status" class="muted">Сожмите кулаки и плечи на 5 сек, затем резко расслабьте на 5 сек.</div>
+        <button id="sos-timer-btn" class="btn btn-gold btn-sm" type="button">Старт (3 цикла)</button>
+      </div>
+      <div class="card" style="background:var(--input)">
+        <strong style="color:var(--sage)">Шаг 3. Опора</strong>
+        <div class="muted">Почувствуйте опору под спиной и стопами. Сейчас вы в безопасности, а дела подождут до утра.</div>
+        <button id="sos-self-btn" class="btn btn-sec btn-sm hidden" style="color:var(--gold);border-color:var(--gold-b)" type="button">Послушать себя днём</button>
+      </div>
+      <div class="card" style="background:var(--input);border-color:rgba(240,113,120,.5)">
+        <strong style="color:var(--rose);font-size:13px">Экстренная помощь 24/7</strong>
+        <a href="tel:+74959895050" class="emerg-item"><span class="muted">МЧС России</span><span class="emerg-num">+7 (495) 989-50-50</span></a>
+        <a href="tel:88003334434" class="emerg-item"><span class="muted">Кризисная линия</span><span class="emerg-num">8-800-333-44-34</span></a>
+        <a href="tel:88002000122" class="emerg-item"><span class="muted">Телефон доверия</span><span class="emerg-num">8-800-2000-122</span></a>
+        <a href="tel:112" class="emerg-item"><span class="muted">Экстренные службы</span><span class="emerg-num">112</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: КПТ-РАЗБОР УТРОМ -->
+<div id="modal-review" class="modal hidden">
+  <div class="sheet">
+    <div class="m-head"><strong>Утренний разбор (КПТ)</strong><button class="close-x" data-close="modal-review" type="button">✕</button></div>
+    <div id="rev-quote" class="quote" style="text-align:left;font-style:normal"></div>
+    <div class="h-row"><span class="label">1. Утренняя тревога</span><strong id="rev-anx-val" style="color:var(--sage)">2 / 10</strong></div>
+    <input id="rev-anx" type="range" min="1" max="10" value="2">
+    <div class="label">2. Что изменилось при свете дня?</div>
+    <input id="rev-fact" type="text" placeholder="Утром это выглядит спокойнее...">
+    <div class="label">3. Один маленький шаг или отпустить?</div>
+    <input id="rev-step" type="text" placeholder="Сделаю за 15 минут / отпускаю">
+    <label class="row" style="font-size:13px"><input id="rev-deflated" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--sage)"><span>4. Мысль потеряла остроту (сдулась)</span></label>
+    <button id="rev-save" class="btn btn-gold" type="button">Сохранить разбор</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ПИСЬМО СЕБЕ (ПРОСМОТР НОЧЬЮ) -->
+<div id="modal-self" class="modal hidden">
+  <div class="sheet">
+    <div class="m-head"><strong style="color:var(--gold)">Письмо от тебя днём</strong><button class="close-x" data-close="modal-self" type="button">✕</button></div>
+    <div id="mself-text" class="quote hidden" style="text-align:left;font-style:normal"></div>
+    <div id="mself-player"></div>
+    <button class="btn btn-gold" data-close="modal-self" type="button">Спасибо, стало спокойнее</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ОБРАТНАЯ СВЯЗЬ -->
+<div id="modal-fb" class="modal hidden">
+  <div class="sheet">
+    <div class="m-head"><strong>Обратная связь</strong><button class="close-x" data-close="modal-fb" type="button">✕</button></div>
+    <div class="grid2">
+      <button id="fb-bug" class="pill on" type="button">#баг</button>
+      <button id="fb-idea" class="pill" type="button">#идея</button>
+    </div>
+    <textarea id="fb-text" rows="3" placeholder="Опишите ошибку или идею..."></textarea>
+    <button id="fb-send" class="btn btn-gold" type="button">Отправить Денису в ВК</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ОНБОРДИНГ -->
+<div id="modal-onb" class="modal hidden">
+  <div class="sheet" style="text-align:center">
+    <div class="m-head"><span class="label" style="color:var(--gold)">Как это работает</span><button id="onb-skip" class="muted" type="button">Пропустить</button></div>
+    <h3 id="onb-title" style="color:var(--gold)"></h3>
+    <p id="onb-text" class="muted" style="color:var(--text)"></p>
+    <div class="row">
+      <button id="onb-prev" class="btn btn-sec btn-sm hidden" style="width:40%" type="button">Назад</button>
+      <button id="onb-next" class="btn btn-gold btn-sm" type="button">Дальше</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"><div id="toast-in" class="toast-in"></div></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+  const VK_URL = 'https://vk.ru/denderyabkin';
+  const YM_ID = 115109930;
+  const ANCHORS = [
+    'Ночью мозг всегда преувеличивает. Утром разберёмся.',
+    'Эта мысль уже в сейфе. Прямо сейчас мне не нужно ничего решать.',
+    'Я в безопасности. Моя единственная задача до утра — дать телу отдохнуть.',
+    'Завтра при свете дня я посмотрю на это спокойно и трезво.',
+    'Тревога — это просто волна в теле. Она поднимется и обязательно пойдёт на спад.',
+    'Прямо сейчас в моей комнате нет никакой катастрофы — всё безопасно.',
+    'Я не обязан(а) найти решение до утра. Сейчас важно восстановить силы.',
+    'Мысль — это не факт и не приказ к действию. Она просто проплывает мимо.',
+    'Даже если я не засну сразу, спокойный отдых в постели уже помогает телу.',
+    'Завтра на свежую голову многое окажется гораздо проще.'
+  ];
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  const fmtSec = (s) => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const esc = (s) => String(s || '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+
+  /* VK Bridge & Metrika */
+  const bridge = window.vkBridge || null;
+  try { bridge && bridge.send('VKWebAppInit').catch(() => {}); } catch (e) {}
+  function ymGoal(name) { try { window.ym && window.ym(YM_ID, 'reachGoal', name); } catch (e) {} }
+  function vibe(style = 'light') {
+    try { bridge && bridge.send('VKWebAppTapticImpactOccurred', { style }).catch(() => {}); } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate(style === 'medium' ? 30 : 15); } catch (e) {}
+  }
+
+  /* Toast & Clipboard & VK open */
+  let toastT = null;
+  function toast(msg) {
+    $('toast-in').textContent = msg;
+    $('toast').classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => $('toast').classList.remove('show'), 2600);
+  }
+  async function copyText(txt) {
+    try { if (bridge) { await bridge.send('VKWebAppCopyText', { text: txt }); return true; } } catch (e) {}
+    try { if (navigator.clipboard) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      return true;
+    } catch (e) { return false; }
+  }
+  async function openVk(txt, goal) {
+    vibe('medium'); if (goal) ymGoal(goal);
+    await copyText(txt);
+    toast('Текст скопирован — вставьте его в чат с Денисом');
+    setTimeout(() => { window.open(VK_URL, '_blank', 'noopener,noreferrer'); }, 350);
+  }
+
+  /* Safe Storage & IndexedDB */
+  const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const idb = {
+    db: null,
+    open() {
+      return new Promise(res => {
+        if (this.db) return res(this.db);
+        try {
+          const r = indexedDB.open('nv_vk_audio', 1);
+          r.onupgradeneeded = e => e.target.result.createObjectStore('a');
+          r.onsuccess = e => { this.db = e.target.result; res(this.db); };
+          r.onerror = () => res(null);
+        } catch (e) { res(null); }
+      });
+    },
+    async put(k, blob) {
+      const db = await this.open(); if (!db) return false;
+      return new Promise(res => {
+        try { const tx = db.transaction('a', 'readwrite'); tx.objectStore('a').put(blob, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }
+        catch (e) { res(false); }
+      });
+    },
+    async get(k) {
+      const db = await this.open(); if (!db) return null;
+      return new Promise(res => {
+        try { const tx = db.transaction('a', 'readonly'); const q = tx.objectStore('a').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }
+        catch (e) { res(null); }
+      });
+    },
+    async del(k) { const db = await this.open(); if (!db) return; try { db.transaction('a', 'readwrite').objectStore('a').delete(k); } catch (e) {} },
+    async clear() { const db = await this.open(); if (!db) return; try { db.transaction('a', 'readwrite').objectStore('a').clear(); } catch (e) {} }
+  };
+
+  /* State */
+  const st = {
+    thoughts: lsGet('nv_thoughts', []),
+    calmDays: lsGet('nv_calm', []),
+    shredDeflated: lsGet('nv_shred_def', 0),
+    shredTotal: lsGet('nv_shred_tot', 0),
+    unlockH: lsGet('nv_uh', 8),
+    twilight: lsGet('nv_tw', false),
+    pin: lsGet('nv_pin', ''),
+    ancMode: lsGet('nv_amode', 'rand'),
+    ancCustom: lsGet('nv_acust', ''),
+    lastAnc: lsGet('nv_alast', -1),
+    selfLetter: lsGet('nv_self', { text: '', hasAudio: false, dur: 0 }),
+    onbDone: lsGet('nv_onb', false),
+    draftBlob: null, draftUrl: null, draftDur: 0,
+    selfBlob: null, selfUrl: null, selfDur: 0,
+    revId: null, fbTag: '#баг', onbStep: 0
+  };
+
+  /* Clock & Twilight */
+  function tickClock() {
+    const d = new Date();
+    $('live-clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  function applyTwilight(on) {
+    st.twilight = !!on; lsSet('nv_tw', st.twilight);
+    document.body.classList.toggle('twilight', st.twilight);
+    $('btn-twilight').classList.toggle('on', st.twilight);
+  }
+  applyTwilight(st.twilight);
+  $('btn-twilight').onclick = () => { vibe(); applyTwilight(!st.twilight); };
+
+  const BOOK_TXT = 'Здравствуйте, Денис! Я пользуюсь «Сейфом ночных мыслей» и хотел(а) бы записаться на консультацию.';
+  $('btn-header-book').onclick = () => openVk(BOOK_TXT, 'book_vk');
+  $('btn-set-book').onclick = () => openVk(BOOK_TXT, 'book_vk');
+
+  /* PIN Lock Screen */
+  let pinBuf = '';
+  function updatePinDots() {
+    document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length));
+  }
+  if (st.pin) $('pin-screen').classList.remove('hidden');
+  $('pin-pad').onclick = (e) => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    vibe(); const k = b.dataset.k;
+    if (k === 'del') pinBuf = pinBuf.slice(0, -1);
+    else if (pinBuf.length < 4) pinBuf += k;
+    updatePinDots();
+    if (pinBuf.length === 4) {
+      if (pinBuf === st.pin) { $('pin-screen').classList.add('hidden'); pinBuf = ''; updatePinDots(); }
+      else { toast('Неверный PIN-код'); pinBuf = ''; updatePinDots(); }
+    }
+  };
+
+  /* Navigation */
+  function switchTab(name) {
+    vibe();
+    ['night', 'vault', 'settings'].forEach(t => {
+      $('tab-' + t).classList.toggle('hidden', t !== name);
+      document.querySelector(`.nav-btn[data-tab="${t}"]`).classList.toggle('on', t === name);
+    });
+    if (name === 'vault') renderVault();
+  }
+  document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  /* Custom Audio Player */
+  let playingAudio = null;
+  function mountPlayer(container, url, durSec) {
+    container.innerHTML = '';
+    const dur = Math.max(1, Math.round(durSec || 1));
+    const el = document.createElement('div'); el.className = 'cap';
+    el.innerHTML = `<button type="button" class="cap-btn">▶</button><div class="cap-bar"><div class="cap-fill"></div></div><div class="cap-time">00:00 / ${fmtSec(dur)}</div>`;
+    container.appendChild(el);
+    const btn = el.querySelector('.cap-btn'), bar = el.querySelector('.cap-bar'), fill = el.querySelector('.cap-fill'), tm = el.querySelector('.cap-time');
+    const au = new Audio(url);
+    au.ontimeupdate = () => {
+      const c = Math.min(au.currentTime || 0, dur);
+      fill.style.width = `${(c / dur) * 100}%`;
+      tm.textContent = `${fmtSec(c)} / ${fmtSec(dur)}`;
+    };
+    au.onplay = () => btn.textContent = '⏸';
+    au.onpause = () => btn.textContent = '▶';
+    au.onended = () => { btn.textContent = '▶'; fill.style.width = '0%'; tm.textContent = `00:00 / ${fmtSec(dur)}`; };
+    btn.onclick = () => {
+      if (au.paused) { if (playingAudio && playingAudio !== au) try { playingAudio.pause(); } catch (e) {} playingAudio = au; au.play().catch(() => toast('Ошибка воспроизведения')); }
+      else au.pause();
+    };
+    bar.onclick = (e) => {
+      const r = bar.getBoundingClientRect();
+      try { au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; } catch (err) {}
+    };
+  }
+
+  /* Mic Recorder (cached MediaStream + exact duration) */
+  let cachedStream = null;
+  async function getMic() {
+    if (cachedStream && cachedStream.getAudioTracks().some(t => t.readyState === 'live')) {
+      cachedStream.getAudioTracks().forEach(t => t.enabled = true);
+      return cachedStream;
+    }
+    cachedStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    return cachedStream;
+  }
+  async function calcDuration(blob, fallbackSec) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+      ctx.close().catch(() => {});
+      if (isFinite(buf.duration) && buf.duration > 0) return Math.max(1, Math.round(buf.duration));
+    } catch (e) {}
+    return Math.max(1, Math.round(fallbackSec));
+  }
+
+  function setupRecorder(btnId, timerId, maxSec, onDone) {
+    let rec = null, chunks = [], t0 = 0, iv = null, active = false;
+    const btn = $(btnId), tm = $(timerId), origTxt = btn.textContent;
+    function stop() {
+      clearInterval(iv); active = false;
+      btn.classList.remove('rec-on'); btn.textContent = origTxt; tm.classList.add('hidden');
+      try { rec && rec.state !== 'inactive' && rec.stop(); } catch (e) {}
+      try { cachedStream && cachedStream.getAudioTracks().forEach(t => t.enabled = false); } catch (e) {}
+    }
+    btn.onclick = async () => {
+      if (active) { vibe('medium'); stop(); return; }
+      if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { toast('Запись голоса не поддерживается'); return; }
+      try {
+        const stream = await getMic();
+        chunks = []; t0 = Date.now();
+        rec = new MediaRecorder(stream);
+        rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+        rec.onstop = async () => {
+          if (!chunks.length) return;
+          const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+          const dur = await calcDuration(blob, (Date.now() - t0) / 1000);
+          onDone(blob, dur);
+        };
+        rec.start(); active = true; vibe();
+        btn.classList.add('rec-on'); btn.textContent = 'Остановить запись';
+        tm.textContent = '00:00'; tm.classList.remove('hidden');
+        iv = setInterval(() => {
+          const s = Math.floor((Date.now() - t0) / 1000);
+          tm.textContent = fmtSec(s);
+          if (s >= maxSec) stop();
+        }, 250);
+      } catch (e) { stop(); toast('Нет доступа к микрофону'); }
+    };
+  }
+
+  setupRecorder('rec-btn', 'rec-timer', 180, (blob, dur) => {
+    if (st.draftUrl) try { URL.revokeObjectURL(st.draftUrl); } catch (e) {}
+    st.draftBlob = blob; st.draftUrl = URL.createObjectURL(blob); st.draftDur = dur;
+    mountPlayer($('rec-player'), st.draftUrl, dur);
+    $('rec-preview').classList.remove('hidden');
+    $('rec-status').textContent = `Записано (${fmtSec(dur)})`;
+  });
+  $('rec-del').onclick = () => {
+    st.draftBlob = null; st.draftDur = 0;
+    $('rec-preview').classList.add('hidden'); $('rec-player').innerHTML = '';
+    $('rec-status').textContent = 'Голосовая заметка (хранится только на устройстве)';
+  };
+
+  /* Night Tab Controls */
+  document.querySelectorAll('.prompt-btn').forEach(b => b.onclick = () => {
+    vibe(); const ta = $('thought-text');
+    ta.value = ta.value.trim() ? `${ta.value.trim()}. ${b.dataset.p}: ` : `${b.dataset.p}: `;
+    ta.focus();
+  });
+
+  function setUnlockH(h) {
+    st.unlockH = h; lsSet('nv_uh', h);
+    document.querySelectorAll('#unlock-hours .pill').forEach(b => b.classList.toggle('on', Number(b.dataset.h) === h));
+  }
+  document.querySelectorAll('#unlock-hours .pill').forEach(b => b.onclick = () => { vibe(); setUnlockH(Number(b.dataset.h)); });
+  setUnlockH(st.unlockH);
+
+  function updateAnxUI(v) {
+    const valEl = $('anx-val'), desc = $('anx-desc');
+    valEl.textContent = `${v} / 10`;
+    if (v <= 3) { valEl.style.color = 'var(--sage)'; desc.textContent = 'Спокойно'; }
+    else if (v <= 6) { valEl.style.color = 'var(--gold)'; desc.textContent = 'Умеренная тревога'; }
+    else if (v <= 8) { valEl.style.color = '#f59e0b'; desc.textContent = 'Сильная тревога'; }
+    else { valEl.style.color = 'var(--rose)'; desc.textContent = 'Очень тяжело (SOS)'; }
+  }
+  $('anx-slider').oninput = e => updateAnxUI(Number(e.target.value));
+  updateAnxUI(Number($('anx-slider').value));
+
+  /* Anchor Phrase Logic */
+  function pickAnchor() {
+    if (st.ancMode === 'cust' && st.ancCustom.trim()) return st.ancCustom.trim();
+    let i = Math.floor(Math.random() * ANCHORS.length);
+    if (i === st.lastAnc) i = (i + 1) % ANCHORS.length;
+    st.lastAnc = i; lsSet('nv_alast', i);
+    return ANCHORS[i];
+  }
+  function hasSelf() { return !!(st.selfLetter.text.trim() || st.selfLetter.hasAudio); }
+
+  /* Lock Thought */
+  $('btn-lock').onclick = async () => {
+    const txt = $('thought-text').value.trim();
+    if (!txt && !st.draftBlob) { toast('Напишите мысль или запишите голос'); return; }
+    const now = Date.now(), id = 't_' + now;
+    const target = new Date(); target.setHours(st.unlockH, 0, 0, 0);
+    if (target.getTime() <= now) target.setDate(target.getDate() + 1);
+    let hasAudio = false;
+    if (st.draftBlob) hasAudio = await idb.put(id, st.draftBlob);
+
+    const anx = Number($('anx-slider').value);
+    st.thoughts.unshift({ id, text: txt, hasAudio, dur: st.draftDur, nightAnx: anx, morningAnx: null, reviewed: false, deflated: false, fact: '', step: '', createdAt: now, unlockAt: target.getTime(), early: false });
+    lsSet('nv_thoughts', st.thoughts);
+    ymGoal('lock_thought'); vibe('medium');
+
+    $('thought-text').value = ''; $('rec-del').click();
+    $('pl-quote').textContent = `«${pickAnchor()}»`;
+    const act = $('pl-action'), rec = $('pl-rec');
+    if (anx <= 3) { rec.textContent = 'Состояние спокойное. Можно включить тихий дождь и спать.'; act.textContent = 'Включить звуки для сна'; act.dataset.go = 'sounds'; }
+    else if (anx <= 6) { rec.textContent = 'Снизим напряжение мягким дыханием 4–7–8.'; act.textContent = 'Открыть дыхание 4-7-8'; act.dataset.go = 'breath'; }
+    else if (anx <= 8) { rec.textContent = 'Вернём внимание в тело с помощью заземления 5-4-3-2-1.'; act.textContent = 'Открыть заземление 5-4-3-2-1'; act.dataset.go = 'ground'; }
+    else { rec.textContent = 'Вижу, что сейчас очень тяжело. Откроем быстрый SOS «Стоп-кран».'; act.textContent = 'Открыть SOS «Стоп-кран»'; act.dataset.go = 'sos'; }
+
+    $('pl-self-btn').classList.toggle('hidden', !(anx >= 7 && hasSelf()));
+    $('modal-postlock').classList.remove('hidden');
+  };
+
+  $('pl-reroll').onclick = () => {
+    vibe();
+    let i = Math.floor(Math.random() * ANCHORS.length);
+    if (i === st.lastAnc) i = (i + 1) % ANCHORS.length;
+    st.lastAnc = i; lsSet('nv_alast', i);
+    $('pl-quote').textContent = `«${ANCHORS[i]}»`;
+  };
+  $('pl-action').onclick = () => { $('modal-postlock').classList.add('hidden'); openTools($('pl-action').dataset.go || 'sounds'); };
+
+  /* Self Letter Modal */
+  async function openSelfModal() {
+    vibe();
+    const tEl = $('mself-text'), pEl = $('mself-player'); pEl.innerHTML = '';
+    if (st.selfLetter.text.trim()) { tEl.textContent = st.selfLetter.text.trim(); tEl.classList.remove('hidden'); }
+    else tEl.classList.add('hidden');
+    if (st.selfLetter.hasAudio) {
+      const b = await idb.get('self_audio');
+      if (b) mountPlayer(pEl, URL.createObjectURL(b), st.selfLetter.dur || 1);
+    }
+    $('modal-self').classList.remove('hidden');
+  }
+  $('pl-self-btn').onclick = openSelfModal;
+  $('sos-self-btn').onclick = openSelfModal;
+
+  /* Tools Modal: Tabs, Web Audio (1 hour), 4-7-8, 5-4-3-2-1, SOS */
+  function openTools(tab = 'sounds') {
+    vibe();
+    ['sounds', 'breath', 'ground', 'sos'].forEach(t => {
+      $('tool-' + t).classList.toggle('hidden', t !== tab);
+      document.querySelector(`#tools-tabs [data-tool="${t}"]`).classList.toggle('on', t === tab);
+    });
+    $('sos-self-btn').classList.toggle('hidden', !hasSelf());
+    if (tab === 'ground') renderGround();
+    $('modal-tools').classList.remove('hidden');
+  }
+  $('btn-sleep-tools').onclick = () => openTools('sounds');
+  document.querySelectorAll('#tools-tabs [data-tool]').forEach(b => b.onclick = () => openTools(b.dataset.tool));
+
+  /* Web Audio Offline Sounds (60 min + 30s fadeout) */
+  const snd = { ctx: null, src: null, lfo: null, gain: null, mode: null, rem: 0, iv: null, vol: 0.35 };
+  function stopSound() {
+    clearInterval(snd.iv); snd.iv = null;
+    try { snd.src && snd.src.stop(); snd.lfo && snd.lfo.stop(); } catch (e) {}
+    snd.src = snd.lfo = snd.mode = null;
+    ['snd-rain', 'snd-pink', 'snd-white'].forEach(id => $(id).classList.remove('on'));
+    $('snd-timer').classList.add('hidden'); $('snd-stop').classList.add('hidden'); $('sound-bar').classList.add('hidden');
+  }
+  function startSound(mode) {
+    vibe(); if (snd.mode === mode) { stopSound(); return; }
+    stopSound();
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!snd.ctx) snd.ctx = new AC();
+      if (snd.ctx.state === 'suspended') snd.ctx.resume();
+      const sr = snd.ctx.sampleRate, len = sr * 4, buf = snd.ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      if (mode === 'white') { for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.22; }
+      else {
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = .99886*b0 + w*.0555179; b1 = .99332*b1 + w*.0750759; b2 = .969*b2 + w*.153852;
+          b3 = .8665*b3 + w*.3104856; b4 = .55*b4 + w*.5329522; b5 = -.7616*b5 - w*.016898;
+          d[i] = (b0+b1+b2+b3+b4+b5+b6+w*.5362)*0.05; b6 = w*.115926;
+        }
+      }
+      const src = snd.ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const gain = snd.ctx.createGain();
+      gain.gain.setValueAtTime(0.001, snd.ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(snd.vol, snd.ctx.currentTime + 1);
+      if (mode === 'white') {
+        const lp = snd.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
+        const sh = snd.ctx.createBiquadFilter(); sh.type = 'lowshelf'; sh.frequency.value = 180; sh.gain.value = 8;
+        const modG = snd.ctx.createGain(); modG.gain.value = 1;
+        const lfo = snd.ctx.createOscillator(); lfo.frequency.value = 0.12;
+        const lfoD = snd.ctx.createGain(); lfoD.gain.value = 0.03;
+        lfo.connect(lfoD); lfoD.connect(modG.gain); lfo.start(); snd.lfo = lfo;
+        src.connect(lp); lp.connect(sh); sh.connect(modG); modG.connect(gain);
+      } else {
+        const f = snd.ctx.createBiquadFilter();
+        f.type = mode === 'rain' ? 'bandpass' : 'lowpass';
+        f.frequency.value = mode === 'rain' ? 850 : 1400;
+        src.connect(f); f.connect(gain);
+      }
+      gain.connect(snd.ctx.destination); src.start();
+      snd.src = src; snd.gain = gain; snd.mode = mode; snd.rem = 3600;
+      $('snd-' + mode).classList.add('on');
+      $('snd-timer').classList.remove('hidden'); $('snd-stop').classList.remove('hidden'); $('sound-bar').classList.remove('hidden');
+      const lbl = mode === 'rain' ? 'Тихий дождь' : (mode === 'pink' ? 'Розовый шум' : 'Белый шум');
+      const upd = () => { const t = fmtSec(snd.rem); $('snd-timer').textContent = t; $('sound-bar-txt').textContent = `${lbl} · ${t}`; };
+      upd();
+      snd.iv = setInterval(() => {
+        snd.rem--; upd();
+        if (snd.rem === 30 && snd.gain) snd.gain.gain.linearRampToValueAtTime(0.001, snd.ctx.currentTime + 30);
+        if (snd.rem <= 0) stopSound();
+      }, 1000);
+    } catch (e) { toast('Не удалось запустить звук'); }
+  }
+  $('snd-rain').onclick = () => startSound('rain');
+  $('snd-pink').onclick = () => startSound('pink');
+  $('snd-white').onclick = () => startSound('white');
+  $('snd-stop').onclick = stopSound; $('sound-bar-stop').onclick = stopSound;
+  $('snd-vol').oninput = e => { snd.vol = Number(e.target.value); if (snd.gain && snd.ctx) snd.gain.gain.setValueAtTime(snd.vol, snd.ctx.currentTime); };
+
+  /* Breathing 4-7-8 */
+  let brOn = false, brT = null, brIv = null, brCyc = 0;
+  function stopBreath() {
+    brOn = false; clearTimeout(brT); clearInterval(brIv);
+    $('br-circle').style.transform = 'scale(1)'; $('br-phase').textContent = 'Старт'; $('br-sec').textContent = '4–7–8';
+    $('br-toggle').textContent = 'Запустить дыхание';
+  }
+  $('br-toggle').onclick = () => {
+    if (brOn) { stopBreath(); return; }
+    brOn = true; brCyc = 0; $('br-cycles').textContent = 'Циклов: 0'; $('br-toggle').textContent = 'Остановить';
+    const phases = [{ n: 'Вдох', s: 4, sc: 1.28 }, { n: 'Задержка', s: 7, sc: 1.28 }, { n: 'Выдох', s: 8, sc: 0.85 }];
+    let pi = 0;
+    function step() {
+      if (!brOn) return;
+      const p = phases[pi]; let r = p.s; vibe();
+      $('br-phase').textContent = p.n; $('br-sec').textContent = `${r} сек`;
+      $('br-circle').style.transition = `transform ${p.s}s ease-in-out`; $('br-circle').style.transform = `scale(${p.sc})`;
+      clearInterval(brIv); brIv = setInterval(() => { r--; if (r > 0) $('br-sec').textContent = `${r} сек`; }, 1000);
+      brT = setTimeout(() => { pi++; if (pi >= 3) { pi = 0; brCyc++; $('br-cycles').textContent = `Циклов: ${brCyc}`; } step(); }, p.s * 1000);
+    }
+    step();
+  };
+
+  /* Grounding 5-4-3-2-1 */
+  const GR = [
+    { c: 5, t: 'Назови 5 вещей, которые видишь вокруг' },
+    { c: 4, t: 'Отметь 4 ощущения в теле (одеяло, опора)' },
+    { c: 3, t: 'Услышь 3 любых звука вокруг' },
+    { c: 2, t: 'Заметь 2 запаха или свежесть воздуха' },
+    { c: 1, t: '1 вкус или точка опоры в теле' }
+  ];
+  let grIdx = 0, grTap = 0;
+  function renderGround() {
+    const g = GR[grIdx];
+    if (!g) { $('gr-title').textContent = 'Готово! Вы здесь и сейчас.'; $('gr-btns').innerHTML = ''; return; }
+    $('gr-title').textContent = g.t;
+    $('gr-btns').innerHTML = Array.from({ length: g.c }, (_, i) => `<button type="button" class="g-btn ${i < grTap ? 'done' : ''}">${i < grTap ? '✓' : i + 1}</button>`).join('');
+    $('gr-btns').querySelectorAll('.g-btn').forEach(b => b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      vibe(); grTap++; if (grTap >= g.c) { grIdx++; grTap = 0; } renderGround();
+    });
+  }
+  $('gr-reset').onclick = () => { grIdx = 0; grTap = 0; renderGround(); };
+
+  /* SOS Step 2 Timer (3 cycles x 5s tense / 5s release) */
+  let sosOn = false, sosT = null, sosIv = null;
+  function stopSos() { sosOn = false; clearTimeout(sosT); clearInterval(sosIv); $('sos-timer-btn').textContent = 'Старт (3 цикла)'; }
+  $('sos-timer-btn').onclick = () => {
+    if (sosOn) { stopSos(); $('sos-status').textContent = 'Остановлено.'; return; }
+    sosOn = true; $('sos-timer-btn').textContent = 'Стоп';
+    let cyc = 1, tense = true;
+    function run() {
+      if (!sosOn) return;
+      if (cyc > 3) { stopSos(); $('sos-status').textContent = 'Готово! Тело сбросило зажим.'; vibe('medium'); return; }
+      let s = 5; vibe(tense ? 'medium' : 'light');
+      const upd = () => $('sos-status').textContent = `Цикл ${cyc}/3 · ${tense ? 'СОЖМИТЕ кулаки и плечи' : 'РЕЗКО РАССЛАБЬТЕСЬ'} (${s} сек)`;
+      upd(); clearInterval(sosIv); sosIv = setInterval(() => { s--; if (s > 0) upd(); }, 1000);
+      sosT = setTimeout(() => { if (tense) tense = false; else { tense = true; cyc++; } run(); }, 5000);
+    }
+    run();
+  };
+
+  /* Vault Tab: 14-night strip, stats, list, CBT review, Shredder */
+  function renderVault() {
+    const now = new Date(), cells = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const k = dayKey(d), s = d.getTime(), e = s + 86400000;
+      const hasTh = st.thoughts.some(t => t.createdAt >= s && t.createdAt < e);
+      const isCalm = st.calmDays.includes(k);
+      cells.push(`<div class="day-cell ${hasTh ? 'thought' : (isCalm ? 'calm' : '')}" title="${k}"></div>`);
+    }
+    $('strip-14').innerHTML = cells.join('');
+    const todayCalm = st.calmDays.includes(dayKey());
+    $('btn-calm-night').textContent = todayCalm ? '✓ Спокойная ночь отмечена' : 'Отметить спокойную ночь';
+
+    const defActive = st.thoughts.filter(t => t.deflated).length;
+    $('st-total').textContent = st.thoughts.length + st.shredTotal;
+    $('st-deflated').textContent = defActive + st.shredDeflated;
+    $('st-calm').textContent = st.calmDays.length;
+
+    const list = $('vault-list');
+    $('vault-empty').classList.toggle('hidden', st.thoughts.length > 0);
+    list.innerHTML = st.thoughts.map(t => {
+      const locked = !t.early && Date.now() < t.unlockAt;
+      const dt = new Date(t.createdAt);
+      const meta = `${pad(dt.getDate())}.${pad(dt.getMonth() + 1)} ${pad(dt.getHours())}:${pad(dt.getMinutes())} · тревога ${t.nightAnx}/10`;
+      if (locked) {
+        const ut = new Date(t.unlockAt);
+        return `<div class="thought-item"><div class="h-row muted" style="font-size:12px"><span>${meta}</span><span class="badge b-gold">Заперто до ${pad(ut.getHours())}:00</span></div>
+          <button type="button" class="btn btn-sec btn-sm" data-early="${t.id}">Открыть досрочно</button></div>`;
+      }
+      return `<div class="thought-item" data-card="${t.id}">
+        <div class="h-row muted" style="font-size:12px"><span>${meta}${t.morningAnx ? ` → ${t.morningAnx}/10` : ''}</span>${t.reviewed ? `<span class="badge ${t.deflated ? 'b-sage' : 'b-rose'}">${t.deflated ? 'Сдулась' : 'Разобрано'}</span>` : '<span class="badge b-gold">Открыто</span>'}</div>
+        ${t.text ? `<div style="white-space:pre-wrap">${esc(t.text)}</div>` : ''}
+        ${t.hasAudio ? `<div data-aud="${t.id}" data-dur="${t.dur || 1}"></div>` : ''}
+        ${t.fact ? `<div class="muted">При свете дня: ${esc(t.fact)}</div>` : ''}
+        ${t.step ? `<div class="muted">Шаг: ${esc(t.step)}</div>` : ''}
+        <div class="row" style="justify-content:flex-end;flex-wrap:wrap">
+          ${t.reviewed ? `<button type="button" class="shred-btn" data-shred="${t.id}"><span class="shred-fill"></span><span class="shred-txt">Шредер (удерж. 1.5с)</span></button>` : ''}
+          <button type="button" class="btn btn-gold btn-sm" style="width:auto" data-rev="${t.id}">${t.reviewed ? 'Изменить разбор' : 'Разобрать утром'}</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('[data-aud]').forEach(async el => {
+      const b = await idb.get(el.dataset.aud);
+      if (b) mountPlayer(el, URL.createObjectURL(b), Number(el.dataset.dur));
+    });
+    list.querySelectorAll('[data-early]').forEach(b => b.onclick = () => {
+      const t = st.thoughts.find(x => x.id === b.dataset.early);
+      if (t) { t.early = true; lsSet('nv_thoughts', st.thoughts); vibe(); renderVault(); }
+    });
+    list.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => {
+      const t = st.thoughts.find(x => x.id === b.dataset.rev); if (!t) return;
+      st.revId = t.id;
+      $('rev-quote').textContent = t.text || '[Голосовая заметка]';
+      $('rev-anx').value = t.morningAnx || Math.max(1, t.nightAnx - 3);
+      $('rev-anx-val').textContent = `${$('rev-anx').value} / 10`;
+      $('rev-fact').value = t.fact || ''; $('rev-step').value = t.step || '';
+      $('rev-deflated').checked = t.reviewed ? t.deflated : true;
+      $('modal-review').classList.remove('hidden');
+    });
+    list.querySelectorAll('[data-shred]').forEach(b => {
+      let ht = null; const fill = b.querySelector('.shred-fill'), card = b.closest('.thought-item');
+      const cancel = () => { clearTimeout(ht); ht = null; fill.style.transition = 'width .15s'; fill.style.width = '0%'; };
+      b.onpointerdown = e => {
+        e.preventDefault(); vibe(); fill.style.transition = 'width 1.5s linear'; fill.style.width = '100%';
+        ht = setTimeout(() => {
+          vibe('medium');
+          const t = st.thoughts.find(x => x.id === b.dataset.shred);
+          if (t) { st.shredTotal++; if (t.deflated) st.shredDeflated++; lsSet('nv_shred_tot', st.shredTotal); lsSet('nv_shred_def', st.shredDeflated); }
+          card.classList.add('dissolve');
+          setTimeout(() => {
+            st.thoughts = st.thoughts.filter(x => x.id !== b.dataset.shred);
+            lsSet('nv_thoughts', st.thoughts); idb.del(b.dataset.shred);
+            renderVault(); toast('Мысль уничтожена, статистика сохранена');
+          }, 450);
+        }, 1500);
+      };
+      b.onpointerup = b.onpointerleave = b.onpointercancel = cancel;
+    });
+  }
+
+  $('btn-calm-night').onclick = () => {
+    const k = dayKey(), i = st.calmDays.indexOf(k);
+    if (i >= 0) st.calmDays.splice(i, 1); else st.calmDays.push(k);
+    lsSet('nv_calm', st.calmDays); vibe(); renderVault();
+  };
+  $('btn-weekly').onclick = () => {
+    const cut = Date.now() - 7 * 86400000;
+    const w = st.thoughts.filter(t => t.createdAt >= cut);
+    const txt = `Денис, привет! Сводка из «Сейфа ночных мыслей» за 7 дней:\n• Заперто мыслей: ${w.length}\n• Сдулось утром: ${w.filter(x => x.deflated).length}\n• Спокойных ночей отмечено: ${st.calmDays.length}`;
+    openVk(txt, 'weekly_summary');
+  };
+  $('rev-anx').oninput = e => $('rev-anx-val').textContent = `${e.target.value} / 10`;
+  $('rev-save').onclick = () => {
+    const t = st.thoughts.find(x => x.id === st.revId);
+    if (t) {
+      t.morningAnx = Number($('rev-anx').value); t.fact = $('rev-fact').value.trim();
+      t.step = $('rev-step').value.trim(); t.deflated = $('rev-deflated').checked; t.reviewed = true;
+      lsSet('nv_thoughts', st.thoughts); renderVault(); toast('Разбор сохранён');
+    }
+    $('modal-review').classList.add('hidden');
+  };
+
+  /* Settings: Self-letter, Anchors, PIN, Backup, Wipe, Share, Feedback */
+  async function syncSelfUI() {
+    $('self-text').value = st.selfLetter.text || '';
+    if (st.selfUrl) { mountPlayer($('self-player'), st.selfUrl, st.selfDur); $('self-preview').classList.remove('hidden'); }
+    else if (st.selfLetter.hasAudio) {
+      const b = await idb.get('self_audio');
+      if (b) { mountPlayer($('self-player'), URL.createObjectURL(b), st.selfLetter.dur || 1); $('self-preview').classList.remove('hidden'); }
+    } else $('self-preview').classList.add('hidden');
+  }
+  setupRecorder('self-rec-btn', 'self-rec-timer', 30, (blob, dur) => {
+    st.selfBlob = blob; st.selfUrl = URL.createObjectURL(blob); st.selfDur = dur; syncSelfUI();
+  });
+  $('self-rec-del').onclick = () => {
+    st.selfBlob = st.selfUrl = null; st.selfDur = 0; st.selfLetter.hasAudio = false;
+    idb.del('self_audio'); lsSet('nv_self', st.selfLetter); syncSelfUI();
+  };
+  $('self-save-btn').onclick = async () => {
+    st.selfLetter.text = $('self-text').value.trim();
+    if (st.selfBlob) { st.selfLetter.hasAudio = await idb.put('self_audio', st.selfBlob); st.selfLetter.dur = st.selfDur; st.selfBlob = null; }
+    lsSet('nv_self', st.selfLetter); vibe(); syncSelfUI(); toast('Письмо себе сохранено');
+  };
+  syncSelfUI();
+
+  function syncAnchors() {
+    const cust = st.ancMode === 'cust';
+    $('anc-mode-rand').classList.toggle('on', !cust); $('anc-mode-cust').classList.toggle('on', cust);
+    $('anc-custom-box').classList.toggle('hidden', !cust);
+    $('anc-custom-input').value = st.ancCustom;
+    $('anc-list').innerHTML = ANCHORS.map(p => `<li>«${esc(p)}»</li>`).join('');
+  }
+  $('anc-mode-rand').onclick = () => { st.ancMode = 'rand'; lsSet('nv_amode', 'rand'); syncAnchors(); };
+  $('anc-mode-cust').onclick = () => { st.ancMode = 'cust'; lsSet('nv_amode', 'cust'); syncAnchors(); };
+  $('anc-custom-save').onclick = () => { st.ancCustom = $('anc-custom-input').value.trim(); lsSet('nv_acust', st.ancCustom); toast('Фраза сохранена'); };
+  syncAnchors();
+
+  function syncPinUI() {
+    $('pin-status-lbl').textContent = st.pin ? 'PIN-код включён' : 'PIN-код сейчас выключен';
+    $('pin-off-btn').classList.toggle('hidden', !st.pin);
+  }
+  $('pin-save-btn').onclick = () => {
+    const v = $('pin-new-input').value.replace(/\D/g, '');
+    if (v.length !== 4) { toast('Введите ровно 4 цифры'); return; }
+    st.pin = v; lsSet('nv_pin', v); $('pin-new-input').value = ''; syncPinUI(); toast('PIN-код установлен');
+  };
+  $('pin-off-btn').onclick = () => { st.pin = ''; lsSet('nv_pin', ''); syncPinUI(); toast('PIN-код выключен'); };
+  syncPinUI();
+
+  $('btn-export').onclick = () => {
+    const data = { thoughts: st.thoughts.map(t => ({ ...t, hasAudio: false })), calmDays: st.calmDays, shredDeflated: st.shredDeflated, shredTotal: st.shredTotal, selfText: st.selfLetter.text };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = `night-vault-${dayKey()}.json`; a.click(); toast('Резервная копия сохранена');
+  };
+  $('btn-import').onclick = () => $('import-file').click();
+  $('import-file').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (!Array.isArray(d.thoughts)) throw 0;
+        st.thoughts = d.thoughts; st.calmDays = d.calmDays || [];
+        st.shredDeflated = d.shredDeflated || 0; st.shredTotal = d.shredTotal || 0;
+        if (typeof d.selfText === 'string') { st.selfLetter.text = d.selfText; lsSet('nv_self', st.selfLetter); syncSelfUI(); }
+        lsSet('nv_thoughts', st.thoughts); lsSet('nv_calm', st.calmDays);
+        lsSet('nv_shred_def', st.shredDeflated); lsSet('nv_shred_tot', st.shredTotal);
+        toast('Данные восстановлены');
+      } catch (err) { toast('Неверный файл копии'); }
+    };
+    r.readAsText(f);
+  };
+
+  $('btn-wipe-ask').onclick = () => $('wipe-confirm').classList.remove('hidden');
+  $('btn-wipe-no').onclick = () => $('wipe-confirm').classList.add('hidden');
+  $('btn-wipe-yes').onclick = async () => {
+    try { localStorage.clear(); } catch (e) {}
+    await idb.clear();
+    st.thoughts = []; st.calmDays = []; st.shredDeflated = 0; st.shredTotal = 0; st.pin = ''; st.selfLetter = { text: '', hasAudio: false, dur: 0 };
+    $('wipe-confirm').classList.add('hidden'); syncPinUI(); syncSelfUI(); toast('Все данные удалены');
+  };
+
+  $('btn-share').onclick = async () => {
+    try { if (bridge) { await bridge.send('VKWebAppShare', { link: location.href }); return; } } catch (e) {}
+    await copyText(location.href); toast('Ссылка на приложение скопирована');
+  };
+
+  $('btn-open-fb').onclick = () => $('modal-fb').classList.remove('hidden');
+  $('fb-bug').onclick = () => { st.fbTag = '#баг'; $('fb-bug').classList.add('on'); $('fb-idea').classList.remove('on'); };
+  $('fb-idea').onclick = () => { st.fbTag = '#идея'; $('fb-idea').classList.add('on'); $('fb-bug').classList.remove('on'); };
+  $('fb-send').onclick = () => {
+    const t = $('fb-text').value.trim(); if (!t) { toast('Напишите текст'); return; }
+    $('modal-fb').classList.add('hidden'); $('fb-text').value = '';
+    openVk(`${st.fbTag} Сейф ночных мыслей (ВК)\n\n${t}`, 'feedback_vk');
+  };
+
+  /* 4-Step Onboarding */
+  const ONB = [
+    { t: '1. Запри мысль до утра', d: 'Выгрузите тревогу текстом или голосом, выберите время открытия утром и позвольте себе не думать об этом ночью.' },
+    { t: '2. Успокой тело ночью', d: 'Используйте дыхание 4-7-8, заземление 5-4-3-2-1, SOS «Стоп-кран» и офлайн-звуки для сна на 1 час.' },
+    { t: '3. Утром проверь на свежую голову', d: 'Пройдите короткий КПТ-разбор: большинство ночных страхов теряют остроту, а лишнее можно уничтожить в Шредере.' },
+    { t: '4. Границы самопомощи и ярлык', d: 'Приложение — инструмент самопомощи, не медицинская услуга и не замена терапии. В браузере можно добавить иконку на экран «Домой» через меню «Поделиться».' }
+  ];
+  function renderOnb() {
+    const s = ONB[st.onbStep]; $('onb-title').textContent = s.t; $('onb-text').textContent = s.d;
+    $('onb-prev').classList.toggle('hidden', st.onbStep === 0);
+    $('onb-next').textContent = st.onbStep === ONB.length - 1 ? 'Начать' : 'Дальше';
+  }
+  function openOnb() { st.onbStep = 0; renderOnb(); $('modal-onb').classList.remove('hidden'); }
+  function closeOnb() { $('modal-onb').classList.add('hidden'); st.onbDone = true; lsSet('nv_onb', true); }
+  $('btn-open-onb').onclick = openOnb; $('onb-skip').onclick = closeOnb;
+  $('onb-prev').onclick = () => { if (st.onbStep > 0) { st.onbStep--; renderOnb(); } };
+  $('onb-next').onclick = () => { if (st.onbStep < ONB.length - 1) { st.onbStep++; renderOnb(); } else closeOnb(); };
+  if (!st.onbDone) openOnb();
+
+  /* Close buttons */
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => {
+    const id = b.dataset.close;
+    if (id === 'modal-tools') { stopBreath(); stopSos(); }
+    $(id).classList.add('hidden');
+  });
+});
+</script>
+</body>
+</html>
