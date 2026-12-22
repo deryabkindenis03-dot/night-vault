@@ -7,21 +7,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Сейф мыслей" />
-  <title>Сейф ночных мыслей — Денис Дерябкин</title>
+  <title>Сейф ночных мыслей - Денис Дерябкин</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Yandex.Metrika counter (Вебвизор отключён для приватности) -->
+  <!-- Yandex.Metrika counter (отложенная загрузка для быстрого старта, Вебвизор отключён) -->
   <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115109930','ym');
-    try {
-      ym(115109930,'init',{ssr:true,clickmap:true,webvisor:false,accurateTrackBounce:true,trackLinks:true});
-    } catch(e) {}
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+        })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115109930','ym');
+        try {
+          ym(115109930,'init',{ssr:true,clickmap:true,webvisor:false,accurateTrackBounce:true,trackLinks:true});
+        } catch(e) {}
+      }, 900);
+    });
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115109930" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <style>
@@ -58,7 +62,7 @@
       overflow-x: hidden;
     }
 
-    /* Режим Сумерки — тёплый янтарный фильтр */
+    /* Режим Сумерки - тёплый янтарный фильтр */
     body.twilight-mode::after {
       content: "";
       position: fixed;
@@ -84,14 +88,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       background: linear-gradient(135deg, #131b31, #192442);
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
-    .brand-left { display: flex; flex-direction: column; gap: 2px; }
+    .brand-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .brand-title { font-size: 16px; font-weight: 700; color: var(--gold-strong); letter-spacing: 0.2px; }
     .clock-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
     .live-clock { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
@@ -106,25 +110,28 @@
     }
     .offline-pill.show { display: inline-block; }
 
-    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border-soft);
       color: var(--text);
-      border-radius: 12px;
-      padding: 7px 10px;
-      font-size: 13px;
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: background 0.15s, border-color 0.15s;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
     }
     .icon-btn.active {
       background: var(--gold-bg);
       border-color: var(--gold);
       color: var(--gold-strong);
     }
+    .icon-btn.muted-btn { opacity: 0.6; }
 
     /* Cards & Sections */
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
@@ -276,6 +283,106 @@
       gap: 8px;
     }
 
+    /* === TACTILE HOLD & TURN SAFE LOCK DIAL === */
+    .lock-dial-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 10px 8px;
+      margin-top: 6px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 45%, rgba(232, 194, 122, 0.11), rgba(11, 16, 32, 0.55));
+      border: 1px solid rgba(232, 194, 122, 0.22);
+    }
+    .lock-dial-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 6px;
+    }
+    .lock-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 124px;
+      height: 124px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .lock-dial-btn {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      border: 2px solid rgba(243, 206, 132, 0.7);
+      background: radial-gradient(circle at 35% 30%, #2a3960, #121a30 72%);
+      color: var(--gold-strong);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(232, 194, 122, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .lock-dial-btn.turning {
+      transform: scale(0.94);
+      box-shadow: 0 0 26px rgba(232, 194, 122, 0.45), inset 0 0 18px rgba(232, 194, 122, 0.32);
+    }
+    .dial-rotor {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(232, 194, 122, 0.55);
+      pointer-events: none;
+      transition: transform 0.08s linear;
+    }
+    .dial-rotor::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: 50%;
+      background: var(--gold-strong);
+      box-shadow: 0 0 8px rgba(243, 206, 132, 0.9);
+    }
+    .dial-label-main {
+      position: relative;
+      z-index: 2;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .dial-label-ico {
+      position: relative;
+      z-index: 2;
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+    .lock-quick-link {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-top: 2px;
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -313,7 +420,7 @@
     }
     .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-row > .btn { flex: 1; min-width: 120px; }
+    .btn-row > .btn { flex: 1; min-width: 110px; }
 
     /* 14-day strip */
     .strip-14 {
@@ -343,13 +450,18 @@
     }
     .day-cell.today { box-shadow: 0 0 0 1.5px var(--text); }
 
-    /* Voice Guide Player */
+    /* Voice Guide Player + Living Golden Wave */
     .guide-card {
       background: rgba(232, 194, 122, 0.06);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 12px;
       margin-bottom: 9px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .guide-card.playing {
+      border-color: rgba(243, 206, 132, 0.55);
+      box-shadow: 0 0 18px rgba(232, 194, 122, 0.12);
     }
     .guide-top {
       display: flex;
@@ -375,11 +487,19 @@
     .guide-meta { flex: 1; min-width: 0; }
     .guide-title { font-weight: 700; font-size: 14px; color: var(--text); }
     .guide-sub { font-size: 12px; color: var(--muted); }
+    .guide-wave-canvas {
+      display: block;
+      width: 100%;
+      height: 30px;
+      margin-top: 8px;
+      border-radius: 8px;
+      background: rgba(8, 12, 24, 0.45);
+    }
     .guide-progress-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 11.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
@@ -391,7 +511,7 @@
       display: none;
     }
 
-    /* Sound cards */
+    /* Sleep sounds + Living dark backdrop visualizer */
     .sound-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .sound-btn {
       background: rgba(255,255,255,0.04);
@@ -409,31 +529,91 @@
       color: var(--gold-strong);
       font-weight: 600;
     }
+    .sleep-viz-box {
+      position: relative;
+      width: 100%;
+      height: 110px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #060914;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .sleep-viz-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .sleep-viz-caption {
+      position: absolute;
+      bottom: 7px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: rgba(220, 228, 245, 0.7);
+      pointer-events: none;
+    }
 
-    /* Breathing circle */
-    .breath-stage {
+    /* Lunar Breathing Sphere (eyes-closed dark sanctuary) */
+    .lunar-breath-box {
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 45%, #111830 0%, #050812 85%);
+      border: 1px solid rgba(232, 194, 122, 0.14);
+      padding: 14px 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 8px;
     }
-    .breath-circle {
-      width: 116px;
-      height: 116px;
+    .breath-orbit {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0 10px;
+    }
+    .breath-halo {
+      position: absolute;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(232, 194, 122, 0.35), rgba(122, 162, 255, 0.14));
-      border: 2px solid var(--gold);
+      border: 1px solid rgba(232, 194, 122, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+      transition: transform 3.2s ease-out, opacity 1.1s ease;
+    }
+    .breath-orbit.inhale .breath-halo.h1 { transform: scale(1.36); opacity: 0.34; }
+    .breath-orbit.inhale .breath-halo.h2 { transform: scale(1.56); opacity: 0.16; transition-delay: 0.3s; }
+    .breath-orbit.hold .breath-halo.h1 { transform: scale(1.42); opacity: 0.42; }
+    .breath-orbit.hold .breath-halo.h2 { transform: scale(1.64); opacity: 0.22; }
+    .breath-orbit.exhale .breath-halo.h1 { transform: scale(0.84); opacity: 0.08; transition: transform 6.8s ease-in-out, opacity 3.5s ease; }
+    .breath-orbit.exhale .breath-halo.h2 { transform: scale(0.88); opacity: 0; transition: transform 6.8s ease-in-out, opacity 2.5s ease; }
+
+    .breath-circle {
+      position: relative;
+      z-index: 2;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, rgba(247, 222, 166, 0.36), rgba(196, 152, 82, 0.16) 62%, rgba(20, 26, 46, 0.72));
+      border: 1.8px solid rgba(232, 194, 122, 0.65);
+      box-shadow: 0 0 26px rgba(232, 194, 122, 0.15);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 3.5s ease-in-out;
-      margin-bottom: 12px;
+      transition: transform 3.6s ease-in-out, box-shadow 1s ease;
     }
-    .breath-circle.inhale { transform: scale(1.25); }
-    .breath-circle.hold { transform: scale(1.25); box-shadow: 0 0 24px rgba(232,194,122,0.35); }
-    .breath-circle.exhale { transform: scale(0.86); }
+    .breath-circle.inhale { transform: scale(1.22); box-shadow: 0 0 34px rgba(232, 194, 122, 0.32); }
+    .breath-circle.hold { transform: scale(1.25); box-shadow: 0 0 42px rgba(243, 206, 132, 0.42); }
+    .breath-circle.exhale { transform: scale(0.82); box-shadow: 0 0 12px rgba(232, 194, 122, 0.08); transition: transform 6.8s ease-in-out, box-shadow 2s ease; }
 
     /* Grounding 5-4-3-2-1 */
     .ground-step {
@@ -496,15 +676,85 @@
       color: var(--gold-strong);
     }
 
-    /* Thought & Session Bag items */
+    /* Morning ready banner */
+    .morning-banner {
+      background: linear-gradient(135deg, rgba(232, 194, 122, 0.16), rgba(122, 162, 255, 0.09));
+      border: 1px solid rgba(232, 194, 122, 0.36);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: #f8ecd2;
+    }
+
+    /* Thought & Session Bag items + Morning unlock / dissolve effects */
     .thought-item {
+      position: relative;
       background: rgba(255,255,255,0.03);
       border: 1px solid var(--border-soft);
       border-radius: 13px;
       padding: 12px;
       margin-bottom: 9px;
+      overflow: visible;
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s ease;
     }
     .thought-item.in-bag { border-color: rgba(232, 194, 122, 0.5); }
+    .thought-item.just-unlocked {
+      animation: morningUnlock 0.85s ease;
+    }
+    @keyframes morningUnlock {
+      0% { transform: scale(0.97); border-color: var(--gold-strong); box-shadow: 0 0 26px rgba(243, 206, 132, 0.45); background: rgba(232, 194, 122, 0.14); }
+      100% { transform: scale(1); border-color: var(--border-soft); box-shadow: none; background: rgba(255,255,255,0.03); }
+    }
+    .thought-item.dissolving > :not(.dissolve-canvas) {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(-6px) scale(0.98);
+      transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s ease;
+      pointer-events: none;
+    }
+    .thought-item.dissolving {
+      border-color: rgba(232, 194, 122, 0.25);
+      background: transparent;
+    }
+    .dissolve-canvas {
+      position: absolute;
+      left: -12px;
+      top: -40px;
+      width: calc(100% + 24px);
+      height: calc(100% + 52px);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Fly-to-bag floating token */
+    .fly-token {
+      position: fixed;
+      z-index: 3500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3ce84, #d6a650);
+      color: #16140f;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(232, 194, 122, 0.55);
+      pointer-events: none;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    .nav-badge.pulse-hit {
+      animation: badgePulse 0.65s ease;
+    }
+    @keyframes badgePulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 206, 132, 0.7); }
+      45% { transform: scale(1.45); box-shadow: 0 0 14px 4px rgba(243, 206, 132, 0.6); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 206, 132, 0); }
+    }
+
     .thought-meta {
       display: flex;
       justify-content: space-between;
@@ -577,11 +827,11 @@
     }
     .nav-badge.show { display: inline-block; }
 
-    /* Modals & Overlays */
+    /* Modals & Safe Ritual / Night Sky Overlay */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.82);
+      background: rgba(5, 8, 18, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -600,6 +850,82 @@
       padding: 18px;
     }
 
+    .ritual-overlay {
+      position: fixed;
+      inset: 0;
+      background: #050814;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
+      z-index: 2500;
+      transition: filter 2.2s ease;
+    }
+    .ritual-overlay.open { display: flex; animation: fadeIn 0.28s ease; }
+    .ritual-overlay.sleep-dimmed {
+      filter: brightness(0.62);
+    }
+    .ritual-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 310px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 194, 122, 0.22);
+      background: #070b1a;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .ritual-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ritual-text-block {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      margin-top: 16px;
+      min-height: 62px;
+      transition: opacity 0.6s ease;
+    }
+    .ritual-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-strong);
+      margin-bottom: 4px;
+    }
+    .ritual-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .ritual-actions {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+    .ritual-actions.ready {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ritual-quiet-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(232, 194, 122, 0.22);
+      color: #dbe3f5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -615,7 +941,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 2000;
+      z-index: 3000;
       max-width: 90vw;
       text-align: center;
     }
@@ -650,18 +976,19 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" id="twilightBtn" title="Тёплый ночной режим Сумерки">🕯 Сумерки</button>
+        <button type="button" class="icon-btn" id="uiSoundBtn" title="Звук замка и мягких сигналов">🔔 Звук</button>
+        <button type="button" class="icon-btn" id="twilightBtn" title="Тёплый ночной режим Сумерки">🕯 Сумерки</button>
       </div>
     </header>
 
     <!-- TAB 1: СЕЙФ -->
     <section class="tab-panel active" id="tab-vault">
       <div class="anchor-box">
-        <div class="anchor-text" id="anchorText">Ночь — время для отдыха, а не для решения жизненных задач.</div>
-        <button class="icon-btn" id="nextAnchorBtn" title="Другая фраза-якорь">↻</button>
+        <div class="anchor-text" id="anchorText">Ночь - время для отдыха, а не для решения жизненных задач.</div>
+        <button type="button" class="icon-btn" id="nextAnchorBtn" title="Другая поддерживающая фраза">↻</button>
       </div>
 
-      <button class="sleep-shortcut" id="goSleepToolsBtn">
+      <button type="button" class="sleep-shortcut" id="goSleepToolsBtn">
         <span>✨ Инструменты для сна и голос психолога</span>
         <span>→</span>
       </button>
@@ -677,7 +1004,7 @@
           <button type="button" class="chip" data-preset="Просто накрыла тревога без явной причины, в теле чувствую ">Тревога без причины</button>
         </div>
 
-        <textarea id="thoughtInput" placeholder="Напишите всё, что мешает уснуть — сейф сохранит это локально на вашем устройстве до утра..."></textarea>
+        <textarea id="thoughtInput" placeholder="Напишите всё, что мешает уснуть - сейф сохранит это локально на вашем устройстве до утра..."></textarea>
 
         <div class="rec-row">
           <button type="button" class="rec-btn" id="recordBtn">🎙 Записать голосом</button>
@@ -690,16 +1017,31 @@
         </div>
         <input type="range" id="anxSlider" min="1" max="10" value="4" />
         <div class="adaptive-hint" id="adaptiveHint">
-          <span id="adaptiveHintText">Умеренная тревога: после сейфа подойдёт дыхание 4-7-8.</span>
+          <span id="adaptiveHintText">Спокойный фон: после сейфа подойдёт дыхание 4-7-8.</span>
           <button type="button" class="btn btn-sm btn-outline-gold" id="adaptiveActionBtn">Перейти</button>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;">
           <label for="unlockTimeInput" class="small muted">Открыть сейф утром в:</label>
           <input type="time" id="unlockTimeInput" value="09:00" style="width:120px;padding:7px 10px;" />
         </div>
 
-        <button type="button" class="btn btn-primary" id="lockThoughtBtn">🔒 Запереть в сейф до утра</button>
+        <!-- Тактильный замок: зажми и поверни -->
+        <div class="lock-dial-zone">
+          <div class="small muted" id="lockDialHint" style="text-align:center;">Зажмите ручку сейфа на 1.5 сек, чтобы повернуть замок</div>
+          <div class="lock-dial-wrap">
+            <svg class="lock-ring-svg" viewBox="0 0 124 124" aria-hidden="true">
+              <circle cx="62" cy="62" r="56" fill="none" stroke="rgba(232,194,122,0.16)" stroke-width="4.5" />
+              <circle id="lockRingProgress" cx="62" cy="62" r="56" fill="none" stroke="#f3ce84" stroke-width="5" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
+            </svg>
+            <button type="button" class="lock-dial-btn" id="holdLockDialBtn">
+              <div class="dial-rotor" id="lockDialRotor"></div>
+              <span class="dial-label-ico" id="lockDialIcon">🔒</span>
+              <span class="dial-label-main" id="lockDialText">ЗАЖМИ<br/>И ЗАПРИ</span>
+            </button>
+          </div>
+          <button type="button" class="lock-quick-link" id="lockThoughtBtn">Или запереть одним нажатием</button>
+        </div>
       </div>
 
       <!-- Письмо себе на ночь -->
@@ -710,7 +1052,7 @@
         </div>
         <div id="nightLetterView" class="muted" style="white-space:pre-wrap;"></div>
         <div id="nightLetterEditWrap" style="display:none;margin-top:8px;">
-          <textarea id="nightLetterInput" placeholder="Напишите себе тёплую фразу в спокойном состоянии — она поддержит вас ночью..."></textarea>
+          <textarea id="nightLetterInput" placeholder="Напишите себе тёплую фразу в спокойном состоянии - она поддержит вас ночью..."></textarea>
           <div class="btn-row" style="margin-top:8px;">
             <button type="button" class="btn btn-sm btn-primary" id="saveLetterBtn">Сохранить письмо</button>
             <button type="button" class="btn btn-sm btn-secondary" id="cancelLetterBtn">Отмена</button>
@@ -725,17 +1067,17 @@
           <button type="button" class="btn btn-sm btn-outline-gold" id="calmNightBtn">Спокойная ночь</button>
         </div>
         <div class="strip-14" id="strip14"></div>
-        <div class="muted small">Без серий и чувства вины: золото — спокойная ночь, синий — мысль заперта в сейф.</div>
+        <div class="muted small">Без серий и чувства вины: золото - спокойная ночь, синий - мысль заперта в сейф.</div>
       </div>
     </section>
 
     <!-- TAB 2: СПОКОЙСТВИЕ -->
     <section class="tab-panel" id="tab-calm">
-      <!-- Голос психолога (2 аудиогайда) -->
-      <div class="card gold-border">
+      <!-- Голос психолога (2 аудиогайда с живой световой волной) -->
+      <div class="card gold-border" id="voiceGuidesSection">
         <div class="card-title">
           <span>🎧 Голос психолога</span>
-          <span class="tag-pill gold">2–3 мин</span>
+          <span class="tag-pill gold">2-3 мин</span>
         </div>
         <div class="muted small" style="margin-bottom:10px;">Короткие аудиопрактики голосом Дениса Дерябкина. После первого прослушивания сохраняются для работы без сети.</div>
 
@@ -744,16 +1086,17 @@
             <button type="button" class="guide-play" id="playGuide1">▶</button>
             <div class="guide-meta">
               <div class="guide-title">Успокоиться перед сном</div>
-              <div class="guide-sub">Мягкий переход из режима «думаю» в отдых</div>
+              <div class="guide-sub">Мягкий переход из режима "думаю" в отдых</div>
             </div>
           </div>
+          <canvas class="guide-wave-canvas" id="guideWave1" aria-hidden="true"></canvas>
           <div class="guide-progress-row">
             <span id="timeGuide1">00:00</span>
             <input type="range" id="seekGuide1" min="0" max="100" value="0" />
             <span id="durGuide1">~02:30</span>
           </div>
           <div class="guide-status" id="statusGuide1"></div>
-          <audio id="audioGuide1" preload="metadata" src="./calm_night.mp3"></audio>
+          <audio id="audioGuide1" preload="none" src="./calm_night.mp3"></audio>
         </div>
 
         <div class="guide-card" id="guideCard2">
@@ -764,18 +1107,19 @@
               <div class="guide-sub">Быстрое возвращение опоры в теле здесь и сейчас</div>
             </div>
           </div>
+          <canvas class="guide-wave-canvas" id="guideWave2" aria-hidden="true"></canvas>
           <div class="guide-progress-row">
             <span id="timeGuide2">00:00</span>
             <input type="range" id="seekGuide2" min="0" max="100" value="0" />
             <span id="durGuide2">~02:30</span>
           </div>
           <div class="guide-status" id="statusGuide2"></div>
-          <audio id="audioGuide2" preload="metadata" src="./grounding_voice.mp3"></audio>
+          <audio id="audioGuide2" preload="none" src="./grounding_voice.mp3"></audio>
         </div>
       </div>
 
-      <!-- 3 офлайн-звука на 1 час -->
-      <div class="card">
+      <!-- 3 офлайн-звука на 1 час + живые ночные фоны -->
+      <div class="card" id="sleepSoundsSection">
         <div class="card-title">
           <span>🌧 Офлайн-звуки для сна (1 час)</span>
           <span class="small muted" id="soundTimerLabel">Выкл</span>
@@ -783,57 +1127,68 @@
         <div class="sound-grid">
           <button type="button" class="sound-btn" id="sndRain" data-sound="rain">🌧<br/>Дождь</button>
           <button type="button" class="sound-btn" id="sndPink" data-sound="pink">🌊<br/>Розовый</button>
-          <button type="button" class="sound-btn" id="sndWhite" data-sound="white">☁️<br/>Белый шум</button>
+          <button type="button" class="sound-btn" id="sndWhite" data-sound="white">✨<br/>Белый шум</button>
+        </div>
+        <div class="sleep-viz-box" id="sleepVizBox" title="Нажмите, чтобы слегка подсветить ночной фон">
+          <canvas class="sleep-viz-canvas" id="sleepVizCanvas" aria-hidden="true"></canvas>
+          <div class="sleep-viz-caption">
+            <span id="sleepVizLabel">Выберите звук - запустится спокойный ночной фон</span>
+            <span id="sleepVizDimHint"></span>
+          </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <span class="small muted">Громкость</span>
           <input type="range" id="soundVolume" min="0" max="100" value="45" />
           <button type="button" class="btn btn-sm btn-secondary" id="stopSoundBtn">Стоп</button>
         </div>
-        <div class="muted small" style="margin-top:6px;">Генерируются прямо на устройстве (подходят и для сна младенцев), работают без интернета.</div>
+        <div class="muted small" style="margin-top:6px;">Генерируются прямо на устройстве (подходят и для сна младенцев), экран мягко приглушается через 25 сек.</div>
       </div>
 
-      <!-- Дыхание 4-7-8 и физиологический вдох -->
-      <div class="card">
+      <!-- Ночное дыхание с закрытыми глазами (лунная сфера) -->
+      <div class="card" id="breathSection">
         <div class="card-title">
-          <span>🌬 Дыхание для нервной системы</span>
+          <span>🌬 Ночное дыхание (можно с закрытыми глазами)</span>
         </div>
         <div class="chips">
           <button type="button" class="chip active" id="mode478Btn">4-7-8 (перед сном)</button>
-          <button type="button" class="chip" id="modePhysBtn">Физиологический вдох</button>
+          <button type="button" class="chip" id="modePhysBtn">Спокойный двойной вдох</button>
         </div>
-        <div class="breath-stage">
-          <div class="breath-circle" id="breathCircle">
-            <div id="breathPhase" style="font-weight:700;font-size:14px;">Готовы</div>
-            <div id="breathCount" style="font-size:20px;font-weight:700;color:var(--gold-strong);">—</div>
+        <div class="lunar-breath-box">
+          <div class="breath-orbit" id="breathOrbit">
+            <div class="breath-halo h1"></div>
+            <div class="breath-halo h2"></div>
+            <div class="breath-circle" id="breathCircle">
+              <div id="breathPhase" style="font-weight:700;font-size:13.5px;color:#f5ead2;">Готовы</div>
+              <div id="breathCount" style="font-size:21px;font-weight:700;color:var(--gold-strong);">-</div>
+            </div>
           </div>
-          <div class="muted small" id="breathDesc" style="text-align:center;margin-bottom:10px;">Вдох 4 сек → задержка 7 сек → плавный выдох 8 сек.</div>
+          <div class="muted small" id="breathDesc" style="text-align:center;margin-bottom:10px;">Вдох 4 сек - задержка 7 сек - плавный выдох 8 сек. На выдохе тишина, чтобы спокойно закрыть глаза.</div>
           <button type="button" class="btn btn-outline-gold btn-sm" id="toggleBreathBtn">Начать дыхание</button>
         </div>
       </div>
 
       <!-- Заземление 5-4-3-2-1 -->
-      <div class="card">
+      <div class="card" id="groundSection">
         <div class="card-title">
           <span>🌿 Заземление 5-4-3-2-1</span>
           <button type="button" class="btn btn-sm btn-secondary" id="resetGroundBtn">Сброс</button>
         </div>
         <div id="groundList">
-          <div class="ground-step" data-g="5"><b>5</b> — Назовите 5 предметов, которые видите вокруг</div>
-          <div class="ground-step" data-g="4"><b>4</b> — Ощутите 4 касания (одеяло, подушка, стопы, воздух)</div>
-          <div class="ground-step" data-g="3"><b>3</b> — Услышьте 3 любых звука (даже тихих)</div>
-          <div class="ground-step" data-g="2"><b>2</b> — Заметьте 2 запаха (или представьте любимые)</div>
-          <div class="ground-step" data-g="1"><b>1</b> — Почувствуйте 1 вкус или сделайте глоток воды</div>
+          <div class="ground-step" data-g="5"><b>5</b> - Назовите 5 предметов, которые видите вокруг</div>
+          <div class="ground-step" data-g="4"><b>4</b> - Ощутите 4 касания (одеяло, подушка, стопы, воздух)</div>
+          <div class="ground-step" data-g="3"><b>3</b> - Услышьте 3 любых звука (даже тихих)</div>
+          <div class="ground-step" data-g="2"><b>2</b> - Заметьте 2 запаха (или представьте любимые)</div>
+          <div class="ground-step" data-g="1"><b>1</b> - Почувствуйте 1 вкус или сделайте глоток воды</div>
         </div>
       </div>
 
-      <!-- SOS протокол Стоп-кран + 4 кризисные линии -->
+      <!-- Экстренная помощь (9-10) + 4 кризисные линии -->
       <div class="card sos-card" id="sosSection">
         <div class="card-title">
-          <span>🛑 SOS-протокол «Стоп-кран» (9–10)</span>
+          <span>🛑 Экстренная пауза "Стоп-кран" (9-10)</span>
           <span class="tag-pill red" id="sosTimerText">01:30</span>
         </div>
-        <div class="muted small" style="margin-bottom:10px;">Если накрыла паника или сильное напряжение: умойтесь холодной водой, упритесь стопами в пол и запустите 90-секундный таймер — пик адреналина естественным образом спадёт.</div>
+        <div class="muted small" style="margin-bottom:10px;">Если накрыла паника или сильное напряжение: умойтесь холодной водой, упритесь стопами в пол и запустите 90-секундный таймер - пик тревоги естественным образом спадёт.</div>
         <button type="button" class="btn btn-danger" style="width:100%;margin-bottom:12px;" id="sosTimerBtn">Запустить таймер 90 секунд</button>
 
         <div class="small" style="font-weight:700;margin-bottom:8px;color:#ffd0d0;">Бесплатная круглосуточная помощь 24/7:</div>
@@ -852,8 +1207,12 @@
         <button type="button" class="subtab" data-sub="summary" id="subSummaryBtn">Сводка 7 дн.</button>
       </div>
 
-      <!-- SUB 1: Все записи и КПТ-разбор -->
+      <!-- SUB 1: Все записи и Утренний разбор -->
       <div id="subpanel-thoughts">
+        <div id="morningReadyBanner" class="morning-banner" style="display:none;">
+          <span id="morningReadyText">🌅 Утро наступило - мысли готовы к спокойному разбору</span>
+          <span class="tag-pill gold" id="morningReadyCount">0</span>
+        </div>
         <div id="thoughtsList"></div>
       </div>
 
@@ -864,12 +1223,12 @@
             <span>🎒 Копилка к сессии</span>
             <span class="tag-pill gold" id="bagGoalPill">0 тем</span>
           </div>
-          <div class="muted small" style="margin-bottom:10px;">Собирайте 3–5 главных тем между встречами: отмечайте галочкой мысли из утреннего разбора или добавляйте заметку на ходу.</div>
+          <div class="muted small" style="margin-bottom:10px;">Собирайте 3-5 главных тем между встречами: отмечайте галочкой мысли из утреннего разбора или добавляйте заметку на ходу.</div>
 
           <div class="chips" id="bagTagChips">
             <button type="button" class="chip active" data-bagtag="Обсудить">💬 Обсудить</button>
             <button type="button" class="chip" data-bagtag="Триггер">⚡ Триггер</button>
-            <button type="button" class="chip" data-bagtag="Инсайт">💡 Инсайт</button>
+            <button type="button" class="chip" data-bagtag="Наблюдение">💡 Наблюдение</button>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:10px;">
             <input type="text" id="bagQuickInput" placeholder="Короткая тема для встречи с психологом..." />
@@ -891,8 +1250,8 @@
           <div class="stat-grid">
             <div class="stat-box"><div class="stat-val" id="statLocked7">0</div><div class="stat-lbl">Мыслей заперто</div></div>
             <div class="stat-box"><div class="stat-val" id="statCalm7">0</div><div class="stat-lbl">Спокойных ночей</div></div>
-            <div class="stat-box"><div class="stat-val" id="statAvgNight">—</div><div class="stat-lbl">Ср. тревога ночью</div></div>
-            <div class="stat-box"><div class="stat-val" id="statAvgMorning">—</div><div class="stat-lbl">Ср. утром (КПТ)</div></div>
+            <div class="stat-box"><div class="stat-val" id="statAvgNight">-</div><div class="stat-lbl">Ср. тревога ночью</div></div>
+            <div class="stat-box"><div class="stat-val" id="statAvgMorning">-</div><div class="stat-lbl">Ср. утром (разбор)</div></div>
           </div>
           <div class="muted small" id="summaryBagLine" style="margin-bottom:10px;"></div>
           <div class="btn-row">
@@ -911,9 +1270,9 @@
           <span>📱 Офлайн-режим (PWA)</span>
           <span class="tag-pill green" id="pwaStatusBadge">Проверка...</span>
         </div>
-        <div class="muted small" style="margin-bottom:10px;">Установите «Сейф» как иконку на экран «Домой» — приложение будет открываться за секунду даже ночью в авиарежиме и без сбоев связи.</div>
-        <button type="button" class="btn btn-outline-gold btn-sm" id="installPwaBtn" style="display:none;width:100%;margin-bottom:8px;">📲 Установить на экран «Домой»</button>
-        <div class="muted small" id="pwaManualTip">На iPhone: откройте ссылку в Safari → «Поделиться» → «На экран «Домой»». На Android: меню браузера (⋮) → «Добавить на главный экран».</div>
+        <div class="muted small" style="margin-bottom:10px;">Установите "Сейф" как иконку на экран "Домой" - приложение будет открываться за секунду даже ночью в авиарежиме и без сбоев связи.</div>
+        <button type="button" class="btn btn-outline-gold btn-sm" id="installPwaBtn" style="display:none;width:100%;margin-bottom:8px;">📲 Установить на экран "Домой"</button>
+        <div class="muted small" id="pwaManualTip">На iPhone: откройте ссылку в Safari - "Поделиться" - "На экран Домой". На Android: меню браузера (⋮) - "Добавить на главный экран".</div>
       </div>
 
       <!-- Консультация Дениса -->
@@ -942,14 +1301,14 @@
       <!-- Резервная копия и удаление -->
       <div class="card">
         <div class="card-title"><span>💾 Резервная копия и удаление</span></div>
-        <div class="muted small" style="margin-bottom:10px;">Все текстовые мысли, разборы и копилка к сессии можно сохранить в файл `.json` или полностью стереть с устройства.</div>
+        <div class="muted small" style="margin-bottom:10px;">Все текстовые мысли, разборы и копилка к сессии можно сохранить в файл .json или полностью стереть с устройства.</div>
         <div class="btn-row" style="margin-bottom:8px;">
           <button type="button" class="btn btn-sm btn-secondary" id="exportJsonBtn">⬇ Скачать бэкап (.json)</button>
           <button type="button" class="btn btn-sm btn-secondary" id="importJsonBtn">⬆ Восстановить (.json)</button>
           <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-sm btn-secondary" id="shredderBtn">🗑 Шредер (очистить мысли)</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="shredderBtn">🗑 Очистить все мысли</button>
           <button type="button" class="btn btn-sm btn-danger" id="wipeAllBtn">⚠️ Удалить все данные</button>
         </div>
       </div>
@@ -957,8 +1316,8 @@
       <!-- Приватность и границы -->
       <div class="card">
         <div class="card-title"><span>🛡 Приватность и границы самопомощи</span></div>
-        <p class="muted small" style="margin:0 0 8px;"><b>Приватность:</b> ваши мысли, голосовые записи, письмо себе и «Копилка к сессии» хранятся только локально в памяти вашего браузера (`localStorage` и `IndexedDB`) и никуда не отправляются. Для понимания посещаемости подключена обезличенная Яндекс.Метрика (счётчик 115109930) с полностью отключённым Вебвизором — без доступа к текстам и аудио.</p>
-        <p class="muted small" style="margin:0 0 8px;"><b>Границы:</b> «Сейф ночных мыслей» — инструмент бережной самопомощи. Он не является медицинской услугой, постановкой диагноза и не заменяет психотерапию или обращение к врачу при тяжёлых состояниях.</p>
+        <p class="muted small" style="margin:0 0 8px;"><b>Приватность:</b> ваши мысли, голосовые записи, письмо себе и "Копилка к сессии" хранятся только локально в памяти вашего браузера (localStorage и IndexedDB) и никуда не отправляются. Для понимания посещаемости подключена обезличенная Яндекс.Метрика (счётчик 115109930) с полностью отключённым Вебвизором - без доступа к текстам и аудио.</p>
+        <p class="muted small" style="margin:0 0 8px;"><b>Границы:</b> "Сейф ночных мыслей" - инструмент бережной самопомощи. Он не является медицинской услугой, постановкой диагноза и не заменяет психотерапию или обращение к врачу при тяжёлых состояниях.</p>
         <div class="small" style="font-weight:700;margin:8px 0 6px;color:#ffd0d0;">Кризисные линии 24/7:</div>
         <a class="crisis-item" href="tel:+74959895050"><span>МЧС (экстренная)</span><span class="crisis-num">+7 (495) 989-50-50</span></a>
         <a class="crisis-item" href="tel:88003334434"><span>Линия доверия РФ</span><span class="crisis-num">8-800-333-44-34</span></a>
@@ -977,16 +1336,35 @@
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="vault"><span class="ico">🔒</span><span>Сейф</span></button>
       <button type="button" class="nav-btn" data-tab="calm"><span class="ico">🌙</span><span>Спокойствие</span></button>
-      <button type="button" class="nav-btn" data-tab="morning"><span class="ico">🌅</span><span>Утро/Копилка</span><span class="nav-badge" id="navBagBadge">0</span></button>
+      <button type="button" class="nav-btn" data-tab="morning" id="navMorningBtn"><span class="ico">🌅</span><span>Утро/Копилка</span><span class="nav-badge" id="navBagBadge">0</span></button>
       <button type="button" class="nav-btn" data-tab="settings"><span class="ico">⚙️</span><span>Настройки</span></button>
     </div>
   </nav>
 
-  <!-- MODAL: Утренний КПТ-разбор -->
+  <!-- OVERLAY: Ритуал запирания сейфа + Живое ночное небо "В безопасности до утра" -->
+  <div class="ritual-overlay" id="vaultRitualOverlay">
+    <div class="ritual-canvas-wrap">
+      <canvas class="ritual-canvas" id="vaultRitualCanvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="ritual-text-block">
+      <div class="ritual-title" id="ritualTitle">Убираем мысль в сейф...</div>
+      <div class="ritual-sub" id="ritualSub">Сейчас дверца закроется до утра</div>
+    </div>
+    <div class="ritual-actions" id="ritualActions">
+      <div class="btn-row">
+        <button type="button" class="ritual-quiet-btn" id="ritualGoVoiceBtn" style="flex:1;">🎧 Голос психолога</button>
+        <button type="button" class="ritual-quiet-btn" id="ritualGoSoundsBtn" style="flex:1;">🌧 Звуки сна</button>
+      </div>
+      <button type="button" class="ritual-quiet-btn" id="ritualGoSosBtn" style="display:none;border-color:rgba(239,107,107,0.5);color:#ffb4b4;">🛑 Открыть экстренную помощь (9-10)</button>
+      <button type="button" class="ritual-quiet-btn" id="ritualCloseBtn" style="color:var(--muted);">Спокойной ночи - закрыть</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Утренний разбор -->
   <div class="modal-backdrop" id="cbtModal">
     <div class="modal-box">
       <div class="card-title">
-        <span>🌅 Утренний КПТ-разбор</span>
+        <span>🌅 Утренний разбор</span>
         <button type="button" class="btn btn-sm btn-secondary" id="closeCbtBtn">✕</button>
       </div>
       <div class="muted small" id="cbtOriginalText" style="padding:9px;background:rgba(255,255,255,0.04);border-radius:10px;margin-bottom:10px;white-space:pre-wrap;"></div>
@@ -997,15 +1375,15 @@
       </div>
       <input type="range" id="cbtMorningSlider" min="0" max="10" value="3" />
 
-      <label class="small muted" style="display:block;margin:10px 0 4px;">1. Что здесь факт, а что тревожный прогноз?</label>
-      <textarea id="cbtFactInput" style="min-height:62px;" placeholder="Например: факт — сложный разговор завтра; прогноз — всё пойдёт ужасно."></textarea>
+      <label class="small muted" style="display:block;margin:10px 0 4px;">1. Что здесь факт, а что ночной тревожный прогноз?</label>
+      <textarea id="cbtFactInput" style="min-height:62px;" placeholder="Например: факт - сложный разговор завтра; прогноз - всё пойдёт ужасно."></textarea>
 
       <label class="small muted" style="display:block;margin:8px 0 4px;">2. Что самое реалистичное и один маленький шаг (или отпустить)?</label>
       <textarea id="cbtStepInput" style="min-height:62px;" placeholder="Один спокойный шаг на сегодня или решение отпустить мысль."></textarea>
 
       <label style="display:flex;align-items:center;gap:9px;margin:12px 0;padding:10px;border-radius:11px;background:var(--gold-bg);border:1px solid var(--border);cursor:pointer;">
         <input type="checkbox" id="cbtToBagCheckbox" style="width:18px;height:18px;accent-color:var(--gold);" />
-        <span class="small" style="color:var(--gold-strong);font-weight:600;">🎒 Вынести в «Копилку к сессии» с психологом</span>
+        <span class="small" style="color:var(--gold-strong);font-weight:600;">🎒 Вынести в "Копилку к сессии" с психологом</span>
       </label>
 
       <div class="btn-row">
@@ -1051,47 +1429,48 @@
       const PLATFORM = 'tg';
       const SHARE_URL = 'https://t.me/DeryabkinVaultBot';
       const CONTACT_URL = 'https://vk.ru/denderyabkin';
-      const CONTACT_HINT = 'Текст скопирован! Откроется страница Дениса — вставьте сообщение или перешлите в Telegram.';
+      const CONTACT_HINT = 'Текст скопирован! Откроется страница Дениса - вставьте сообщение или перешлите в Telegram.';
 
       const STORAGE_KEY = 'night_vault_state_v2';
       const ANCHORS = [
-        'Ночь — время для отдыха, а не для решения жизненных задач.',
+        'Ночь - время для отдыха, а не для решения жизненных задач.',
         'Утром у мозга будет в разы больше ресурса, чем сейчас.',
-        'Мысль, запертая в сейф, не потеряется — ей не нужно дежурить в голове.',
+        'Мысль, запертая в сейф, не потеряется - ей не нужно дежурить в голове.',
         'Прямо сейчас от вас не требуется ничего чинить или доказывать.',
         'Тревога ночью звучит громче, но это не делает её правдой.',
         'Вы в безопасности. Тело может просто лежать и дышать.',
-        'Не обязательно сразу заснуть — достаточно просто отдохнуть.',
+        'Не обязательно сразу заснуть - достаточно просто отдохнуть.',
         'Завтрашние задачи принадлежат завтрашнему дню.',
-        'Сейчас самая важная забота о себе — отложить раздумья до света.',
+        'Сейчас самая важная забота о себе - отложить раздумья до света.',
         'Один длинный спокойный выдох уже подаёт телу сигнал замедлиться.'
       ];
 
       const ONBOARD_STEPS = [
         {
           title: '🌙 Заприте тревогу до утра',
-          text: 'Когда перед сном крутятся мысли, выгрузите их текстом или голосом в Сейф и выберите время утреннего открытия. Голова получит разрешение отдохнуть.'
+          text: 'Когда перед сном крутятся мысли, выгрузите их текстом или голосом в Сейф и зажмите ручку замка. Голова получит разрешение отдохнуть.'
         },
         {
-          title: '🎧 Голос, звуки и дыхание',
-          text: 'Внутри есть 3 офлайн-звука на 1 час, дыхание 4-7-8, заземление 5-4-3-2-1, SOS-протокол и короткие аудиопрактики голосом психолога.'
+          title: '🎧 Голос, звуки и ночное дыхание',
+          text: 'Внутри есть 3 офлайн-звука на 1 час с мягкими ночными фонами, дыхание с закрытыми глазами, заземление 5-4-3-2-1 и короткие аудиопрактики голосом психолога.'
         },
         {
           title: '🎒 Утренний разбор и Копилка',
-          text: 'Утром перечитайте запись на свежую голову. Важные темы можно одним нажатием отправить в «Копилку к сессии», чтобы не забыть обсудить их с психологом.'
+          text: 'Утром перечитайте запись на свежую голову. Ненужные страхи можно мягко отпустить, а важные темы - отправить в "Копилку к сессии" с психологом.'
         },
         {
           title: '🛡 Приватность, офлайн и границы',
-          text: 'Все записи хранятся только на вашем устройстве. Вы можете добавить Сейф на экран «Домой» для работы без интернета. Важно: это инструмент самопомощи, он не заменяет врача или психотерапию.'
+          text: 'Все записи хранятся только на вашем устройстве. Вы можете добавить Сейф на экран "Домой" для работы без интернета. Важно: это инструмент самопомощи, он не заменяет врача или психотерапию.'
         }
       ];
 
       const DEFAULT_STATE = {
         thoughts: [],
-        sessionBag: [], // { id, text, tag, createdAt, discussed, sourceThoughtId }
-        calmNights: {}, // 'YYYY-MM-DD': true
+        sessionBag: [],
+        calmNights: {},
         nightLetter: 'Пожалуйста, не решай сейчас сложные вопросы. Всё, что важно, мы спокойно разберём утром на свежую голову. Сейчас можно просто выдохнуть.',
         twilight: false,
+        soundEnabled: true,
         pin: '',
         onboardDone: false,
         lastAnchorIdx: 0
@@ -1109,6 +1488,23 @@
       let currentCbtId = null;
       let selectedBagTag = 'Обсудить';
       let deferredPwaPrompt = null;
+      let justUnlockedId = null;
+
+      // Audio contexts & visual RAF handles
+      let audioCtx = null;
+      let soundNode = null;
+      let soundGain = null;
+      let activeSoundType = null;
+      let soundEndTime = 0;
+      let soundStartTime = 0;
+      let soundCountdownInterval = null;
+      let sleepVizRaf = null;
+      let sleepVizBrightUntil = 0;
+      let ritualRaf = null;
+      let ritualDimTimer = null;
+      let lockHoldRaf = null;
+      let lockHoldState = { holding: false, startTs: 0, lastClickIdx: -1 };
+      const guideWaveRafs = { 1: null, 2: null };
 
       // Platform SDK init
       function initPlatform() {
@@ -1136,7 +1532,7 @@
           } else if (PLATFORM === 'tg' && window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
             window.Telegram.WebApp.HapticFeedback.impactOccurred(style || 'light');
           } else if (navigator.vibrate) {
-            navigator.vibrate(style === 'heavy' ? 40 : 18);
+            navigator.vibrate(style === 'heavy' ? 38 : (style === 'medium' ? 22 : 12));
           }
         } catch (e) {}
       }
@@ -1186,6 +1582,142 @@
         el.classList.add('show');
         clearTimeout(el._t);
         el._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      // === WEB AUDIO SYNTHESIZED MECHANICAL & NIGHT CHIMES (offline, 0 KB) ===
+      function ensureAudioCtx() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playUiSound(kind) {
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (kind === 'dial_tick') {
+            // Crisp gentle mechanical safe dial click
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1150, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.032);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.085, now + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          } else if (kind === 'safe_bolt') {
+            // Heavy reassuring safe door latch + metallic lock snap
+            const thud = ctx.createOscillator();
+            const tg = ctx.createGain();
+            thud.type = 'sine';
+            thud.frequency.setValueAtTime(155, now);
+            thud.frequency.exponentialRampToValueAtTime(52, now + 0.16);
+            tg.gain.setValueAtTime(0.0001, now);
+            tg.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
+            tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+            thud.connect(tg);
+            tg.connect(ctx.destination);
+            thud.start(now);
+            thud.stop(now + 0.21);
+
+            const latch = ctx.createOscillator();
+            const lg = ctx.createGain();
+            latch.type = 'triangle';
+            latch.frequency.setValueAtTime(680, now + 0.07);
+            latch.frequency.exponentialRampToValueAtTime(260, now + 0.14);
+            lg.gain.setValueAtTime(0.0001, now + 0.07);
+            lg.gain.exponentialRampToValueAtTime(0.09, now + 0.078);
+            lg.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+            latch.connect(lg);
+            lg.connect(ctx.destination);
+            latch.start(now + 0.07);
+            latch.stop(now + 0.16);
+          } else if (kind === 'unlock') {
+            // Soft morning golden unlatch chime
+            [440, 554.37, 659.25].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              const st = now + idx * 0.09;
+              osc.frequency.setValueAtTime(freq, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.exponentialRampToValueAtTime(0.07, st + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, st + 0.45);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(st);
+              osc.stop(st + 0.48);
+            });
+          } else if (kind === 'dissolve') {
+            // Airy shimmering dissolve chord
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              const st = now + idx * 0.07;
+              osc.frequency.setValueAtTime(freq, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.exponentialRampToValueAtTime(0.055, st + 0.04);
+              g.gain.exponentialRampToValueAtTime(0.0001, st + 0.72);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(st);
+              osc.stop(st + 0.76);
+            });
+          } else if (kind === 'bag') {
+            // Warm gentle tuck-in note
+            [587.33, 880].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              const st = now + idx * 0.08;
+              osc.frequency.setValueAtTime(freq, st);
+              g.gain.setValueAtTime(0.0001, st);
+              g.gain.exponentialRampToValueAtTime(0.07, st + 0.018);
+              g.gain.exponentialRampToValueAtTime(0.0001, st + 0.34);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(st);
+              osc.stop(st + 0.36);
+            });
+          } else if (kind === 'breath_in') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(293.66, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.38);
+          } else if (kind === 'breath_hold') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(349.23, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.038, now + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          }
+        } catch (e) {}
       }
 
       // Storage
@@ -1285,7 +1817,7 @@
         setInterval(tick, 1000);
       }
 
-      // Anchor phrases (no consecutive repeats)
+      // Anchor phrases
       function showAnchor(pickNew) {
         if (pickNew) {
           let next = state.lastAnchorIdx;
@@ -1299,11 +1831,17 @@
         if (el) el.textContent = ANCHORS[state.lastAnchorIdx % ANCHORS.length];
       }
 
-      // Twilight mode
       function applyTwilight() {
         document.body.classList.toggle('twilight-mode', !!state.twilight);
         const btn = document.getElementById('twilightBtn');
         if (btn) btn.classList.toggle('active', !!state.twilight);
+      }
+
+      function applyUiSoundUI() {
+        const btn = document.getElementById('uiSoundBtn');
+        if (!btn) return;
+        btn.textContent = state.soundEnabled ? '🔔 Звук' : '🔕 Тихо';
+        btn.classList.toggle('muted-btn', !state.soundEnabled);
       }
 
       // Navigation
@@ -1318,6 +1856,12 @@
           renderThoughts();
           renderSessionBag();
           renderSummary7();
+        } else if (tabName === 'calm') {
+          setTimeout(() => {
+            drawGuideWaveFrame(1, !document.getElementById('audioGuide1').paused, performance.now() / 1000);
+            drawGuideWaveFrame(2, !document.getElementById('audioGuide2').paused, performance.now() / 1000);
+            if (!activeSoundType) drawSleepVizIdle();
+          }, 40);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1358,13 +1902,13 @@
         } else {
           badge.style.background = 'rgba(239, 107, 107, 0.24)';
           badge.style.color = '#ff9c9c';
-          hint.textContent = 'Очень высокая тревога: включите SOS «Стоп-кран» и телесную опору.';
+          hint.textContent = 'Очень высокая тревога: включите экстренную паузу "Стоп-кран" и телесную опору.';
           actBtn.textContent = 'Открыть SOS';
           actBtn.dataset.target = 'sos';
         }
       }
 
-      // Voice Recorder with stream caching & accurate duration
+      // Voice Recorder
       async function toggleRecording() {
         const btn = document.getElementById('recordBtn');
         const status = document.getElementById('recStatus');
@@ -1375,7 +1919,7 @@
         }
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          showToast('Диктофон недоступен в этом браузере — запишите мысль текстом.');
+          showToast('Диктофон недоступен в этом браузере - запишите мысль текстом.');
           return;
         }
 
@@ -1414,6 +1958,420 @@
         }
       }
 
+      // === ANIMATION #2: TACTILE HOLD & TURN SAFE DIAL ===
+      const LOCK_RING_CIRC = 351.86;
+      function setLockDialVisual(progress, turning) {
+        const ring = document.getElementById('lockRingProgress');
+        const rotor = document.getElementById('lockDialRotor');
+        const btn = document.getElementById('holdLockDialBtn');
+        const txt = document.getElementById('lockDialText');
+        const ico = document.getElementById('lockDialIcon');
+        const p = Math.max(0, Math.min(1, progress));
+        if (ring) ring.style.strokeDashoffset = String((LOCK_RING_CIRC * (1 - p)).toFixed(2));
+        if (rotor) rotor.style.transform = `rotate(${(p * 270).toFixed(1)}deg)`;
+        if (btn) btn.classList.toggle('turning', !!turning);
+        if (txt) txt.innerHTML = turning ? 'КРУТИМ<br/>ЗАМОК...' : 'ЗАЖМИ<br/>И ЗАПРИ';
+        if (ico) ico.textContent = p >= 0.99 ? '🔐' : '🔒';
+      }
+
+      function onHoldLockStart(e) {
+        if (e && e.cancelable) e.preventDefault();
+        const input = document.getElementById('thoughtInput');
+        if (!(input.value || '').trim() && !pendingAudioBlob) {
+          showToast('Напишите хотя бы пару слов или запишите голосовую.');
+          haptic('light');
+          return;
+        }
+        ensureAudioCtx();
+        lockHoldState.holding = true;
+        lockHoldState.startTs = performance.now();
+        lockHoldState.lastClickIdx = -1;
+        document.getElementById('lockDialHint').textContent = 'Удерживайте - кодовый замок закрывается...';
+        haptic('light');
+
+        const holdDuration = 1450;
+        const tick = (now) => {
+          if (!lockHoldState.holding) return;
+          const elapsed = now - lockHoldState.startTs;
+          const p = Math.min(1, elapsed / holdDuration);
+          setLockDialVisual(p, true);
+
+          const clickIdx = Math.floor(p * 6);
+          if (clickIdx > lockHoldState.lastClickIdx && clickIdx < 6) {
+            lockHoldState.lastClickIdx = clickIdx;
+            playUiSound('dial_tick');
+            haptic('light');
+          }
+          if (p >= 1) {
+            lockHoldState.holding = false;
+            lockHoldRaf = null;
+            setLockDialVisual(0, false);
+            document.getElementById('lockDialHint').textContent = 'Зажмите ручку сейфа на 1.5 сек, чтобы повернуть замок';
+            lockThought();
+            return;
+          }
+          lockHoldRaf = requestAnimationFrame(tick);
+        };
+        if (lockHoldRaf) cancelAnimationFrame(lockHoldRaf);
+        lockHoldRaf = requestAnimationFrame(tick);
+      }
+
+      function onHoldLockCancel() {
+        if (!lockHoldState.holding) return;
+        lockHoldState.holding = false;
+        if (lockHoldRaf) { cancelAnimationFrame(lockHoldRaf); lockHoldRaf = null; }
+        setLockDialVisual(0, false);
+        document.getElementById('lockDialHint').textContent = 'Удерживайте 1.5 сек до щелчка (или нажмите ссылку ниже)';
+      }
+
+      // === ANIMATION #1 & #4: SAFE LOCKING RITUAL -> LIVING NIGHT SKY "В БЕЗОПАСНОСТИ ДО УТРА" ===
+      function stopRitualOverlay() {
+        if (ritualRaf) { cancelAnimationFrame(ritualRaf); ritualRaf = null; }
+        if (ritualDimTimer) { clearTimeout(ritualDimTimer); ritualDimTimer = null; }
+        const ov = document.getElementById('vaultRitualOverlay');
+        if (ov) {
+          ov.classList.remove('open');
+          ov.classList.remove('sleep-dimmed');
+        }
+      }
+
+      function playSafeLockRitual(snippetText, unlockStr, anxietyVal) {
+        stopRitualOverlay();
+        const overlay = document.getElementById('vaultRitualOverlay');
+        const canvas = document.getElementById('vaultRitualCanvas');
+        const titleEl = document.getElementById('ritualTitle');
+        const subEl = document.getElementById('ritualSub');
+        const actionsEl = document.getElementById('ritualActions');
+        const sosBtn = document.getElementById('ritualGoSosBtn');
+        if (!overlay || !canvas) return;
+
+        overlay.classList.add('open');
+        overlay.classList.remove('sleep-dimmed');
+        actionsEl.classList.remove('ready');
+        sosBtn.style.display = anxietyVal >= 9 ? 'block' : 'none';
+        titleEl.textContent = 'Складываем мысль в сейф...';
+        subEl.textContent = 'Она надёжно сохранится до утра';
+
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(260, Math.round(rect.width || 340));
+        const H = Math.max(240, Math.round(rect.height || 310));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Starfield + clouds for living night sky
+        const stars = [];
+        for (let i = 0; i < 42; i++) {
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * (H * 0.78),
+            r: 0.7 + Math.random() * 1.5,
+            ph: Math.random() * Math.PI * 2,
+            spd: 1.1 + Math.random() * 1.8
+          });
+        }
+        const motes = [];
+        for (let i = 0; i < 20; i++) {
+          motes.push({
+            x: W * 0.5 + (Math.random() - 0.5) * 90,
+            y: H * 0.45 + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 10,
+            vy: -(10 + Math.random() * 18),
+            r: 1.1 + Math.random() * 1.8,
+            ph: Math.random() * Math.PI * 2
+          });
+        }
+
+        const safeSnippet = (snippetText || 'Мысль на ночь').slice(0, 26) + ((snippetText || '').length > 26 ? '...' : '');
+        const startTs = performance.now();
+        let doorSoundPlayed = false;
+        let dialClickCount = 0;
+        let lockedStageEntered = false;
+
+        function drawRoundRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        function render(now) {
+          const t = (now - startTs) / 1000;
+          ctx.clearRect(0, 0, W, H);
+
+          // 1. Deep night sky gradient
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#070b1a');
+          bg.addColorStop(0.6, '#101936');
+          bg.addColorStop(1, '#182342');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Twinkling stars
+          stars.forEach((s) => {
+            const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.spd + s.ph));
+            ctx.fillStyle = `rgba(255, 245, 214, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 3. Soft glowing crescent moon (top-left, moves gently toward center-top in Act 2)
+          const act2P = Math.max(0, Math.min(1, (t - 2.35) / 1.1));
+          const ease2 = act2P * act2P * (3 - 2 * act2P);
+          const moonX = W * 0.22 + (W * 0.5 - W * 0.22) * ease2;
+          const moonY = 58 + (82 - 58) * ease2;
+          const moonR = 20 + 10 * ease2;
+
+          const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.1);
+          moonGlow.addColorStop(0, `rgba(248, 224, 152, ${(0.28 + 0.14 * ease2).toFixed(3)})`);
+          moonGlow.addColorStop(0.5, 'rgba(232, 194, 122, 0.08)');
+          moonGlow.addColorStop(1, 'rgba(232, 194, 122, 0)');
+          ctx.fillStyle = moonGlow;
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR * 3.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crescent shape
+          ctx.save();
+          ctx.fillStyle = '#f8e5ab';
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0d152e';
+          ctx.beginPath();
+          ctx.arc(moonX + moonR * 0.38, moonY - moonR * 0.12, moonR * 0.86, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // 4. Drifting translucent clouds near bottom
+          for (let c = 0; c < 3; c++) {
+            const cxCloud = ((t * (7 + c * 3) + c * 145) % (W + 180)) - 90;
+            const cyCloud = H - 24 - c * 14;
+            const cg = ctx.createRadialGradient(cxCloud, cyCloud, 8, cxCloud, cyCloud, 72 + c * 16);
+            cg.addColorStop(0, `rgba(74, 92, 140, ${(0.22 - c * 0.04).toFixed(3)})`);
+            cg.addColorStop(1, 'rgba(74, 92, 140, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.arc(cxCloud, cyCloud, 72 + c * 16, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 5. Night Safe illustration (full prominence in Act 1, settles softly down & dims in Act 2)
+          const safeScale = 1 - 0.24 * ease2;
+          const safeY = H * 0.56 + 46 * ease2;
+          const safeAlpha = 1 - 0.32 * ease2;
+
+          ctx.save();
+          ctx.globalAlpha = safeAlpha;
+          ctx.translate(W * 0.5, safeY);
+          ctx.scale(safeScale, safeScale);
+
+          const sw = 134;
+          const sh = 122;
+
+          // Subtle golden aura behind safe
+          const aura = ctx.createRadialGradient(0, 0, 20, 0, 0, 108);
+          aura.addColorStop(0, 'rgba(232, 194, 122, 0.22)');
+          aura.addColorStop(1, 'rgba(232, 194, 122, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(0, 0, 108, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Warm slot glow while note enters (0.0s .. 1.05s)
+          const noteP = Math.max(0, Math.min(1, t / 0.95));
+          const slotGlowStrength = t < 1.1 ? (0.85 * Math.sin(Math.min(1, t / 1.1) * Math.PI)) : 0.08;
+          if (slotGlowStrength > 0.02) {
+            const sg = ctx.createRadialGradient(0, -sh / 2 + 2, 4, 0, -sh / 2 - 12, 58);
+            sg.addColorStop(0, `rgba(255, 232, 156, ${slotGlowStrength.toFixed(3)})`);
+            sg.addColorStop(1, 'rgba(255, 232, 156, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.arc(0, -sh / 2 - 4, 58, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Folding parchment note sliding into top slot (0.0s .. 0.95s)
+          if (t < 1.0) {
+            const easeN = noteP * noteP * (3 - 2 * noteP);
+            const noteY = -sh / 2 - 64 + easeN * 66;
+            const noteH = Math.max(4, 48 * (1 - easeN * 0.85));
+            const noteW = 104 * (1 - easeN * 0.38);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(-90, -140, 180, 140 - sh / 2 + 4);
+            ctx.clip();
+
+            ctx.fillStyle = '#fbf0d4';
+            ctx.strokeStyle = '#d9b162';
+            ctx.lineWidth = 1.4;
+            drawRoundRect(-noteW / 2, noteY - noteH / 2, noteW, noteH, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            if (noteH > 18) {
+              ctx.fillStyle = '#3d3324';
+              ctx.font = '600 9px -apple-system, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(safeSnippet, 0, noteY + 2);
+            }
+            ctx.restore();
+          }
+
+          // Safe body (deep indigo steel + ornate gold corners)
+          const bodyGrad = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
+          bodyGrad.addColorStop(0, '#253459');
+          bodyGrad.addColorStop(0.5, '#192442');
+          bodyGrad.addColorStop(1, '#10182d');
+          drawRoundRect(-sw / 2, -sh / 2, sw, sh, 16);
+          ctx.fillStyle = bodyGrad;
+          ctx.fill();
+          ctx.strokeStyle = '#d8b060';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          // Top golden mail slot
+          drawRoundRect(-28, -sh / 2 - 2, 56, 8, 4);
+          ctx.fillStyle = '#090e1c';
+          ctx.fill();
+          ctx.strokeStyle = '#e8c27a';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Ornate inner trim frame
+          drawRoundRect(-sw / 2 + 10, -sh / 2 + 12, sw - 20, sh - 22, 10);
+          ctx.strokeStyle = 'rgba(232, 194, 122, 0.35)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Four gold corner brackets
+          const corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+          corners.forEach(([sx, sy]) => {
+            ctx.fillStyle = '#cfa14e';
+            ctx.beginPath();
+            ctx.arc(sx * (sw / 2 - 9), sy * (sh / 2 - 9), 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Door swing / seal effect (0.95s .. 1.45s)
+          const doorP = Math.max(0, Math.min(1, (t - 0.92) / 0.48));
+          const doorEase = 1 - Math.pow(1 - doorP, 3);
+          const doorScaleX = 0.84 + 0.16 * doorEase;
+          if (!doorSoundPlayed && t >= 1.32) {
+            doorSoundPlayed = true;
+            playUiSound('safe_bolt');
+            haptic('medium');
+          }
+
+          // Central golden moon-phase lock dial (turns 1.35s .. 2.15s)
+          const dialP = Math.max(0, Math.min(1, (t - 1.35) / 0.75));
+          const dialAngle = dialP * Math.PI * 1.35;
+          if (dialP > 0 && dialP < 1) {
+            const idx = Math.floor(dialP * 4);
+            if (idx > dialClickCount) {
+              dialClickCount = idx;
+              playUiSound('dial_tick');
+              haptic('light');
+            }
+          }
+
+          ctx.save();
+          ctx.scale(doorScaleX, 1);
+          // Outer dial ring
+          ctx.beginPath();
+          ctx.arc(0, 4, 30, 0, Math.PI * 2);
+          ctx.fillStyle = '#151f38';
+          ctx.fill();
+          ctx.strokeStyle = '#e8c27a';
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+
+          // Rotating dial spokes & ticks
+          ctx.save();
+          ctx.translate(0, 4);
+          ctx.rotate(dialAngle);
+          for (let k = 0; k < 8; k++) {
+            const a = (Math.PI * 2 * k) / 8;
+            ctx.strokeStyle = k === 0 ? '#fff2c2' : 'rgba(232, 194, 122, 0.72)';
+            ctx.lineWidth = k === 0 ? 2.6 : 1.5;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * 14, Math.sin(a) * 14);
+            ctx.lineTo(Math.cos(a) * 24, Math.sin(a) * 24);
+            ctx.stroke();
+          }
+          // Center golden knob
+          const knobGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, 14);
+          knobGrad.addColorStop(0, '#fae09e');
+          knobGrad.addColorStop(1, '#b58435');
+          ctx.fillStyle = knobGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          // Keyhole
+          ctx.fillStyle = '#121a30';
+          ctx.beginPath();
+          ctx.arc(0, -1.5, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(-1.3, -1, 2.6, 6);
+          ctx.restore();
+
+          // Golden seal shockwave at t = 2.10s
+          if (t >= 2.08 && t < 3.1) {
+            const sp = (t - 2.08) / 1.02;
+            ctx.beginPath();
+            ctx.arc(0, 4, 32 + sp * 56, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(248, 224, 152, ${((1 - sp) * 0.75).toFixed(3)})`;
+            ctx.lineWidth = 3 * (1 - sp) + 0.5;
+            ctx.stroke();
+          }
+          ctx.restore(); // end door scale
+          ctx.restore(); // end safe transform
+
+          // Gentle golden dust motes floating up in Act 2
+          if (t > 1.8) {
+            const mp = Math.min(1, (t - 1.8) / 0.8);
+            motes.forEach((m) => {
+              const dtM = (t - 1.8);
+              const mx = m.x + Math.sin(dtM * 1.4 + m.ph) * 14;
+              const my = ((m.y + dtM * m.vy) % H + H) % H;
+              ctx.fillStyle = `rgba(248, 228, 168, ${(0.35 * mp).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          // Update status text once locked (t >= 2.15s)
+          if (!lockedStageEntered && t >= 2.15) {
+            lockedStageEntered = true;
+            haptic('heavy');
+            setTimeout(() => haptic('light'), 160);
+            titleEl.textContent = 'Мысль в безопасности до утра';
+            subEl.textContent = `Сейф откроется в ${unlockStr}. Голова может отдыхать.`;
+            actionsEl.classList.add('ready');
+
+            // Gently dim screen after 3.5 seconds to protect sleep hormones
+            ritualDimTimer = setTimeout(() => {
+              overlay.classList.add('sleep-dimmed');
+            }, 3500);
+          }
+
+          ritualRaf = requestAnimationFrame(render);
+        }
+
+        ritualRaf = requestAnimationFrame(render);
+      }
+
       // Lock thought
       async function lockThought() {
         const input = document.getElementById('thoughtInput');
@@ -1440,6 +2398,7 @@
           }
         }
 
+        const displaySnippet = text || '🎙 Голосовая заметка';
         const item = {
           id: 'th_' + Date.now(),
           text: text || '(Голосовая заметка)',
@@ -1465,15 +2424,7 @@
         reachGoal('thought_locked');
         renderStrip14();
         updateBagBadges();
-        showToast(`Мысль заперта до ${unlockStr}. Теперь можно отдыхать.`);
-
-        if (anx >= 9) {
-          setTimeout(() => {
-            switchTab('calm');
-            const sos = document.getElementById('sosSection');
-            if (sos) sos.scrollIntoView({ behavior: 'smooth' });
-          }, 600);
-        }
+        playSafeLockRitual(displaySnippet, unlockStr, anx);
       }
 
       // Night Letter
@@ -1506,8 +2457,83 @@
         if (btn) btn.textContent = todayCalm ? '★ Спокойная ночь отмечена' : 'Отметить спокойную ночь';
       }
 
-      // Voice guides player (calm_night.mp3 & grounding_voice.mp3)
-      function setupVoiceGuide(num, filename) {
+      // === ANIMATION #7: LIVING GOLDEN SOUNDWAVE ON VOICE GUIDES ===
+      function drawGuideWaveFrame(num, playing, tSec) {
+        const canvas = document.getElementById('guideWave' + num);
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(180, Math.round(rect.width || 260));
+        const H = Math.max(26, Math.round(rect.height || 30));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        const midY = H / 2;
+        if (!playing) {
+          ctx.beginPath();
+          ctx.moveTo(8, midY);
+          ctx.lineTo(W - 8, midY);
+          ctx.strokeStyle = 'rgba(232, 194, 122, 0.25)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          return;
+        }
+
+        // Organic speech-like envelope modulation
+        const breathEnv = 0.55 + 0.45 * Math.sin(tSec * 2.1 + num) * Math.cos(tSec * 0.85);
+        const waves = [
+          { amp: 9.5 * breathEnv, freq: 0.032, spd: 3.1, color: 'rgba(243, 206, 132, 0.85)', lw: 1.9 },
+          { amp: 6.5 * breathEnv, freq: 0.048, spd: -2.4, color: 'rgba(232, 194, 122, 0.45)', lw: 1.4 },
+          { amp: 4.5 * breathEnv, freq: 0.022, spd: 1.8, color: 'rgba(122, 162, 255, 0.32)', lw: 1.2 }
+        ];
+
+        waves.forEach((w) => {
+          ctx.beginPath();
+          for (let x = 6; x <= W - 6; x += 3) {
+            const norm = (x - 6) / (W - 12);
+            const taper = Math.sin(norm * Math.PI); // Smooth zero at both edges
+            const y = midY + Math.sin(x * w.freq + tSec * w.spd) * w.amp * taper;
+            if (x === 6) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = w.color;
+          ctx.lineWidth = w.lw;
+          ctx.stroke();
+        });
+      }
+
+      function startGuideWaveLoop(num) {
+        stopGuideWaveLoop(num);
+        const card = document.getElementById('guideCard' + num);
+        if (card) card.classList.add('playing');
+        const loop = (now) => {
+          const audio = document.getElementById('audioGuide' + num);
+          if (!audio || audio.paused) {
+            stopGuideWaveLoop(num);
+            return;
+          }
+          drawGuideWaveFrame(num, true, now / 1000);
+          guideWaveRafs[num] = requestAnimationFrame(loop);
+        };
+        guideWaveRafs[num] = requestAnimationFrame(loop);
+      }
+
+      function stopGuideWaveLoop(num) {
+        if (guideWaveRafs[num]) {
+          cancelAnimationFrame(guideWaveRafs[num]);
+          guideWaveRafs[num] = null;
+        }
+        const card = document.getElementById('guideCard' + num);
+        if (card) card.classList.remove('playing');
+        drawGuideWaveFrame(num, false, 0);
+      }
+
+      // Voice guides player (preload="none" for fast VK startup)
+      function setupVoiceGuide(num) {
         const audio = document.getElementById('audioGuide' + num);
         const btn = document.getElementById('playGuide' + num);
         const seek = document.getElementById('seekGuide' + num);
@@ -1517,6 +2543,7 @@
         if (!audio || !btn) return;
 
         let missing = false;
+        drawGuideWaveFrame(num, false, 0);
 
         audio.addEventListener('loadedmetadata', () => {
           missing = false;
@@ -1529,6 +2556,7 @@
         audio.addEventListener('error', () => {
           missing = true;
           btn.textContent = '▶';
+          stopGuideWaveLoop(num);
         });
 
         audio.addEventListener('timeupdate', () => {
@@ -1541,6 +2569,7 @@
         audio.addEventListener('ended', () => {
           btn.textContent = '▶';
           seek.value = 0;
+          stopGuideWaveLoop(num);
         });
 
         seek.addEventListener('input', () => {
@@ -1550,40 +2579,220 @@
         });
 
         btn.addEventListener('click', () => {
-          // Pause the other guide if playing
-          const other = document.getElementById('audioGuide' + (num === 1 ? 2 : 1));
-          const otherBtn = document.getElementById('playGuide' + (num === 1 ? 2 : 1));
+          const otherNum = num === 1 ? 2 : 1;
+          const other = document.getElementById('audioGuide' + otherNum);
+          const otherBtn = document.getElementById('playGuide' + otherNum);
           if (other && !other.paused) {
             other.pause();
             if (otherBtn) otherBtn.textContent = '▶';
+            stopGuideWaveLoop(otherNum);
           }
 
           if (audio.paused) {
-            if (missing) {
-              audio.load();
-            }
+            if (missing) audio.load();
             audio.play().then(() => {
               btn.textContent = '⏸';
               statusEl.style.display = 'none';
+              startGuideWaveLoop(num);
               reachGoal('audio_guide_play');
             }).catch(() => {
-              statusEl.textContent = 'Аудиозапись скоро появится — пока можно включить офлайн-звуки для сна или дыхание ниже.';
+              statusEl.textContent = 'Аудиозапись не загрузилась - пока можно включить офлайн-звуки для сна или дыхание ниже.';
               statusEl.style.display = 'block';
+              stopGuideWaveLoop(num);
             });
           } else {
             audio.pause();
             btn.textContent = '▶';
+            stopGuideWaveLoop(num);
           }
         });
       }
 
-      // Web Audio API: 3 offline sleep sounds for 1 hour
-      let audioCtx = null;
-      let soundNode = null;
-      let soundGain = null;
-      let activeSoundType = null;
-      let soundEndTime = 0;
-      let soundCountdownInterval = null;
+      // === ANIMATION #5: LIVING DARK BACKGROUNDS FOR 3 OFFLINE SLEEP SOUNDS ===
+      function drawSleepVizIdle() {
+        const canvas = document.getElementById('sleepVizCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(200, Math.round(rect.width || 300));
+        const H = Math.max(90, Math.round(rect.height || 110));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#070b18');
+        bg.addColorStop(1, '#101830');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        for (let i = 0; i < 16; i++) {
+          const sx = ((i * 73) % (W - 20)) + 10;
+          const sy = ((i * 37) % (H - 36)) + 10;
+          ctx.fillStyle = 'rgba(232, 194, 122, 0.25)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function stopSleepViz() {
+        if (sleepVizRaf) {
+          cancelAnimationFrame(sleepVizRaf);
+          sleepVizRaf = null;
+        }
+        const lbl = document.getElementById('sleepVizLabel');
+        const dim = document.getElementById('sleepVizDimHint');
+        if (lbl) lbl.textContent = 'Выберите звук - запустится спокойный ночной фон';
+        if (dim) dim.textContent = '';
+        drawSleepVizIdle();
+      }
+
+      function startSleepViz(type) {
+        if (sleepVizRaf) { cancelAnimationFrame(sleepVizRaf); sleepVizRaf = null; }
+        const canvas = document.getElementById('sleepVizCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const W = Math.max(200, Math.round(rect.width || 300));
+        const H = Math.max(90, Math.round(rect.height || 110));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const lbl = document.getElementById('sleepVizLabel');
+        const dimEl = document.getElementById('sleepVizDimHint');
+        if (lbl) {
+          lbl.textContent = type === 'rain' ? 'Ночной дождь за окном'
+            : (type === 'pink' ? 'Спокойные ночные волны' : 'Тихие светлячки в темноте');
+        }
+
+        // Particles for rain or white-noise fireflies
+        const drops = [];
+        for (let i = 0; i < 34; i++) {
+          drops.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            len: 8 + Math.random() * 12,
+            spd: 2.2 + Math.random() * 2.8,
+            a: 0.2 + Math.random() * 0.4
+          });
+        }
+        const ripples = [];
+        const flies = [];
+        for (let i = 0; i < 24; i++) {
+          flies.push({
+            x: Math.random() * W,
+            y: Math.random() * (H - 18) + 6,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.22,
+            r: 1.2 + Math.random() * 2.2,
+            ph: Math.random() * Math.PI * 2,
+            spd: 0.8 + Math.random() * 1.4
+          });
+        }
+
+        sleepVizBrightUntil = performance.now() + 25000;
+
+        const frame = (now) => {
+          if (activeSoundType !== type) return;
+          const elapsedSec = (now - soundStartTime) / 1000;
+          const totalDur = 3600;
+          const leftFrac = Math.max(0.15, (soundEndTime - Date.now()) / (totalDur * 1000));
+          // Gently dim after 25s so it doesn't disturb sleep in a dark room
+          const autoDim = now > sleepVizBrightUntil
+            ? Math.max(0.36, 1 - (now - sleepVizBrightUntil) / 14000)
+            : 1.0;
+          const vis = leftFrac * autoDim;
+          if (dimEl) dimEl.textContent = autoDim < 0.7 ? 'Ночной приглушённый режим' : '';
+
+          ctx.clearRect(0, 0, W, H);
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#050812');
+          bg.addColorStop(1, '#0c1328');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          if (type === 'rain') {
+            const speedScale = 0.45 + 0.55 * leftFrac;
+            ctx.lineCap = 'round';
+            drops.forEach((d) => {
+              d.y += d.spd * speedScale;
+              d.x -= 0.45 * speedScale;
+              if (d.y > H - 10) {
+                if (ripples.length < 14 && Math.random() < 0.45) {
+                  ripples.push({ x: d.x, y: H - 8 - Math.random() * 10, r: 1, maxR: 12 + Math.random() * 10, a: 0.45 });
+                }
+                d.y = -12;
+                d.x = Math.random() * (W + 30);
+              }
+              ctx.strokeStyle = `rgba(148, 186, 240, ${(d.a * vis).toFixed(3)})`;
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(d.x, d.y);
+              ctx.lineTo(d.x + 2.5, d.y - d.len);
+              ctx.stroke();
+            });
+            for (let i = ripples.length - 1; i >= 0; i--) {
+              const rp = ripples[i];
+              rp.r += 0.35;
+              rp.a *= 0.94;
+              if (rp.r > rp.maxR || rp.a < 0.02) {
+                ripples.splice(i, 1);
+                continue;
+              }
+              ctx.strokeStyle = `rgba(176, 208, 250, ${(rp.a * vis).toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.32, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          } else if (type === 'pink') {
+            // Drifting nocturnal mist & waves
+            const slow = 0.5 + 0.5 * leftFrac;
+            const layers = [
+              { y: H * 0.50, amp: 12, f: 0.014, s: 0.65 * slow, col: `rgba(88, 124, 198, ${(0.22 * vis).toFixed(3)})` },
+              { y: H * 0.62, amp: 9,  f: 0.020, s: -0.45 * slow, col: `rgba(122, 162, 255, ${(0.24 * vis).toFixed(3)})` },
+              { y: H * 0.74, amp: 6,  f: 0.017, s: 0.38 * slow, col: `rgba(232, 194, 122, ${(0.18 * vis).toFixed(3)})` }
+            ];
+            layers.forEach((L) => {
+              ctx.beginPath();
+              ctx.moveTo(0, H);
+              for (let x = 0; x <= W; x += 6) {
+                const y = L.y + Math.sin(x * L.f + elapsedSec * L.s) * L.amp
+                  + Math.cos(x * L.f * 0.6 - elapsedSec * L.s * 0.7) * (L.amp * 0.45);
+                ctx.lineTo(x, y);
+              }
+              ctx.lineTo(W, H);
+              ctx.closePath();
+              ctx.fillStyle = L.col;
+              ctx.fill();
+            });
+          } else {
+            // Barely-there warm fireflies / soft stardust
+            flies.forEach((f) => {
+              f.x += f.vx * (0.4 + 0.6 * leftFrac);
+              f.y += f.vy * (0.4 + 0.6 * leftFrac);
+              if (f.x < -8) f.x = W + 8;
+              if (f.x > W + 8) f.x = -8;
+              if (f.y < 6 || f.y > H - 16) f.vy *= -1;
+              const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(elapsedSec * f.spd + f.ph));
+              const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3.8);
+              g.addColorStop(0, `rgba(250, 224, 152, ${(0.75 * pulse * vis).toFixed(3)})`);
+              g.addColorStop(1, 'rgba(250, 224, 152, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r * 3.8, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          sleepVizRaf = requestAnimationFrame(frame);
+        };
+        sleepVizRaf = requestAnimationFrame(frame);
+      }
 
       function stopSleepSound() {
         try {
@@ -1595,6 +2804,7 @@
         document.querySelectorAll('.sound-btn').forEach((b) => b.classList.remove('active'));
         const lbl = document.getElementById('soundTimerLabel');
         if (lbl) lbl.textContent = 'Выкл';
+        stopSleepViz();
       }
 
       function startSleepSound(type) {
@@ -1603,21 +2813,18 @@
           return;
         }
         stopSleepSound();
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) {
           showToast('Браузер не поддерживает генерацию звука.');
           return;
         }
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        const sampleRate = audioCtx.sampleRate;
+        const sampleRate = ctx.sampleRate;
         const bufferLen = sampleRate * 4;
-        const buffer = audioCtx.createBuffer(1, bufferLen, sampleRate);
+        const buffer = ctx.createBuffer(1, bufferLen, sampleRate);
         const data = buffer.getChannelData(0);
 
         if (type === 'white') {
-          // Мягкий белый шум (сглаженный, комфортный для сна и младенцев)
           let prev = 0;
           for (let i = 0; i < bufferLen; i++) {
             const w = Math.random() * 2 - 1;
@@ -1638,7 +2845,6 @@
             b6 = w * 0.115926;
           }
         } else {
-          // Мягкий дождь (коричнево-розовая основа + лёгкий шелест капель)
           let last = 0;
           for (let i = 0; i < bufferLen; i++) {
             const w = Math.random() * 2 - 1;
@@ -1648,25 +2854,26 @@
           }
         }
 
-        const src = audioCtx.createBufferSource();
+        const src = ctx.createBufferSource();
         src.buffer = buffer;
         src.loop = true;
 
-        const filter = audioCtx.createBiquadFilter();
+        const filter = ctx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = (type === 'rain') ? 1150 : (type === 'pink' ? 1400 : 1800);
 
-        soundGain = audioCtx.createGain();
+        soundGain = ctx.createGain();
         const vol = (parseInt(document.getElementById('soundVolume').value, 10) || 45) / 100;
         soundGain.gain.value = vol * 0.7;
 
         src.connect(filter);
         filter.connect(soundGain);
-        soundGain.connect(audioCtx.destination);
+        soundGain.connect(ctx.destination);
         src.start();
 
         soundNode = src;
         activeSoundType = type;
+        soundStartTime = performance.now();
         soundEndTime = Date.now() + 60 * 60 * 1000;
 
         const activeBtn = document.querySelector(`.sound-btn[data-sound="${type}"]`);
@@ -1680,10 +2887,11 @@
         };
         tickTimer();
         soundCountdownInterval = setInterval(tickTimer, 1000);
+        startSleepViz(type);
         haptic('light');
       }
 
-      // Breathing 4-7-8 & Physiological Sigh
+      // === ANIMATION #6: EYES-CLOSED LUNAR BREATHING SPHERE ===
       let breathMode = '478';
       let breathRunning = false;
       let breathTimer = null;
@@ -1692,27 +2900,30 @@
         breathRunning = false;
         clearInterval(breathTimer);
         const c = document.getElementById('breathCircle');
-        c.className = 'breath-circle';
+        const o = document.getElementById('breathOrbit');
+        if (c) c.className = 'breath-circle';
+        if (o) o.className = 'breath-orbit';
         document.getElementById('breathPhase').textContent = 'Готовы';
-        document.getElementById('breathCount').textContent = '—';
+        document.getElementById('breathCount').textContent = '-';
         document.getElementById('toggleBreathBtn').textContent = 'Начать дыхание';
       }
 
       function startBreath() {
+        ensureAudioCtx();
         if (breathRunning) { stopBreath(); return; }
         breathRunning = true;
         document.getElementById('toggleBreathBtn').textContent = 'Остановить';
 
         const phases = breathMode === '478'
           ? [
-              { name: 'Вдох носом', sec: 4, cls: 'inhale' },
-              { name: 'Задержка', sec: 7, cls: 'hold' },
-              { name: 'Плавный выдох', sec: 8, cls: 'exhale' }
+              { name: 'Вдох носом', sec: 4, cls: 'inhale', vib: 'light', snd: 'breath_in' },
+              { name: 'Задержка', sec: 7, cls: 'hold', vib: 'light', snd: 'breath_hold' },
+              { name: 'Плавный выдох', sec: 8, cls: 'exhale', vib: null, snd: null }
             ]
           : [
-              { name: 'Вдох носом', sec: 3, cls: 'inhale' },
-              { name: 'Довдох', sec: 1, cls: 'hold' },
-              { name: 'Длинный выдох', sec: 6, cls: 'exhale' }
+              { name: 'Вдох носом', sec: 3, cls: 'inhale', vib: 'light', snd: 'breath_in' },
+              { name: 'Довдох', sec: 1, cls: 'hold', vib: 'medium', snd: 'breath_hold' },
+              { name: 'Длинный выдох', sec: 6, cls: 'exhale', vib: null, snd: null }
             ];
 
         let pIdx = 0;
@@ -1720,20 +2931,22 @@
 
         const renderPhase = () => {
           const ph = phases[pIdx];
-          const c = document.getElementById('breathCircle');
-          c.className = 'breath-circle ' + ph.cls;
+          document.getElementById('breathCircle').className = 'breath-circle ' + ph.cls;
+          document.getElementById('breathOrbit').className = 'breath-orbit ' + ph.cls;
           document.getElementById('breathPhase').textContent = ph.name;
           document.getElementById('breathCount').textContent = String(left);
         };
         renderPhase();
-        haptic('light');
+        if (phases[0].vib) haptic(phases[0].vib);
+        if (phases[0].snd) playUiSound(phases[0].snd);
 
         breathTimer = setInterval(() => {
           left--;
           if (left <= 0) {
             pIdx = (pIdx + 1) % phases.length;
             left = phases[pIdx].sec;
-            haptic('light');
+            if (phases[pIdx].vib) haptic(phases[pIdx].vib);
+            if (phases[pIdx].snd) playUiSound(phases[pIdx].snd);
           }
           renderPhase();
         }, 1000);
@@ -1766,20 +2979,164 @@
             btn.textContent = 'Повторить 90 секунд';
             showToast('90 секунд прошли. Оцените дыхание и ощущения в теле.');
             haptic('medium');
+            playUiSound('unlock');
           }
         }, 1000);
       }
 
-      // Morning thoughts & CBT review
+      // === ANIMATION #3: DISSOLVE THOUGHT INTO MORNING MIST + FLY TO SESSION BAG ===
+      function dissolveThoughtCard(cardEl, onDone) {
+        if (!cardEl || cardEl.dataset.dissolving === '1') return;
+        cardEl.dataset.dissolving = '1';
+        ensureAudioCtx();
+        playUiSound('dissolve');
+        haptic('light');
+
+        const rect = cardEl.getBoundingClientRect();
+        const W = Math.max(180, Math.round(rect.width));
+        const H = Math.max(70, Math.round(rect.height));
+        const padX = 12;
+        const padTop = 40;
+        const padBot = 12;
+        const CW = W + padX * 2;
+        const CH = H + padTop + padBot;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'dissolve-canvas';
+        canvas.width = Math.round(CW * dpr);
+        canvas.height = Math.round(CH * dpr);
+        cardEl.appendChild(canvas);
+        cardEl.classList.add('dissolving');
+
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const parts = [];
+        for (let i = 0; i < 48; i++) {
+          const isMist = i < 16;
+          parts.push({
+            mist: isMist,
+            x: padX + 10 + Math.random() * (W - 20),
+            y: padTop + 8 + Math.random() * (H - 16),
+            vx: (Math.random() - 0.5) * (isMist ? 0.5 : 0.9),
+            vy: -(isMist ? (0.45 + Math.random() * 0.7) : (0.9 + Math.random() * 1.6)),
+            r: isMist ? (16 + Math.random() * 18) : (1.5 + Math.random() * 2.5),
+            ph: Math.random() * Math.PI * 2,
+            gold: Math.random() < 0.65
+          });
+        }
+
+        const startTs = performance.now();
+        const dur = 1050;
+
+        function step(now) {
+          const p = Math.min(1, (now - startTs) / dur);
+          ctx.clearRect(0, 0, CW, CH);
+
+          parts.forEach((pt) => {
+            pt.x += pt.vx + Math.sin(p * 6 + pt.ph) * 0.35;
+            pt.y += pt.vy;
+            const alpha = Math.sin(Math.min(1, p * 1.15) * Math.PI) * (pt.mist ? 0.24 : 0.9);
+            if (alpha <= 0.01) return;
+            if (pt.mist) {
+              const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.r * (0.8 + p * 0.7));
+              g.addColorStop(0, `rgba(224, 232, 248, ${alpha.toFixed(3)})`);
+              g.addColorStop(1, 'rgba(224, 232, 248, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r * (0.8 + p * 0.7), 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = pt.gold
+                ? `rgba(248, 224, 152, ${alpha.toFixed(3)})`
+                : `rgba(218, 232, 255, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r * (1 - p * 0.4), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else {
+            if (typeof onDone === 'function') onDone();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function animateFlyToBag(sourceEl) {
+        ensureAudioCtx();
+        playUiSound('bag');
+        haptic('light');
+
+        const targetEl = document.getElementById('subBagBtn') || document.getElementById('navMorningBtn');
+        const badgeEl = document.getElementById('navBagBadge');
+        if (!sourceEl || !targetEl) return;
+
+        const sr = sourceEl.getBoundingClientRect();
+        const tr = targetEl.getBoundingClientRect();
+        const sx = sr.left + sr.width / 2;
+        const sy = sr.top + sr.height / 2;
+        const tx = tr.left + tr.width / 2;
+        const ty = tr.top + tr.height / 2;
+
+        const token = document.createElement('div');
+        token.className = 'fly-token';
+        token.textContent = '🎒 В копилку';
+        token.style.left = '0px';
+        token.style.top = '0px';
+        document.body.appendChild(token);
+
+        const startTs = performance.now();
+        const dur = 580;
+        const step = (now) => {
+          const p = Math.min(1, (now - startTs) / dur);
+          const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const arcY = -Math.sin(p * Math.PI) * 44;
+          const cx = sx + (tx - sx) * ease;
+          const cy = sy + (ty - sy) * ease + arcY;
+          const sc = 1 - ease * 0.45;
+          token.style.transform = `translate(${(cx - 46).toFixed(1)}px, ${(cy - 14).toFixed(1)}px) scale(${sc.toFixed(2)})`;
+          token.style.opacity = String((1 - p * 0.35).toFixed(2));
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else {
+            token.remove();
+            if (badgeEl) {
+              badgeEl.classList.remove('pulse-hit');
+              void badgeEl.offsetWidth;
+              badgeEl.classList.add('pulse-hit');
+            }
+          }
+        };
+        requestAnimationFrame(step);
+      }
+
+      // Morning thoughts & review
       function renderThoughts() {
         const wrap = document.getElementById('thoughtsList');
+        const banner = document.getElementById('morningReadyBanner');
+        const readyCountEl = document.getElementById('morningReadyCount');
         if (!wrap) return;
+
+        const now = Date.now();
+        const unlockedPending = state.thoughts.filter((t) => now >= t.unlockAt && !t.cbt).length;
+        if (banner && readyCountEl) {
+          if (unlockedPending > 0) {
+            readyCountEl.textContent = String(unlockedPending);
+            banner.style.display = 'flex';
+          } else {
+            banner.style.display = 'none';
+          }
+        }
+
         if (!state.thoughts.length) {
-          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted">В сейфе пока пусто. Заприте тревожную мысль на главной вкладке — утром она откроется для спокойного разбора.</div></div>';
+          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted">В сейфе пока пусто. Заприте тревожную мысль на главной вкладке - утром она откроется для спокойного разбора.</div></div>';
           return;
         }
 
-        const now = Date.now();
         let html = '';
         state.thoughts.forEach((t) => {
           const locked = now < t.unlockAt;
@@ -1787,8 +3144,9 @@
           const dateLabel = dt.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) + ' ' + dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
           const unlockLabel = new Date(t.unlockAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
           const inBag = !!t.inSessionBag;
+          const unlockCls = (justUnlockedId === t.id) ? 'just-unlocked' : '';
 
-          html += `<div class="thought-item ${inBag ? 'in-bag' : ''}">
+          html += `<div class="thought-item ${inBag ? 'in-bag' : ''} ${unlockCls}" data-thought-id="${t.id}">
             <div class="thought-meta">
               <span>${dateLabel} • Тревога: <b>${t.anxiety}/10</b></span>
               <span>${locked ? '🔒 До ' + unlockLabel : '🔓 Открыто'}</span>
@@ -1797,8 +3155,8 @@
           if (locked) {
             html += `<div class="muted small" style="margin-bottom:8px;">Мысль надёжно заперта до утра, чтобы вы могли отдыхать.</div>
               <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-secondary" data-act="unlock" data-id="${t.id}">Открыть сейчас</button>
-                <button type="button" class="btn btn-sm btn-danger" data-act="delete" data-id="${t.id}">В шредер</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-act="unlock" data-id="${t.id}">🔓 Открыть сейчас</button>
+                <button type="button" class="btn btn-sm btn-danger" data-act="delete" data-id="${t.id}">✨ Отпустить</button>
               </div>`;
           } else {
             html += `<div style="white-space:pre-wrap;margin-bottom:8px;">${escapeHtml(t.text)}</div>`;
@@ -1815,14 +3173,15 @@
               </div>`;
             }
             html += `<div class="btn-row">
-              <button type="button" class="btn btn-sm btn-outline-gold" data-act="cbt" data-id="${t.id}">${t.cbt ? '✏️ Разбор' : '🌅 КПТ-разбор'}</button>
+              <button type="button" class="btn btn-sm btn-outline-gold" data-act="cbt" data-id="${t.id}">${t.cbt ? '✏️ Разбор' : '🌅 Разобрать'}</button>
               <button type="button" class="btn btn-sm ${inBag ? 'btn-primary' : 'btn-secondary'}" data-act="toggle-bag" data-id="${t.id}">${inBag ? '🎒 В копилке' : '+ К сессии'}</button>
-              <button type="button" class="btn btn-sm btn-danger" data-act="delete" data-id="${t.id}" style="flex:0 0 auto;">🗑</button>
+              <button type="button" class="btn btn-sm btn-secondary" data-act="delete" data-id="${t.id}" style="flex:0 0 auto;" title="Отпустить мысль">✨ Отпустить</button>
             </div>`;
           }
           html += '</div>';
         });
         wrap.innerHTML = html;
+        justUnlockedId = null;
       }
 
       function openCbtModal(id) {
@@ -1875,7 +3234,7 @@
         const goalP = document.getElementById('bagGoalPill');
         if (goalP) {
           goalP.textContent = activeCount >= 3 && activeCount <= 5
-            ? `${activeCount} тем — идеально к сессии`
+            ? `${activeCount} тем - идеально к сессии`
             : `${activeCount} тем`;
         }
       }
@@ -1888,7 +3247,7 @@
         const done = state.sessionBag.filter((b) => b.discussed);
 
         if (!state.sessionBag.length) {
-          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted small">Копилка пока пуста. Добавьте тему выше или отметьте важную мысль галочкой в утреннем КПТ-разборе.</div></div>';
+          wrap.innerHTML = '<div class="card" style="text-align:center;"><div class="muted small">Копилка пока пуста. Добавьте тему выше или отметьте важную мысль галочкой в утреннем разборе.</div></div>';
           return;
         }
 
@@ -1926,7 +3285,7 @@
       function buildBagAgendaText() {
         const active = state.sessionBag.filter((b) => !b.discussed);
         if (!active.length) return '';
-        let lines = ['Повестка к сессии (из «Сейфа ночных мыслей»):'];
+        let lines = ['Повестка к сессии (из "Сейфа ночных мыслей"):'];
         active.forEach((b, i) => {
           lines.push(`${i + 1}. [${b.tag}] ${b.text}`);
         });
@@ -1956,20 +3315,20 @@
         const d = getSummary7Data();
         document.getElementById('statLocked7').textContent = String(d.locked);
         document.getElementById('statCalm7').textContent = String(d.calm);
-        document.getElementById('statAvgNight').textContent = d.avgNight !== null ? d.avgNight : '—';
-        document.getElementById('statAvgMorning').textContent = d.avgMorning !== null ? d.avgMorning : '—';
-        document.getElementById('summaryBagLine').textContent = `В «Копилке к сессии» сейчас тем к обсуждению: ${d.bagActive}.`;
+        document.getElementById('statAvgNight').textContent = d.avgNight !== null ? d.avgNight : '-';
+        document.getElementById('statAvgMorning').textContent = d.avgMorning !== null ? d.avgMorning : '-';
+        document.getElementById('summaryBagLine').textContent = `В "Копилке к сессии" сейчас тем к обсуждению: ${d.bagActive}.`;
       }
 
       function buildSummaryText() {
         const d = getSummary7Data();
         return [
-          'Сводка за 7 дней (Сейф ночных мыслей):',
-          `• Заперто ночных мыслей: ${d.locked}`,
-          `• Спокойных ночей отмечено: ${d.calm}`,
-          `• Средняя тревога ночью: ${d.avgNight !== null ? d.avgNight + '/10' : 'нет данных'}`,
-          `• Средняя актуальность утром: ${d.avgMorning !== null ? d.avgMorning + '/10' : 'нет данных'}`,
-          `• Тем в копилке к сессии: ${d.bagActive}`
+          'Сводка за 7 дней ("Сейф ночных мыслей"):',
+          `- Заперто ночных мыслей: ${d.locked}`,
+          `- Спокойных ночей отмечено: ${d.calm}`,
+          `- Средняя тревога ночью: ${d.avgNight !== null ? d.avgNight + '/10' : 'нет данных'}`,
+          `- Средняя актуальность утром: ${d.avgMorning !== null ? d.avgMorning + '/10' : 'нет данных'}`,
+          `- Тем в копилке к сессии: ${d.bagActive}`
         ].join('\n');
       }
 
@@ -2040,6 +3399,19 @@
           b.addEventListener('click', () => switchSubtab(b.dataset.sub));
         });
 
+        document.getElementById('uiSoundBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          applyUiSoundUI();
+          if (state.soundEnabled) {
+            ensureAudioCtx();
+            playUiSound('dial_tick');
+            showToast('Звук замка и мягких сигналов включён');
+          } else {
+            showToast('Звук замка выключен (голос и звуки сна работают как обычно)');
+          }
+        });
+
         document.getElementById('twilightBtn').addEventListener('click', () => {
           state.twilight = !state.twilight;
           saveState();
@@ -2062,12 +3434,58 @@
         document.getElementById('adaptiveActionBtn').addEventListener('click', (e) => {
           const t = e.currentTarget.dataset.target;
           switchTab('calm');
-          if (t === 'sos') {
-            const el = document.getElementById('sosSection');
+          setTimeout(() => {
+            const targetId = t === 'sos' ? 'sosSection' : (t === 'ground' ? 'groundSection' : 'breathSection');
+            const el = document.getElementById(targetId);
             if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 90);
+        });
+
+        // Hold-to-lock dial + one-tap fallback
+        const holdBtn = document.getElementById('holdLockDialBtn');
+        if (holdBtn) {
+          holdBtn.addEventListener('pointerdown', onHoldLockStart);
+          holdBtn.addEventListener('pointerup', onHoldLockCancel);
+          holdBtn.addEventListener('pointerleave', onHoldLockCancel);
+          holdBtn.addEventListener('pointercancel', onHoldLockCancel);
+          holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+        document.getElementById('lockThoughtBtn').addEventListener('click', () => {
+          ensureAudioCtx();
+          lockThought();
+        });
+
+        // Ritual overlay controls
+        document.getElementById('vaultRitualOverlay').addEventListener('click', (e) => {
+          if (e.target.id === 'vaultRitualOverlay' || e.target.id === 'vaultRitualCanvas') {
+            document.getElementById('vaultRitualOverlay').classList.remove('sleep-dimmed');
           }
         });
-        document.getElementById('lockThoughtBtn').addEventListener('click', lockThought);
+        document.getElementById('ritualCloseBtn').addEventListener('click', stopRitualOverlay);
+        document.getElementById('ritualGoVoiceBtn').addEventListener('click', () => {
+          stopRitualOverlay();
+          switchTab('calm');
+          setTimeout(() => {
+            const el = document.getElementById('voiceGuidesSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        });
+        document.getElementById('ritualGoSoundsBtn').addEventListener('click', () => {
+          stopRitualOverlay();
+          switchTab('calm');
+          setTimeout(() => {
+            const el = document.getElementById('sleepSoundsSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        });
+        document.getElementById('ritualGoSosBtn').addEventListener('click', () => {
+          stopRitualOverlay();
+          switchTab('calm');
+          setTimeout(() => {
+            const el = document.getElementById('sosSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        });
 
         // Night letter
         document.getElementById('editLetterBtn').addEventListener('click', () => {
@@ -2105,20 +3523,23 @@
         document.getElementById('soundVolume').addEventListener('input', (e) => {
           if (soundGain) soundGain.gain.value = (parseInt(e.target.value, 10) / 100) * 0.7;
         });
+        document.getElementById('sleepVizBox').addEventListener('click', () => {
+          sleepVizBrightUntil = performance.now() + 20000;
+        });
 
         // Breathing
         document.getElementById('mode478Btn').addEventListener('click', () => {
           breathMode = '478';
           document.getElementById('mode478Btn').classList.add('active');
           document.getElementById('modePhysBtn').classList.remove('active');
-          document.getElementById('breathDesc').textContent = 'Вдох 4 сек → задержка 7 сек → плавный выдох 8 сек.';
+          document.getElementById('breathDesc').textContent = 'Вдох 4 сек - задержка 7 сек - плавный выдох 8 сек. На выдохе тишина, чтобы спокойно закрыть глаза.';
           stopBreath();
         });
         document.getElementById('modePhysBtn').addEventListener('click', () => {
           breathMode = 'phys';
           document.getElementById('modePhysBtn').classList.add('active');
           document.getElementById('mode478Btn').classList.remove('active');
-          document.getElementById('breathDesc').textContent = 'Вдох носом + короткий довдох → длинный спокойный выдох ртом.';
+          document.getElementById('breathDesc').textContent = 'Вдох носом (3 сек) - короткий довдох (1 сек) - длинный выдох (6 сек) в полной тишине.';
           stopBreath();
         });
         document.getElementById('toggleBreathBtn').addEventListener('click', startBreath);
@@ -2137,7 +3558,7 @@
         // SOS timer
         document.getElementById('sosTimerBtn').addEventListener('click', toggleSosTimer);
 
-        // Thoughts list delegation
+        // Thoughts list delegation (with unlock glow, dissolve animation & fly-to-bag)
         document.getElementById('thoughtsList').addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-act]');
           if (!btn) return;
@@ -2153,43 +3574,55 @@
 
           if (act === 'unlock') {
             t.unlockAt = Date.now() - 1000;
+            justUnlockedId = t.id;
             saveState();
+            playUiSound('unlock');
+            haptic('medium');
             renderThoughts();
           } else if (act === 'cbt') {
             openCbtModal(id);
           } else if (act === 'toggle-bag') {
-            syncThoughtToBag(t, !t.inSessionBag);
+            const adding = !t.inSessionBag;
+            syncThoughtToBag(t, adding);
             saveState();
+            if (adding) animateFlyToBag(btn);
             renderThoughts();
             renderSessionBag();
-            showToast(t.inSessionBag ? 'Добавлено в «Копилку к сессии»' : 'Убрано из копилки');
+            showToast(t.inSessionBag ? 'Отправлено в "Копилку к сессии"' : 'Убрано из копилки');
           } else if (act === 'delete') {
-            state.thoughts.splice(idx, 1);
-            saveState();
-            renderThoughts();
-            renderStrip14();
-            showToast('Мысль отправлена в шредер');
+            const cardEl = btn.closest('.thought-item');
+            dissolveThoughtCard(cardEl, () => {
+              const curIdx = state.thoughts.findIndex((x) => x.id === id);
+              if (curIdx >= 0) state.thoughts.splice(curIdx, 1);
+              saveState();
+              renderThoughts();
+              renderStrip14();
+              showToast('Мысль мягко отпущена');
+            });
           }
         });
 
-        // CBT modal
+        // Morning review modal
         document.getElementById('cbtMorningSlider').addEventListener('input', (e) => {
           document.getElementById('cbtMorningVal').textContent = `${e.target.value} / 10`;
         });
         const closeCbt = () => document.getElementById('cbtModal').classList.remove('open');
         document.getElementById('closeCbtBtn').addEventListener('click', closeCbt);
         document.getElementById('cancelCbtBtn').addEventListener('click', closeCbt);
-        document.getElementById('saveCbtBtn').addEventListener('click', () => {
+        document.getElementById('saveCbtBtn').addEventListener('click', (e) => {
           const t = state.thoughts.find((x) => x.id === currentCbtId);
           if (t) {
+            const wasInBag = !!t.inSessionBag;
+            const wantsBag = document.getElementById('cbtToBagCheckbox').checked;
             t.cbt = {
               morningScore: parseInt(document.getElementById('cbtMorningSlider').value, 10) || 0,
               fact: document.getElementById('cbtFactInput').value.trim(),
               step: document.getElementById('cbtStepInput').value.trim(),
               reviewedAt: Date.now()
             };
-            syncThoughtToBag(t, document.getElementById('cbtToBagCheckbox').checked);
+            syncThoughtToBag(t, wantsBag);
             saveState();
+            if (wantsBag && !wasInBag) animateFlyToBag(e.currentTarget);
             renderThoughts();
             renderSessionBag();
             renderSummary7();
@@ -2206,7 +3639,7 @@
             selectedBagTag = c.dataset.bagtag;
           });
         });
-        document.getElementById('bagAddBtn').addEventListener('click', () => {
+        document.getElementById('bagAddBtn').addEventListener('click', (e) => {
           const inp = document.getElementById('bagQuickInput');
           const txt = inp.value.trim();
           if (!txt) { showToast('Введите короткую тему для сессии'); return; }
@@ -2221,7 +3654,7 @@
           inp.value = '';
           saveState();
           renderSessionBag();
-          haptic('light');
+          animateFlyToBag(e.currentTarget);
           showToast('Тема добавлена в копилку');
         });
         document.getElementById('bagItemsList').addEventListener('click', (e) => {
@@ -2286,13 +3719,13 @@
 
         // Book Denis & Share
         document.getElementById('bookDenisBtn').addEventListener('click', async () => {
-          await copyText('Здравствуйте, Денис! Пишу из «Сейфа ночных мыслей», хочу узнать про консультацию.');
+          await copyText('Здравствуйте, Денис! Пишу из "Сейфа ночных мыслей", хочу узнать про консультацию.');
           reachGoal('booking_click');
           showToast(CONTACT_HINT);
           setTimeout(() => openExternal(CONTACT_URL), 550);
         });
         document.getElementById('shareAppBtn').addEventListener('click', async () => {
-          const shareMsg = `Бесплатный «Сейф ночных мыслей» от психолога Дениса Дерябкина — помогает запереть тревогу до утра: ${SHARE_URL}`;
+          const shareMsg = `Бесплатный "Сейф ночных мыслей" от психолога Дениса Дерябкина - помогает запереть тревогу до утра: ${SHARE_URL}`;
           try {
             if (PLATFORM === 'vk' && window.vkBridge) {
               await window.vkBridge.send('VKWebAppShare', { link: SHARE_URL });
@@ -2362,6 +3795,7 @@
               state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
               saveState();
               applyTwilight();
+              applyUiSoundUI();
               renderNightLetter();
               renderStrip14();
               renderThoughts();
@@ -2383,7 +3817,7 @@
           saveState();
           renderThoughts();
           renderStrip14();
-          showToast('Все ночные мысли уничтожены в шредере.');
+          showToast('Все ночные мысли очищены.');
         });
 
         document.getElementById('wipeAllBtn').addEventListener('click', async () => {
@@ -2394,6 +3828,7 @@
           state.onboardDone = true;
           saveState();
           applyTwilight();
+          applyUiSoundUI();
           renderNightLetter();
           renderStrip14();
           renderThoughts();
@@ -2430,13 +3865,15 @@
       initPlatform();
       startClock();
       applyTwilight();
+      applyUiSoundUI();
       showAnchor(false);
       updateAnxietyUI();
       renderNightLetter();
       renderStrip14();
       updateBagBadges();
-      setupVoiceGuide(1, 'calm_night.mp3');
-      setupVoiceGuide(2, 'grounding_voice.mp3');
+      setupVoiceGuide(1);
+      setupVoiceGuide(2);
+      drawSleepVizIdle();
       bindEvents();
       initPWA();
 
