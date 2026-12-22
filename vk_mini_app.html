@@ -1559,7 +1559,7 @@
 
       let state = loadState();
       let dbPromise = null;
-      let cachedMicStream = null;
+      let activeMicStream = null;
       let mediaRecorder = null;
       let recChunks = [];
       let recStartTime = 0;
@@ -1992,11 +1992,24 @@
       }
 
       // Voice Recorder & Preview Player
-      function getPreviewDuration(audioEl) {
-        if (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) {
-          return audioEl.duration;
+      function releaseMicStream() {
+        if (activeMicStream) {
+          try {
+            activeMicStream.getTracks().forEach((tr) => tr.stop());
+          } catch (e) {}
+          activeMicStream = null;
         }
-        return pendingAudioDuration || 0;
+      }
+
+      function getPreviewDuration(audioEl) {
+        const recorded = pendingAudioDuration || 0;
+        if (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) {
+          // Guard against buggy mobile container headers (e.g. inflated PTS offsets)
+          if (!recorded || Math.abs(audioEl.duration - recorded) <= 2.5) {
+            return audioEl.duration;
+          }
+        }
+        return recorded;
       }
 
       function pausePendingAudioPreview() {
@@ -2062,6 +2075,24 @@
         if (timeEl) timeEl.textContent = `00:00 / ${fmtMMSS(pendingAudioDuration)}`;
         if (box) box.classList.add('has-audio');
         if (preview) preview.classList.add('show');
+
+        // Verify true PCM sample duration asynchronously (immune to container header bugs)
+        const blobSnap = pendingAudioBlob;
+        const measuredSnap = pendingAudioDuration;
+        if (blobSnap && typeof blobSnap.arrayBuffer === 'function') {
+          const ctx = ensureAudioCtx();
+          if (ctx && typeof ctx.decodeAudioData === 'function') {
+            blobSnap.arrayBuffer().then((buf) => ctx.decodeAudioData(buf.slice(0))).then((decoded) => {
+              if (pendingAudioBlob !== blobSnap) return;
+              if (decoded && isFinite(decoded.duration) && decoded.duration > 0.2 && decoded.duration <= measuredSnap + 2.5) {
+                pendingAudioDuration = Math.max(1, Math.round(decoded.duration));
+                if (audio.paused && timeEl) {
+                  timeEl.textContent = `00:00 / ${fmtMMSS(pendingAudioDuration)}`;
+                }
+              }
+            }).catch(() => {});
+          }
+        }
       }
 
       function setupRecPreviewPlayer() {
@@ -2074,13 +2105,15 @@
 
         audio.addEventListener('loadedmetadata', () => {
           const dur = getPreviewDuration(audio);
-          if (timeEl) timeEl.textContent = `${fmtMMSS(audio.currentTime)} / ${fmtMMSS(dur)}`;
+          const cur = dur > 0 ? Math.min(audio.currentTime, dur) : audio.currentTime;
+          if (timeEl) timeEl.textContent = `${fmtMMSS(cur)} / ${fmtMMSS(dur)}`;
         });
         audio.addEventListener('timeupdate', () => {
           const dur = getPreviewDuration(audio);
-          if (timeEl) timeEl.textContent = `${fmtMMSS(audio.currentTime)} / ${fmtMMSS(dur)}`;
+          const cur = dur > 0 ? Math.min(audio.currentTime, dur) : audio.currentTime;
+          if (timeEl) timeEl.textContent = `${fmtMMSS(cur)} / ${fmtMMSS(dur)}`;
           if (seek && dur > 0) {
-            seek.value = Math.min(100, Math.round((audio.currentTime / dur) * 100));
+            seek.value = Math.min(100, Math.round((cur / dur) * 100));
           }
         });
         audio.addEventListener('ended', () => {
@@ -2127,7 +2160,7 @@
         const status = document.getElementById('recStatus');
 
         if (mediaRecorder && mediaRecorder.state === 'recording') {
-          mediaRecorder.stop();
+          try { mediaRecorder.stop(); } catch (e) { releaseMicStream(); }
           return;
         }
 
@@ -2138,15 +2171,15 @@
 
         try {
           pausePendingAudioPreview();
-          if (!cachedMicStream || !cachedMicStream.active) {
-            cachedMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          }
+          // Always start a fresh stream so timestamps begin at 0 and mic fully stops afterwards
+          releaseMicStream();
+          activeMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           recChunks = [];
 
-          // Pick best browser-supported audio container for reliable mobile playback
+          // Prefer native WebM/Opus on Android/Chrome (accurate duration), fallback to MP4 on iOS Safari
           let recOpts = undefined;
           if (typeof MediaRecorder.isTypeSupported === 'function') {
-            const candidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+            const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
             for (let i = 0; i < candidates.length; i++) {
               if (MediaRecorder.isTypeSupported(candidates[i])) {
                 recOpts = { mimeType: candidates[i] };
@@ -2155,17 +2188,30 @@
             }
           }
 
-          mediaRecorder = recOpts ? new MediaRecorder(cachedMicStream, recOpts) : new MediaRecorder(cachedMicStream);
+          mediaRecorder = recOpts ? new MediaRecorder(activeMicStream, recOpts) : new MediaRecorder(activeMicStream);
           recStartTime = Date.now();
 
+          mediaRecorder.onstart = () => {
+            recStartTime = Date.now();
+          };
           mediaRecorder.ondataavailable = (e) => {
             if (e.data && e.data.size > 0) recChunks.push(e.data);
           };
+          mediaRecorder.onerror = () => {
+            clearInterval(recTimerInterval);
+            releaseMicStream();
+            btn.classList.remove('recording');
+            btn.textContent = '🎙 Записать голосом';
+            status.textContent = 'Аудиозаметка хранится только у вас';
+          };
           mediaRecorder.onstop = () => {
             clearInterval(recTimerInterval);
-            pendingAudioDuration = Math.max(1, Math.round((Date.now() - recStartTime) / 1000));
+            const rawSec = (Date.now() - recStartTime) / 1000;
+            pendingAudioDuration = Math.max(1, Math.round(rawSec));
             const mime = mediaRecorder.mimeType || (recOpts && recOpts.mimeType) || 'audio/webm';
             pendingAudioBlob = new Blob(recChunks, { type: mime });
+            // Immediately release microphone so phone exits voice-call audio mode ("sound from a barrel")
+            releaseMicStream();
             btn.classList.remove('recording');
             btn.textContent = '🎙 Перезаписать';
             status.textContent = 'Запись готова - можно прослушать';
@@ -2173,7 +2219,6 @@
             haptic('light');
           };
 
-          // Hide previous preview while re-recording
           const preview = document.getElementById('recPreviewBox');
           const box = document.getElementById('recBox');
           if (preview) preview.classList.remove('show');
@@ -2189,6 +2234,7 @@
           }, 250);
           haptic('medium');
         } catch (e) {
+          releaseMicStream();
           showToast('Нет доступа к микрофону. Разрешите микрофон в настройках или напишите текстом.');
         }
       }
